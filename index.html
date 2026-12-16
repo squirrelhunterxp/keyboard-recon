@@ -1335,10 +1335,13 @@ function bChar(ch,e){const t=performance.now();IN.sticky=0;
  if(B.bad){FX.bad();return}
  const low=ch.toLowerCase();
  if(!B.target){if(ch===' ')return;const T=targets().filter(o=>o.w[0].toLowerCase()===low);if(!T.length){if(e)anKey(e,null,ch,false);miss(ch);return}
-  T.sort((a,b)=>(a.kind==='power'?-1:0)-(b.kind==='power'?-1:0)||(a.kind==='walker'?-1:0)-(b.kind==='walker'?-1:0)||a.o.x-b.o.x);let tg=T[0];
+  // Dec 16 fix: enemies and walkers come first; Hazelnut's words only win when no enemy shares the letters typed so far
+  const rank=k=>k==='walker'?0:k==='typo'?1:2;T.sort((a,b)=>rank(a.kind)-rank(b.kind)||a.o.x-b.o.x);let tg=T[0];B.cands=T;
   if(tg.kind==='typo'&&blocked(tg.o)){const alt=T.find(o=>o.kind!=='typo'||!blocked(o.o));if(alt)tg=alt;else{B.safety++;B.score=Math.max(0,B.score-25);say('HOLD FIRE! Walker on the trail. Type "on your left" so they can pass.',3);vo('holdfire');FX.whistle();return}}
   B.target=tg;tg.o.typed=0;tg.err=0;tg.t0=B.t;B.missRow=0}
- const tg=B.target,exp=tg.w[tg.o.typed];const ok=ch===exp||(ch.toLowerCase()===exp.toLowerCase()&&B.U.id!=='sf'&&B.U.id!=='rg');
+ let tg=B.target;
+ if(B.cands&&tg.o.typed>0){const n=tg.o.typed,pre=tg.w.slice(0,n).toLowerCase(),e0=tg.w[n];if(!(e0&&ch.toLowerCase()===e0.toLowerCase())){const alt=B.cands.find(c=>c!==tg&&!c.o.dead&&!(c.kind==='walker'&&c.o.out)&&(c.kind!=='power'||B.ready)&&c.w.length>n&&c.w.slice(0,n).toLowerCase()===pre&&c.w[n].toLowerCase()===ch.toLowerCase()&&!(c.kind==='typo'&&blocked(c.o)));if(alt){tg.o.typed=0;alt.o.typed=n;alt.err=tg.err;alt.t0=tg.t0;B.target=tg=alt}}}
+ const exp=tg.w[tg.o.typed];const ok=ch===exp||(ch.toLowerCase()===exp.toLowerCase()&&B.U.id!=='sf'&&B.U.id!=='rg');
  if(e)anKey(e,exp,ch,ok);
  if(ok){B.missRow=0;tg.o.typed++;B.ok++;FX.key();if(tg.o.typed>=tg.w.length)hitTarget(tg)}
  else{miss(ch);tg.err++}
