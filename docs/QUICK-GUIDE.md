@@ -1,9 +1,9 @@
-# KEYBOARD RECON v1.1 — QUICK GUIDE · Squirrel Hunter XP · Claude AI
+# KEYBOARD RECON v1.2 — QUICK GUIDE · Squirrel Hunter XP · Claude AI
 One page. Print it and keep it by the keyboard. Not medical advice: XP, not MD.
 
 **PLAY:** go to **keyboard-recon.netlify.app**. Use a real keyboard (phones and tablets need a Bluetooth or USB keyboard). Press any key to turn on sound.
 **PAUSE:** Esc (controller: START). **FIX A LETTER:** Backspace. **READ THE WORD AGAIN:** F2.
-**SAVE:** progress saves on this device. Write down your **Save code** (`KR-…`) to carry it to another device.
+**SAVE:** progress saves on this device. **More → Save Code**: write down the code (`KR-…`), scan the QR with your other device, or save a results file (.txt).
 
 ## Home row
 Left hand on **A S D F**, right hand on **J K L ;**, thumbs on Space. Feel the bumps on **F** and **J**.
@@ -22,12 +22,16 @@ Same colors on both hands, all through the game.
 | Button | What it's for |
 |---|---|
 | STORY MODE | The Last Stand campaign, 7 levels |
-| REGULAR MODE | Just the 21 lessons. No music, talking or story |
-| TYPING TEST | 3, 5, 10 min or open. Net WPM, accuracy, certificate |
-| ENDLESS · CADENCE · WACKADOODLES · NUMPAD 10-KEY · SPECIAL TRAINING | More ways to practice |
-| ANALYZER TEST | A guided keyboard (and controller) test |
-| DISABLED VETERAN ACCESS | Hand Setup and every access option |
-| SETTINGS | Theme, Big Screen, text size, colors, sound, action keys, Typing Analyzer |
+| NORMAL TYPING | Regular Mode (just the 21 lessons) · Typing Test · Endless · Cadence · Wackadoodles · Numpad 10-Key · Special Training · Analyzer Test |
+| SPECIAL TYPING | Morse code · tap code · braille · Slate Check · hand letters · hand-and-arm signals |
+| ACCESS · SETTINGS · MORE | Disabled Veteran Access · settings (and Reset) · manual, story, Save Code, results, credits |
+
+## Special Typing in one line each
+- **Morse:** every letter at 20 WPM, only the gaps change. Hear it, type it. SPACE = say again.
+- **Tap code:** row, pause, column. C = K. Two knocks back: I hear you.
+- **Braille six-key:** S D F = dots 1 2 3, J K L = dots 4 5 6. Press together, let go.
+- **Slate Check:** type it, then FLIP: right to left, dots 1-2-3 on the right.
+- **Hand letters:** watch, make it, GOT IT. Camera check stays off until you turn it on.
 
 ## In the Last Stand
 - Start typing the word on any Typo. The game locks on. Finish the word to knock it down.

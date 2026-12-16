@@ -1,4 +1,4 @@
-# Keyboard Recon v1.1 — User Guide · Squirrel Hunter XP · Claude AI
+# Keyboard Recon v1.2 — User Guide · Squirrel Hunter XP · Claude AI
 
 Learn to type with Drill Sergeant Chestnut, then hold the line against the Typos.
 Not medical advice. It's XP, not MD.
@@ -17,27 +17,21 @@ Up in the North Country there is a spot in Thompson Park folks call the Vortex. 
 
 - Use a real keyboard. A phone or tablet needs a Bluetooth or USB keyboard.
 - Press any key or click once to turn on sound. **Esc** pauses.
-- Pick **Story Mode** for the campaign or **Regular Mode** for just the lessons.
-- Progress saves on the device. The **Save code** carries it to another one.
+- Pick **Story Mode** for the campaign, **Normal Typing** for the lessons and practice modes, or **Special Typing** for Morse, tap code, braille and hand letters.
+- Progress saves on the device. **More → Save Code** carries it to another one (code, QR or results file).
 
 ## Main menu
+
+Two doors and a story, with three small buttons below. Every BACK button goes to the door you came from.
 
 | Button | What it does |
 |---|---|
 | STORY MODE | Unit and level select, then the Last Stand. TYPING CLASS opens the lessons in story style. |
-| REGULAR MODE | The 21 lessons with no music, talking or story. |
-| TYPING TEST | 3, 5, 10 minutes or open. Net WPM, accuracy, certificate. |
-| ENDLESS | Hold the line as long as you can. |
-| CADENCE | Rhythm mode: letters fall down finger lanes. |
-| WACKADOODLES | Not-words, codes, passwords, the Clipboard drill. |
-| NUMPAD 10-KEY | Numbers, money, calculator; keystrokes per hour. |
-| SPECIAL TRAINING | Targeted drills, some built from the Typing Analyzer. |
-| ANALYZER TEST | Guided keyboard and controller test. |
-| DISABLED VETERAN ACCESS | Hand Setup and every access option. |
-| SETTINGS | Theme, Big Screen, text size, colors, sound, action keys, Typing Analyzer. |
-| FIELD MANUAL · STORYLINE · ABOUT | How to play, the story (read by the campfire storyteller), the creator and credits. |
-| BARRACKS | Keyboard paints. Paints never change your stars. |
-| SAVE CODE · FULL SCREEN · RESET | Carry progress, go full screen, start over as a Private. |
+| NORMAL TYPING | Regular Mode (the 21 lessons with no music, talking or story), Typing Test, Endless, Cadence, Wackadoodles, Numpad 10-Key, Special Training, Analyzer Test. |
+| SPECIAL TYPING | Morse Code School, Tap Code, Braille, Slate Check, Hand Letters, Hand & Arm Signals, Radio's Down (the story and honor page), Archive Room. |
+| ACCESS | Disabled Veteran Access: Hand Setup and every access option. |
+| SETTINGS | Theme, Big Screen, text size, colors, sound, action keys, Typing Analyzer, and **Reset Progress** at the bottom. |
+| MORE | Field Manual, Storyline, About, Barracks, Save Code (code, QR, results file), Results, Full Screen, Credits. |
 
 ## Lessons
 
@@ -122,6 +116,54 @@ Right hand: pointer on 4, middle on 5 (the bump), ring on 6, thumb on 0, pinky o
 
 Six-line drills: your weak keys and swapped letters (from the Typing Analyzer), home row reset, trail safety, Army words, North Country facts, punctuation and symbols, number row, capitals, and slow and steady (no clock, every word read aloud).
 
+## Special Typing (new in 1.2)
+
+When the Typos jam every radio, Drill Sergeant Chestnut teaches the old ways. Light. Sound. Touch. Hands.
+
+### Morse Code School
+
+Taught the way of Army TM 11-459 (1943, 1957, 1968) and the Navy radioman schools: **every character is sent at the 20-word speed; only the gaps get shorter.** You learn each letter as one sound, not a count of dits and dahs. Say it in code: D is DAH-di-dit.
+
+| Tab | What it does |
+|---|---|
+| SCHOOL | Starts with E and T. Hear it, type the letter. 90% over 20 answers earns the next character, through 26 letters and 10 numbers. A wrong answer plays "That was …", shows the code and says it in code. SPACE says it again. Spacing from 5 to 20 WPM. SOUND, LIGHT, DOTS and CODE VOICE switches. A plateau coach for when you're stuck. |
+| LIGHTS OUT | No sound. Read the flashing lamp. |
+| LADDER | 5, 8, 10, 13, 15, 18, 20, 25, 30, 35, 40 WPM, then a secret 60 (Legend). Five groups of five; type while it plays; 90% passes. 18 = switch to the typewriter, 20 = intercept school standard, 30 to 40 = high speed operator. |
+| COPY BEHIND | One minute of real words at the speed you pick. Stay one letter back. |
+| SEND | A straight key: hold SPACE (or the KEY on screen) for each dit and dah. The game reads what you sent, your speed, and how close your dah is to three dits. |
+
+### Tap code and Radio's Down
+
+The POW tap code: five rows, five letters in each, and C stands in for K. Tap the row, pause, tap the column. Two knocks back means: I hear you. Tabs: LISTEN (hear the knocks, type the letter), KNOCK (you send with SPACE or the wall), WALL TALK (whole messages), THE GRID.
+**Radio's Down** tells the story by the campfire. The **Honor Page** remembers Captain Carlyle "Smitty" Harris, Lieutenant Phillip Butler, Lieutenant Robert Peel and Lieutenant Commander Robert Shumaker, who began passing the code in the Hanoi Hilton in June 1965. We learn it to remember them.
+
+### Braille
+
+Six dots, two columns, three rows. READ (see the cell, type the letter), SIX-KEY (S D F are dots 1 2 3, J K L are dots 4 5 6: press them together like one chord, let go to send it), GRADE 2 (one cell is a whole word: but, can, do … and, for, of, the, with). Grade 1 starts with A to E and adds a letter at 90%. On a touch screen, tap the dots and press SEND.
+
+### Slate Check (for the slate and stylus)
+
+Type or paste anything. See it as you will read it, then press **FLIP** to see the slate side: written right to left from the top right, with each cell mirrored so dots 1-2-3 are on the **right**.
+
+- **Grade 1 or Grade 2** (real UEB, from the liblouis braille translator).
+- **Your slate:** CARD 6 × 19 or FULL PAGE 27 × 30. Words wrap where your slate runs out of room.
+- **DOT NUMBERS** on every dot, and **PUNCH ORDER** (START and arrows).
+- **CHECK MY SLATE:** click the dots you punched (or press the six keys together for each cell), then CHECK IT. A gold ring is a missed dot, a red ring an extra dot.
+- **PRINT** gives both sides on one sheet.
+
+### Hand Letters
+
+ASL fingerspelling. LEARN (watch the hand, make the letter, GOT IT), READ IT (type the letter), WORDS (read a fingerspelled word), YOUR NAME, and LEFT HAND (mirrors every picture). J and Z move: draw them in the air.
+**CAMERA** is off until you turn it on. The picture stays on your device and nothing is sent. It checks A, B, D, F, I, L, U, V, W and Y, and needs the internet the first time to fetch the hand tracker.
+
+### Hand & Arm Signals
+
+From FM 21-60, Visual Signals: Attention, Halt, Freeze, Assemble, Increase Speed, Quick Time, Disperse, Take Cover, Move Out, Join Me, Ready, I Do Not Understand, Head Count. LEARN shows each one moving with the manual's words. NAME IT: watch, then type the name.
+
+### Archive Room
+
+Links to the real manuals and records: TM 11-459 (1943, 1957, 1968), the 1942 USAFI Basic Radio Code records, TM 11-454 The Radio Operator, and FM 21-60.
+
 ## Disabled Veteran Access (and anyone who needs it)
 
 Every setup earns full stars and ranks.
@@ -149,7 +191,7 @@ Runs quietly in every mode (Background). It watches for double presses, held-dow
 - Find it in **Settings → Typing Analyzer**, with tabs: Findings (each with a fix button), Heat Map, Fingers, Progress, Controller and Doc XP Prompt.
 - **CLEAR RESULTS** (tap twice) wipes it. **RETEST** runs the Analyzer Test.
 
-**Analyzer Test** (main menu): a practice round, then every key, steady taps, hold and let go, short words and one sentence. With a controller plugged in it adds buttons (reaction, double presses), sticks at rest, full push, the other stick moving by accident, holding still, and triggers. Every round has one clear instruction by voice and on screen, HANDS OFF → READY → GO, and a STOP.
+**Analyzer Test** (Normal Typing): a practice round, then every key, steady taps, hold and let go, short words and one sentence. With a controller plugged in it adds buttons (reaction, double presses), sticks at rest, full push, the other stick moving by accident, holding still, and triggers. Every round has one clear instruction by voice and on screen, HANDS OFF → READY → GO, and a STOP.
 
 **Doc XP prompt:** COPY AI PROMPT or SAVE LOG + AI PROMPT (.TXT), then paste it into your own AI. **Not medical advice. It's XP, not MD.** If something worries you, talk to a real doctor or occupational therapist.
 
@@ -174,7 +216,11 @@ Runs quietly in every mode (Background). It watches for double presses, held-dow
 
 ## Saves, codes and the Barracks
 
-- Progress saves on this device. The **Save code** (`KR-…`) brings stars, lessons, the footprint, paints and ribbons back anywhere. A hand-edited save is reset.
+- Progress saves on this device. **More → Save Code** (`KR-…`) brings stars, lessons, the footprint, paints, ribbons and Special Typing back anywhere. A hand-edited save is reset. Codes from v1.1 still work.
+- **QR CODE** makes a QR with a silly line. Scan it with your other device, copy what pops up, and paste the whole thing in *Got a code*. The game finds the code and ignores the joke.
+- **SAVE .TXT** saves a results file with your code inside; **LOAD .TXT** brings it back; **COPY RESULTS** copies the summary. Keep the file and you can clear your browser without losing anything.
+- If a device already has progress, the game asks which save to keep. **UNDO** puts the old one back. Loading the same save twice just says: you already have this one.
+- After you make progress, the main menu reminds you to back it up (LATER hides it for the day).
 - Squirrel Hunter XP shares codes on his channel: weekly Orders codes open one level for a week, a Recon Pass opens levels 1 to 6, seasonal codes issue keyboard paints.
 - Earned paints: Desert (every lesson 3-starred), Woodland M81 (finish Story Mode), Night Vision (find the classified Endless map).
 

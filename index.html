@@ -152,6 +152,44 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
  @page{size:landscape;margin:.3in}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Dec 16, 2026: Two doors menu + Special Typing */
+.mrow3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px;width:780px;margin-top:4px}
+.mrow3 .door{height:118px;font-size:25px;flex-direction:column;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.05}
+.mrow3 .door small,.dgrid .btn small{display:block;font-size:12px;font-family:Nunito;font-weight:900;opacity:.92;line-height:1.15}
+.mrow3 .sxd{background:linear-gradient(#5b6f8a,#34465e);color:#f4ecd2}
+.mrow4{display:flex;gap:10px;width:780px}.mrow4 .btn{flex:1;min-height:42px;font-size:16px}
+#bakNag{display:none;align-items:center;gap:8px;background:rgba(20,26,14,.85);border:2px solid #ffbe2e;border-radius:12px;padding:3px 10px;color:#ffbe2e;font-size:13px}#bakNag .btn{min-height:30px;font-size:12px;padding:2px 10px}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:756px}.dgrid .btn{height:92px;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;line-height:1.05}
+#sxB{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;overflow:auto;min-height:0}
+#sxTabs .btn{min-height:32px;font-size:11px;padding:1px 6px;min-width:0;white-space:nowrap}#sxT{white-space:nowrap;font-size:22px}#sxB a.btn{color:var(--btnInk);display:flex;align-items:center;justify-content:center}
+.mwrap{display:flex;gap:14px;width:100%;align-items:flex-start;justify-content:center}
+.mleft2{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:290px}
+.mright{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;max-width:440px}
+.mlamp{width:96px;height:96px;border-radius:50%;border:6px solid var(--ink);background:radial-gradient(circle at 40% 35%,#4a3a10,#1d1606);box-shadow:inset 0 0 18px #000;transition:background .02s}
+.mlamp.lit{background:radial-gradient(circle at 40% 35%,#fff7c8,#ffcf3a 45%,#d98a00);box-shadow:0 0 34px #ffd84a,inset 0 0 8px #fff}
+.cpanel .mlamp{width:56px;height:56px;border-width:4px}
+.mlive{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:.08em;min-height:32px;color:var(--acc)}
+.mbig{font-family:var(--st);font-size:72px;line-height:1;color:var(--h)}
+.mvoice{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--cardSub)}
+.mtitle{font-size:13.5px;font-weight:900;color:var(--cardSub)}
+.mres{font-size:15px;font-weight:900;color:var(--cardInk);min-height:20px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:440px}.chip{font-family:var(--mono);font-weight:700;font-size:13px;min-width:22px;padding:1px 4px;border-radius:6px;border:2px solid var(--ink);opacity:.35}.chip.have{opacity:1;background:var(--well)}.chip.new{background:#ffbe2e;color:#272b30}
+.bar{width:100%;height:12px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--well)}.bar i{display:block;height:100%;background:#7fbf4a}
+.coach{background:var(--well);border-left:5px solid var(--acc);padding:4px 8px;font-size:13px;text-align:left}
+.ladder{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;width:100%}.ladder .btn{height:56px;min-width:0;font-size:18px;flex-direction:column;display:flex;align-items:center;justify-content:center;padding:1px}.ladder small{font-size:9.5px;display:block}
+.cpanel{width:100%;display:flex;flex-direction:column;gap:5px;align-items:center}.cptype{font-family:var(--mono);font-size:22px;font-weight:700;min-height:34px;width:100%;background:var(--paper);color:var(--paperInk);border:3px solid var(--ink);border-radius:10px;padding:2px 10px;text-align:left;white-space:pre;overflow:hidden}
+.mkey{width:220px;height:86px;border-radius:44px;border:5px solid var(--ink);background:linear-gradient(#8b8f96,#4b4f55);color:#f4ecd2;font-family:var(--st);font-size:26px;box-shadow:0 8px 0 #111;touch-action:none}.mkey.dn{transform:translateY(6px);box-shadow:0 2px 0 #111;background:linear-gradient(#ffcf3a,#d98a00)}
+.twall{border-radius:12px;background:repeating-linear-gradient(0deg,#6f6a5c 0 20px,#5c574a 20px 22px),#6f6a5c}
+.tgrid{display:grid;grid-template-columns:24px repeat(5,44px);gap:3px;font-family:var(--mono);font-weight:700}.tgrid b{display:flex;align-items:center;justify-content:center;color:var(--acc);font-size:15px}.tgrid span{height:40px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:8px;background:var(--well);font-size:16px}.tgrid span.row{background:rgba(255,190,46,.25)}.tgrid span.hit{background:#ffbe2e;color:#272b30}
+.rdp{max-width:740px;text-align:left;font-size:16px;line-height:1.4}.rdp p{margin:0 0 6px;padding:2px 6px}
+.honor{max-width:740px;text-align:center}.honor h3{margin:0 0 6px;color:var(--h)}.honor p{margin:5px 0;font-size:15px;text-align:left}.men{display:grid;grid-template-columns:1fr 1fr;gap:6px}.men div{background:var(--well);border-radius:10px;padding:4px 8px}.men b{display:block;font-size:15px}.men small{font-size:12px}
+.bcell .d{fill:none;stroke:var(--cardSub);stroke-width:2;opacity:.6}.bcell .d.f{fill:var(--cardInk);stroke:var(--cardInk);opacity:1}.bcell .d.l{stroke:#ffbe2e;stroke-width:4;opacity:1}.bcell .dn{font:900 11px Nunito,sans-serif;fill:#d98a00;text-anchor:middle}.bcell circle{cursor:pointer}
+.sixk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%}.sixk span{border:3px solid var(--ink);border-radius:10px;padding:6px 0;font-family:var(--mono);font-weight:700;font-size:22px;background:var(--well);text-align:center}.sixk span small{display:block;font-size:10px}.sixk span.on{background:#ffbe2e;color:#272b30}
+.col2{display:flex;flex-direction:column;gap:4px}.col2 .btn{min-height:30px;font-size:11.5px;padding:1px 6px;min-width:92px}
+#slIn{height:40px;resize:none;font-size:14px;padding:6px 8px;flex:1;min-width:0}.seg{display:flex}.seg .btn{min-height:36px;font-size:11.5px;padding:1px 7px;min-width:0;border-radius:0}.seg .btn:first-child{border-radius:10px 0 0 10px}.seg .btn:last-child{border-radius:0 10px 10px 0;margin-left:-3px}.btn.flip{min-height:40px;font-size:13px;min-width:0;white-space:nowrap}
+.hpic{width:200px;height:200px;background:#fffdf5;border:4px solid var(--ink);border-radius:16px;display:flex;align-items:center;justify-content:center}.hpic.small{width:110px;height:110px}.asl{max-width:86%;max-height:86%}.asl.mir{transform:scaleX(-1)}
+.hstrip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:760px}.hcell{width:84px;height:104px;background:#fffdf5;border:3px solid var(--ink);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px;color:#272b30}.hcell .asl{max-height:70px}.hcell.on{outline:4px solid #ffbe2e}.hcell b{font-family:var(--st)}
 </style>
 </head>
 <body>
@@ -172,14 +210,35 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
   <canvas id="hero" width="1560" height="184"></canvas>
   <div class="kick">SQUIRREL HUNTER XP · FORT DRUM, N.Y.</div><h1 id="mTitle">KEYBOARD RECON</h1>
   <div class="sub">Learn to type with Drill Sergeant Chestnut, then hold the line against the Typos</div><div id="rank"></div>
-  <div class="mrow"><div class="mleft"><button class="btn gold" id="bStart">STORY MODE</button><button class="btn" id="bReg">REGULAR MODE<br><span style="font-family:Nunito;font-weight:900;font-size:11.5px">just the lessons, nothing else</span></button></div>
-  <div class="card grid">
-   <button class="btn" data-go="testpick">TYPING TEST</button><button class="btn" id="mEnd">ENDLESS</button><button class="btn" data-go="cadpick">CADENCE</button><button class="btn" data-go="wacky">WACKADOODLES</button>
-   <button class="btn" data-go="numpick">NUMPAD 10-KEY</button><button class="btn" data-go="special">SPECIAL TRAINING</button><button class="btn" data-go="atest">ANALYZER TEST</button><button class="btn gold" data-go="access" style="font-size:11px">DISABLED VETERAN ACCESS</button>
-   <button class="btn" data-go="settings">SETTINGS</button><button class="btn" data-go="manual">FIELD MANUAL</button><button class="btn" data-go="story">STORYLINE</button><button class="btn" data-go="about">ABOUT</button>
-   <button class="btn" data-go="barracks">BARRACKS</button><button class="btn" data-go="code">SAVE CODE</button><button class="btn" data-fs>FULL SCREEN</button><button class="btn red" data-go="reset">RESET PROGRESS</button>
-  </div></div>
+  <div class="mrow3"><button class="btn gold door" id="bStart">STORY MODE<small>Hold the line against the Typos</small></button><button class="btn door" data-go="normal">NORMAL TYPING<small>Lessons · Test · Endless · Cadence · more</small></button><button class="btn door sxd" data-go="spdoor">SPECIAL TYPING<small>Morse · Tap code · Braille · Hand letters</small></button></div>
+  <div class="mrow4"><button class="btn gold" data-go="access">ACCESS</button><button class="btn" data-go="settings">SETTINGS</button><button class="btn" data-go="more">MORE</button></div>
+  <div id="bakNag"><span>You've made progress since your last backup.</span><button class="btn gold" id="bakGo">BACK IT UP</button><button class="btn" id="bakLater">LATER</button></div>
   <div class="credit"><span>Created by</span><a class="nm" href="https://www.youtube.com/@SquirrelHunterXP" target="_blank" rel="noopener">Squirrel Hunter XP</a><span>on</span><a href="https://www.youtube.com/@SquirrelHunterXP" target="_blank" rel="noopener"><img alt="YouTube" src="data:image/png;base64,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"></a></div>
+ </div></div>
+
+ <div class="screen" id="normal"><div class="card box" style="width:790px">
+  <div class="top"><h2>NORMAL TYPING</h2><button class="btn gold" data-go="menu">BACK</button></div>
+  <div class="dgrid">
+   <button class="btn gold" id="bReg">REGULAR MODE<small>Just the lessons, nothing else</small></button><button class="btn" data-go="testpick">TYPING TEST<small>Timed, with a certificate</small></button><button class="btn" id="mEnd">ENDLESS<small>How long can you hold?</small></button><button class="btn" data-go="cadpick">CADENCE<small>Type to the beat</small></button>
+   <button class="btn" data-go="wacky">WACKADOODLES<small>Silly stories, your words</small></button><button class="btn" data-go="numpick">NUMPAD 10-KEY<small>Numbers and money</small></button><button class="btn" data-go="special">SPECIAL TRAINING<small>Weak keys and drills</small></button><button class="btn" data-go="atest">ANALYZER TEST<small>Find what trips you up</small></button>
+  </div></div></div>
+
+ <div class="screen" id="more"><div class="card box" style="width:790px">
+  <div class="top"><h2>MORE</h2><button class="btn gold" data-go="menu">BACK</button></div>
+  <div class="dgrid">
+   <button class="btn" data-go="manual">FIELD MANUAL<small>How everything works</small></button><button class="btn" data-go="story">STORYLINE<small>The Typos and the Vortex</small></button><button class="btn" data-go="about">ABOUT<small>The creator</small></button><button class="btn" data-go="barracks">BARRACKS<small>Paints and medals</small></button>
+   <button class="btn gold" data-go="code">SAVE CODE<small>Code · QR · results file</small></button><button class="btn" id="mResults">RESULTS<small>Copy or save your results</small></button><button class="btn" data-fs>FULL SCREEN<small>Fill the whole screen</small></button><button class="btn" data-go="credits">CREDITS<small>Who made what</small></button>
+  </div></div></div>
+
+ <div class="screen" id="spdoor"><div class="card box" style="width:790px;gap:6px">
+  <div class="top"><h2>SPECIAL TYPING</h2><button class="btn gold" data-go="menu">BACK</button></div>
+  <p class="sub" style="margin:-4px 0 0">The old ways. Light. Sound. Touch. Hands. When the radios go down, these still work.</p>
+  <div class="dgrid" id="spGrid"></div>
+ </div></div>
+
+ <div class="screen" id="sx"><div class="card box" id="sxCard" style="width:790px;height:440px;gap:5px;justify-content:flex-start">
+  <div class="top"><h2 id="sxT">MORSE</h2><div id="sxTabs" class="tabs" style="flex:1;justify-content:center;flex-wrap:nowrap"></div><button class="btn gold" id="sxBack">BACK</button></div>
+  <div id="sxB"></div>
  </div></div>
 
  <div class="screen" id="brief"><div class="card box" style="gap:6px;padding:9px 14px">
@@ -206,7 +265,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
  </div>
 
  <div class="screen" id="testpick"><div class="card box" style="width:620px">
-  <div class="top"><h2>TYPING TEST</h2><button class="btn gold" data-go="menu">BACK</button></div>
+  <div class="top"><h2>TYPING TEST</h2><button class="btn gold" data-go="normal">BACK</button></div>
   <p>Hands on home row. The clock starts on your first key. Net words per minute, accuracy and a certificate you can print.</p>
   <div class="row"><button class="btn gold" data-test="180">3 MINUTES</button><button class="btn gold" data-test="300">5 MINUTES</button><button class="btn gold" data-test="600">10 MINUTES</button><button class="btn" data-test="0">OPEN TEST<br><small>until you press STOP or Esc</small></button></div>
   <p class="sub" id="tpBest"></p>
@@ -214,7 +273,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
  </div></div>
 
  <div class="screen" id="wacky"><div class="card box" style="width:790px;gap:6px">
-  <div class="top"><h2>WACKADOODLES</h2><button class="btn gold" data-go="menu">BACK</button></div>
+  <div class="top"><h2>WACKADOODLES</h2><button class="btn gold" data-go="normal">BACK</button></div>
   <p class="sub">None of these are words. Type them anyway. Pick the kind, then turn up the wackadoodleness.</p>
   <div class="tabs" id="wKinds"></div>
   <div class="row"><span class="sub">WACKADOODLENESS</span><input type="range" id="wSlide" min="1" max="6" step="1" style="width:300px;accent-color:#ffbe2e"><b class="g" id="wLvl" style="font-family:var(--st);min-width:120px;text-align:left"></b></div>
@@ -233,7 +292,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
  </div></div>
 
  <div class="screen" id="numpick"><div class="card box" style="width:700px">
-  <div class="top"><h2>NUMPAD 10-KEY</h2><button class="btn gold" data-go="menu">BACK</button></div>
+  <div class="top"><h2>NUMPAD 10-KEY</h2><button class="btn gold" data-go="normal">BACK</button></div>
   <p>Right hand: pointer on 4, middle on 5 (the bump), ring on 6, thumb on 0, pinky on Enter and +. Scored in keystrokes per hour, like a real 10-key test.</p>
   <div class="row"><button class="btn gold" data-num="plain">PLAIN NUMBERS</button><button class="btn gold" data-num="money">MONEY</button><button class="btn gold" data-num="calc">CALCULATOR</button></div>
   <div class="row"><button class="btn" id="nTop">NO NUMPAD (LAPTOP): OFF</button></div>
@@ -241,7 +300,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
  </div></div>
 
  <div class="screen" id="cadpick"><div class="card box" style="width:780px;gap:7px">
-  <div class="top"><h2>CADENCE</h2><button class="btn gold" data-go="menu">BACK</button></div>
+  <div class="top"><h2>CADENCE</h2><button class="btn gold" data-go="normal">BACK</button></div>
   <p class="sub">Letters fall down your finger lanes, left hand on the left, right hand on the right. Hit the key when it reaches the line, on the beat. Pointer red, middle blue, ring green, pinky yellow, thumbs gray.</p>
   <div class="tabs" id="cdRows"></div>
   <div class="tabs" id="cdDiff"></div>
@@ -250,7 +309,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
  </div></div>
 
  <div class="screen" id="special"><div class="card box" style="width:790px">
-  <div class="top"><h2>SPECIAL TRAINING</h2><button class="btn gold" data-go="menu">BACK</button></div>
+  <div class="top"><h2>SPECIAL TRAINING</h2><button class="btn gold" data-go="normal">BACK</button></div>
   <p class="sub">Adapt and overcome. Each drill is 6 lines. The weak-key and swapped-letter drills are built from your Typing Analyzer.</p>
   <div class="list" id="spList"></div>
  </div></div>
@@ -333,17 +392,23 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
   <p class="sub" id="brRib"></p>
  </div></div>
 
- <div class="screen" id="code"><div class="card box" style="width:640px">
+ <div class="screen" id="code"><div class="card box" style="width:700px;gap:5px">
   <div class="top"><h2>SAVE CODE</h2><button class="btn gold" data-back>BACK</button></div>
-  <p>Write this down or copy it. It brings your stars, lessons and paints back on any device.</p>
-  <textarea id="cOut" rows="3" readonly aria-label="Your save code"></textarea><button class="btn" id="cCopy">COPY CODE</button>
-  <p>Got a code? Put it here.</p><input type="text" id="cIn" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Enter a code"><button class="btn gold" id="cGo">LOAD CODE</button><p id="cMsg" style="min-height:22px"></p></div></div>
+  <div id="cMain" style="display:flex;flex-direction:column;gap:5px;align-items:center;width:100%">
+  <p style="margin:0">Write this down or copy it. It brings back your stars, lessons, paints and Special Typing on any device.</p>
+  <textarea id="cOut" rows="2" readonly aria-label="Your save code"></textarea><div class="row"><button class="btn" id="cCopy">COPY CODE</button><button class="btn gold" id="cQR">QR CODE</button></div>
+  <p style="margin:0">Got a code? Put it here.</p><div class="row" style="flex-wrap:nowrap"><input type="text" id="cIn" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Enter a code"><button class="btn gold" id="cGo">LOAD CODE</button></div>
+  <div class="row"><span class="sub" style="color:var(--cardInk);text-shadow:none">Results file:</span><button class="btn" id="cTxt">SAVE .TXT</button><button class="btn" id="cTxtIn">LOAD .TXT</button><button class="btn" id="cRes">COPY RESULTS</button><input type="file" id="cFile" accept=".txt,text/plain" hidden></div>
+  <p id="cMsg" style="min-height:20px;margin:0"></p><div id="cPick" class="row"></div></div>
+  <div id="qrBox" style="display:none;flex-direction:column;align-items:center;gap:6px;width:100%"><div style="background:#fff;padding:10px;border-radius:10px;border:3px solid var(--ink)"><canvas id="qrC" width="220" height="220" style="width:220px;height:220px;display:block"></canvas></div><p id="qrLine" style="margin:0;font-weight:900;max-width:600px"></p><p class="sub" style="margin:0;color:var(--cardInk);text-shadow:none;font-size:12.5px">Scan it with your other device, copy what pops up, and paste the whole thing in Got a code. The game finds the code and ignores the joke.</p><div class="row"><button class="btn" id="qrNew">ANOTHER JOKE</button><button class="btn gold" id="qrClose">DONE</button></div></div>
+ </div></div>
+
  <div class="screen" id="radio"><div class="card box" style="width:520px"><div class="top"><h2>RADIO CHECK</h2><button class="btn gold" data-back>BACK</button></div><p>You found the radio. Say the word.</p><input type="text" id="kIn" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Radio word"><button class="btn gold" id="kGo">TRANSMIT</button><p id="kMsg" style="min-height:22px"></p></div></div>
 
- <div class="screen" id="manual"><div class="card box" style="width:790px"><div class="top"><h2>FIELD MANUAL</h2><button class="btn rd">READ TO ME</button><button class="btn gold" data-go="menu">BACK TO MENU</button></div>
+ <div class="screen" id="manual"><div class="card box" style="width:790px"><div class="top"><h2>FIELD MANUAL</h2><button class="btn rd">READ TO ME</button><button class="btn gold" data-go="more">BACK</button></div>
   <div class="list" id="manL" style="max-height:370px"></div></div></div>
 
- <div class="screen" id="story"><div class="card box"><div class="top"><h2>STORYLINE</h2><button class="btn rd">READ TO ME</button><button class="btn" data-go="menu">BACK</button></div>
+ <div class="screen" id="story"><div class="card box"><div class="top"><h2>STORYLINE</h2><button class="btn rd">READ TO ME</button><button class="btn" data-go="more">BACK</button></div>
   <div class="row" style="flex-wrap:nowrap"><div style="width:360px"><canvas class="pan" id="p1" width="700" height="360"></canvas><p style="font-size:13px;text-align:left;margin-top:5px"><span id="st1">Up in the North Country, there's a spot in Thompson Park folks call the Vortex. People say they've stepped in one side and come out somewhere else.</span> <span id="st2">One night it opened wide. Out came the Typos, little letter-eating things. Street signs went blank. Trail markers lost their letters.</span></p></div>
   <div style="width:360px"><canvas class="pan" id="p2" width="700" height="360"></canvas><p style="font-size:13px;text-align:left;margin-top:5px"><span id="st3">Only a word typed back right hurts a Typo. So Drill Sergeant Chestnut called Squirrel Hunter XP back to duty and opened Keyboard Recon School.</span> <span id="st4">Legend says giants once walked the shore at Sackets Harbor.</span> <span id="st5">Snail Hunter OG found a footprint pressed in stone there,</span> <span id="st6">and they say the word that seals the Vortex is carved right beside it.</span></p></div></div>
   <button class="btn gold" id="stGo" style="min-width:220px">MOVE OUT</button>
@@ -353,10 +418,10 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
   <div class="row" style="flex-wrap:nowrap;align-items:center"><div class="ports"><figure id="ab2"><canvas id="pToday" width="300" height="300"></canvas><br>Today: riding the trails</figure><figure id="ab3"><canvas id="pArmy" width="300" height="300"></canvas><br>Army days: Staff Sergeant, 10th Mountain</figure></div>
   <p id="ab1" style="text-align:left;width:360px;padding:4px;font-size:14px"><span id="ab1a">Keyboard Recon was created by Squirrel Hunter XP, a retired U.S. Army Staff Sergeant from the 10th Mountain Division.</span> <span id="ab1b">He rides the Black River Trail in Watertown, New York, on his e-bike, with a squirrel in the basket and a camera on a stick.</span><br><br><span id="ab1c">When he was a kid, his mom took him to breakfast at a restaurant with an arcade game, and he never forgot it. He learned to type in a high school typing class.</span><br><br><span id="ab1d">This game is for anyone learning to type, and for veterans relearning after an injury. Nobody gets left behind.</span> <span id="ab1e">Find him on YouTube.</span></p></div>
   <div class="credit" id="ab4"><span>Created by</span><a class="nm" href="https://www.youtube.com/@SquirrelHunterXP" target="_blank" rel="noopener">Squirrel Hunter XP</a><span>on</span><a href="https://www.youtube.com/@SquirrelHunterXP" target="_blank" rel="noopener"><img alt="YouTube" src="data:image/png;base64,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"></a></div>
-  <div class="row"><button class="btn" data-go="credits">CREDITS</button><button class="btn gold" data-go="menu">BACK TO MENU</button></div>
+  <div class="row"><button class="btn" data-go="credits">CREDITS</button><button class="btn gold" data-go="more">BACK</button></div>
  </div></div>
 
- <div class="screen" id="credits"><div class="card box" style="width:660px;height:430px;overflow:hidden;justify-content:flex-start;padding:0"><div id="crRoll" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px;touch-action:none"></div></div><button class="btn gold" data-go="menu" style="position:absolute;right:30px;bottom:18px">BACK TO MENU</button></div>
+ <div class="screen" id="credits"><div class="card box" style="width:660px;height:430px;overflow:hidden;justify-content:flex-start;padding:0"><div id="crRoll" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px;touch-action:none"></div></div><button class="btn gold" data-go="more" style="position:absolute;right:30px;bottom:18px">BACK TO MENU</button></div>
 
  <div class="screen" id="pause"><div class="card box" style="width:520px"><h2>AT EASE</h2>
   <button class="btn gold" id="bRes" style="width:100%">RESUME</button>
@@ -364,7 +429,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
   <div class="row"><button class="btn" data-go="handsetup">HAND SETUP</button><button class="btn" data-fs>FULL SCREEN</button><button class="btn red" id="bPMenu">MAIN MENU</button></div></div></div>
  <div class="screen" id="result"><div class="card box" style="width:600px"><h2 id="rT"></h2><div class="stars" id="rS"></div><p id="rP"></p><div id="rB" class="box2"></div>
   <div class="row"><button class="btn gold" id="bNext">NEXT</button><button class="btn" id="bRetry">AGAIN</button><button class="btn" id="bCert">PRINT CERTIFICATE</button><button class="btn" id="bRMap">MISSIONS</button><button class="btn" id="bRMenu">MAIN MENU</button></div></div></div>
- <div class="screen" id="reset"><div class="card box" style="width:560px"><h2>RESET TO PRIVATE?</h2><p>This clears your stars, lessons, paints, analyzer results and hand setup, and puts every setting back: Light theme, sound <span id="rSnd"></span>, music on, voice every time, normal text, Big Screen off, high contrast off, read-aloud on in lessons, normal keys, access options off.</p><div class="row"><button class="btn red" id="bReset">RESET TO PRIVATE</button><button class="btn gold" data-go="menu">CANCEL</button></div></div></div>
+ <div class="screen" id="reset"><div class="card box" style="width:560px"><h2>RESET TO PRIVATE?</h2><p>This clears your stars, lessons, paints, Special Typing progress, analyzer results and hand setup, and puts every setting back: Light theme, sound <span id="rSnd"></span>, music on, voice every time, normal text, Big Screen off, high contrast off, read-aloud on in lessons, normal keys, access options off.</p><div class="row"><button class="btn red" id="bReset">RESET TO PRIVATE</button><button class="btn gold" data-back>CANCEL</button></div></div></div>
  <div class="screen" id="fsb"><div class="card box" style="width:540px"><h2>FULL SCREEN BLOCKED</h2><p style="text-align:left">This window won't allow full screen. Open the game's own link in Chrome or Edge, or use "Add to Home Screen" (Edge may call it "Add to phone"). On iPhone, use Share, then Add to Home Screen.</p><button class="btn gold" data-back>ROGER THAT</button></div></div>
  <div class="screen" id="kbreq"><div class="card box" style="width:560px"><h2>KEYBOARD REQUIRED</h2><p>Keyboard Recon teaches typing on a real keyboard. Plug one in or pair a Bluetooth keyboard with this phone or tablet, then press any key.</p><div class="row"><button class="btn gold" id="kbOk">I HAVE A KEYBOARD</button><button class="btn" data-go="menu">MAIN MENU</button></div></div></div>
  <div class="screen" id="brk"><div class="card box" style="width:560px"><h2 id="brkT">SHAKE IT OUT</h2><p id="brkP">Hands off the keys. Shake out your hands, roll your wrists, take a breather.</p><div class="stars" id="brkN" style="font-size:60px">20</div><button class="btn gold" id="brkGo">BACK TO WORK</button></div></div>
@@ -867,11 +932,14 @@ const RK=[[0,'PVT','PRIVATE'],[3,'PV2','PRIVATE SECOND CLASS'],[8,'PFC','PRIVATE
 const SND={m:80,mu:25,v:75,fx:80,mus:1,mute:0,chat:0,txt:0,read:1,voices:{calm:1,field:1,story:1,typos:1}};
 const ACC={mode:'ten',hand:'L',fingers:null,place:null,flipKey:'Space',flipStyle:'hold',sticky:0,debounce:0,norepeat:1,pace:0,paceLock:0,paceStart:0,breaks:0,cap:0,twoBefore:null,swap:{},react:0,bounce:0,dvic:''};
 const NL=21;// lessons
-const DEF=()=>({unit:1,st:Object.fromEntries(UNITS.map(U=>[U.id,Array(7).fill(0)])),ls:Array(NL).fill(0),lsLong:0,sched:0,fp:0,recon:0,won:0,secret:0,endBest:0,rib:0,paint:'classic',paints:{},orders:{},theme:'light',big:0,tx:0,hc:0,letters:0,fcol:1,norot:0,snd:{...SND,voices:{...SND.voices}},acc:{...ACC,swap:{}},binds:{},best:{},hist:[],certName:'',an:null,profiles:[null,null,null],kbSeen:0,sig:0,ntop:0,day:{d:'',min:0}});
+// Special Typing progress (Dec 16, 2026): m=Morse, t=tap code, b=braille, h=hand letters and signals, sl=Slate Check settings, see=Morse light/sound/dots, bak=backup reminder
+const SXD=()=>({m:{n:2,hist:[],at:0,eff:8,ld:0,legend:0,plat:0,key:0,keyBest:0,intro:0,cbBest:0},t:{n:0,lis:0,snd:0,wall:0},b:{g1:5,g1ok:0,g2:0,six:0,hist:[]},h:{n:0,w:0,sig:0,mir:0,hist:[]},sl:{size:'card',side:'read',g:1,nums:1,order:1,text:'Squirrel Hunter XP'},see:{snd:1,lt:1,dots:0,voice:1},bak:{t:0,p:0,later:''}});
+const sxFix=p=>{const d=SXD();if(!p||typeof p!=='object')return d;for(const k in d)d[k]={...d[k],...(p[k]&&typeof p[k]==='object'?p[k]:{})};return d};
+const DEF=()=>({unit:1,st:Object.fromEntries(UNITS.map(U=>[U.id,Array(7).fill(0)])),ls:Array(NL).fill(0),lsLong:0,sched:0,fp:0,recon:0,won:0,secret:0,endBest:0,rib:0,paint:'classic',paints:{},orders:{},theme:'light',big:0,tx:0,hc:0,letters:0,fcol:1,norot:0,snd:{...SND,voices:{...SND.voices}},acc:{...ACC,swap:{}},binds:{},best:{},hist:[],certName:'',an:null,profiles:[null,null,null],kbSeen:0,sig:0,ntop:0,day:{d:'',min:0},sx:SXD()});
 let S=DEF(),TAMPER=0;
 const sg=()=>h32('KR'+UNITS.map(U=>S.st[U.id].join('')).join('|')+S.ls.join('')+S.fp+S.recon+S.won+S.secret+S.rib+Object.keys(S.paints).sort().join(',')+'climb');
 const sign_=()=>{S.sig=sg()};
-try{const p=JSON.parse(localStorage.getItem(SAVE));if(p&&typeof p==='object'){const d=DEF();S={...d,...p,snd:{...SND,...p.snd,voices:{...SND.voices,...(p.snd&&p.snd.voices)}},acc:{...ACC,...p.acc,swap:{...(p.acc&&p.acc.swap)}},binds:p.binds||{},best:p.best||{},hist:Array.isArray(p.hist)?p.hist.slice(-60):[],profiles:Array.isArray(p.profiles)?p.profiles.slice(0,3):[null,null,null],paints:p.paints||{},orders:p.orders||{}};
+try{const p=JSON.parse(localStorage.getItem(SAVE));if(p&&typeof p==='object'){const d=DEF();S={...d,...p,snd:{...SND,...p.snd,voices:{...SND.voices,...(p.snd&&p.snd.voices)}},acc:{...ACC,...p.acc,swap:{...(p.acc&&p.acc.swap)}},binds:p.binds||{},best:p.best||{},hist:Array.isArray(p.hist)?p.hist.slice(-60):[],profiles:Array.isArray(p.profiles)?p.profiles.slice(0,3):[null,null,null],paints:p.paints||{},orders:p.orders||{},sx:sxFix(p.sx)};
  const st=d.st;for(const U of UNITS){const a=p.st&&p.st[U.id];if(Array.isArray(a))a.slice(0,7).forEach((v,i)=>st[U.id][i]=clamp(v|0,0,3))}S.st=st;S.ls=Array.isArray(p.ls)?d.ls.map((_,i)=>clamp(p.ls[i]|0,0,3)):d.ls;
  if(!UNITS[S.unit])S.unit=1;if(p.sig!==sg()){TAMPER=1;const keep=S;S=DEF();for(const k of['snd','acc','binds','theme','big','tx','hc','letters','fcol','certName','an','profiles','hist','best'])S[k]=keep[k];sign_()}}}catch(e){}
 if(!S.sndV){const o=S.snd;if([o.m,o.mu,o.v,o.fx].join()==='80,25,75,80'||[o.m,o.mu,o.v,o.fx].join()==='75,15,55,60'){o.m=80;o.mu=25;o.v=75;o.fx=80}S.sndV=2}
@@ -1518,41 +1586,43 @@ function codeMsg(t,c){const m=$(cur==='radio'?'#kMsg':'#cMsg');m.textContent=t;m
 const locked=()=>{if(performance.now()<lockT){FX.bad();codeMsg('Locked. Try again in '+Math.ceil((lockT-performance.now())/1000)+' seconds.','#d9472b');return true}return false},missC=t=>{if(++wrong>=3){wrong=0;lockT=performance.now()+30000}FX.bad();codeMsg(t,'#d9472b')};
 // save code: stars (5 units x 7 levels), lessons (21), flags, endless best, ribbons, paints
 function saveBytes(){const d=[...UNITS.flatMap(U=>S.st[U.id]),...S.ls];const by=[];for(let i=0;i<d.length;i+=4){let v=0;for(let k=0;k<4;k++)v|=(d[i+k]||0)<<k*2;by.push(v)}by.push((S.fp?1:0)|(S.recon?2:0)|(S.won?4:0)|(S.secret?8:0));by.push(clamp(S.endBest,0,255));by.push(clamp(S.rib,0,255));const pk=Object.keys(PAINTS);let pm=0;pk.forEach((k,i)=>{if(S.paints[k]&&i<16)pm|=1<<i});by.push(pm&255,pm>>8&255);return by}
-function saveCode(){const by=[1,...saveBytes()];const h=h32('k'+by.join());by.push(h&255,h>>8&255,h>>16&255);const R=rng(h&255^0x5a);const o=by.map((v,i)=>i===by.length-3?v:v^(R()*256|0));let bits='',s='';for(const v of o)bits+=v.toString(2).padStart(8,'0');while(bits.length%5)bits+='0';for(let i=0;i<bits.length;i+=5)s+=B32[parseInt(bits.slice(i,i+5),2)];return'KR-'+s.match(/.{1,5}/g).join('-')}
-function loadCode(t){const s=t.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^KR/,'').replace(/I/g,'J').replace(/O/g,'Q').replace(/0/g,'Q').replace(/1/g,'L');const N=1+saveBytes().length+3;if(s.length!==Math.ceil(N*8/5))return 0;let bits='';for(const c of s){const i=B32.indexOf(c);if(i<0)return 0;bits+=i.toString(2).padStart(5,'0')}const o=[];for(let i=0;i<N;i++)o.push(parseInt(bits.slice(i*8,i*8+8),2));const k=o[N-3],R=rng(k^0x5a),by=o.map((v,i)=>i===N-3?v:v^(R()*256|0)),h=h32('k'+by.slice(0,N-3).join());if((h&255)!==by[N-3]||(h>>8&255)!==by[N-2]||(h>>16&255)!==by[N-1])return 0;if(by[0]!==1)return 0;
+function sxBytes(){const x=S.sx;return[x.m.n,x.m.ld|(x.m.legend?128:0),clamp(x.m.keyBest|0,0,255),x.t.n,x.b.g1,x.b.g2,x.h.n,x.h.sig,clamp(x.h.w|0,0,255),clamp(x.m.cbBest|0,0,255)]}
+function sxApply(a){const x=S.sx;x.m.n=clamp(a[0],2,MORSE_ORDER.length);x.m.ld=a[1]&127;x.m.legend=a[1]&128?1:0;x.m.keyBest=a[2];x.t.n=clamp(a[3],0,25);x.b.g1=clamp(a[4],5,26);x.b.g2=clamp(a[5],0,G2W.length);x.h.n=clamp(a[6],0,26);x.h.sig=clamp(a[7],0,SIGS.length);x.h.w=a[8];x.m.cbBest=a[9]}
+function saveCode(){const by=[2,...saveBytes(),...sxBytes()];const h=h32('k'+by.join());by.push(h&255,h>>8&255,h>>16&255);const R=rng(h&255^0x5a);const o=by.map((v,i)=>i===by.length-3?v:v^(R()*256|0));let bits='',s='';for(const v of o)bits+=v.toString(2).padStart(8,'0');while(bits.length%5)bits+='0';for(let i=0;i<bits.length;i+=5)s+=B32[parseInt(bits.slice(i,i+5),2)];return'KR-'+s.match(/.{1,5}/g).join('-')}
+function loadCode(t){const s=t.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^KR/,'').replace(/I/g,'J').replace(/O/g,'Q').replace(/0/g,'Q').replace(/1/g,'L');const N0=1+saveBytes().length+3,N=s.length===Math.ceil((N0+10)*8/5)?N0+10:N0;if(s.length!==Math.ceil(N*8/5))return 0;let bits='';for(const c of s){const i=B32.indexOf(c);if(i<0)return 0;bits+=i.toString(2).padStart(5,'0')}const o=[];for(let i=0;i<N;i++)o.push(parseInt(bits.slice(i*8,i*8+8),2));const k=o[N-3],R=rng(k^0x5a),by=o.map((v,i)=>i===N-3?v:v^(R()*256|0)),h=h32('k'+by.slice(0,N-3).join());if((h&255)!==by[N-3]||(h>>8&255)!==by[N-2]||(h>>16&255)!==by[N-1])return 0;if(by[0]!==(N===N0?1:2))return 0;
  const nd=UNITS.length*7+NL,nb=Math.ceil(nd/4),d=by.slice(1,1+nb).flatMap(v=>[v&3,v>>2&3,v>>4&3,v>>6&3]).slice(0,nd);const f=by[1+nb];
  // check the unlock rules: no level beaten without the one before (unless a pass opened it), no Vortex without the footprint
  const st={};UNITS.forEach((U,i)=>st[U.id]=d.slice(i*7,i*7+7));const recon=!!(f&2),fp=!!(f&1);for(const U of UNITS){const a=st[U.id];if(a[6]&&!fp)return-1;if(!recon)for(let i=1;i<6;i++)if(a[i]&&!a[i-1])return-1}
- for(const U of UNITS)S.st[U.id]=st[U.id];S.ls=d.slice(UNITS.length*7);S.fp=fp?1:0;S.recon=recon?1:0;S.won=f&4?1:0;S.secret=f&8?1:0;S.endBest=by[2+nb];S.rib=by[3+nb];const pm=by[4+nb]|by[5+nb]<<8;Object.keys(PAINTS).forEach((p,i)=>{if(pm&1<<i)S.paints[p]=1});sign_();store();return 1}
-function tryCode(){const t=$('#cIn').value.trim(),k=t.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!k||locked())return;
+ for(const U of UNITS)S.st[U.id]=st[U.id];S.ls=d.slice(UNITS.length*7);S.fp=fp?1:0;S.recon=recon?1:0;S.won=f&4?1:0;S.secret=f&8?1:0;S.endBest=by[2+nb];S.rib=by[3+nb];const pm=by[4+nb]|by[5+nb]<<8;Object.keys(PAINTS).forEach((p,i)=>{if(pm&1<<i)S.paints[p]=1});if(N!==N0)sxApply(by.slice(N0-3,N-3));sign_();store();return 1}
+function tryCode(){$('#cPick').innerHTML='';const t=codeFromText($('#cIn').value.trim()),k=t.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!k||locked())return;
  if(k===RECON.replace(/-/g,'')){wrong=0;if(S.recon){FX.click();codeMsg('Recon Pass already on file.');return}S.recon=1;sign_();store();FX.ok();codeMsg('RECON PASS ACCEPTED. Levels 1 to 6 are open. The Vortex still needs the footprint, and the classified map stays classified. Recon only, Private. You still earn the rest.');$('#cOut').value=saveCode();return}
  const w=weekNow();for(const[tag,lv]of ORDERS){for(const dw of[0,-1,1]){if(k===orderCode(tag,w+dw).replace(/-/g,'')){wrong=0;if(dw<0){codeMsg('These orders have expired. Check the channel for this week\'s orders.');return}if(dw>0){codeMsg('Those orders are not active yet.');return}S.orders[tag]=w;store();FX.ok();codeMsg('ORDERS ACCEPTED: '+LEVELS[lv].n+' is open this week on every unit except Special Forces.');return}}}
  if(k===visitCode(w).replace(/-/g,'')){wrong=0;const td=new Date().toDateString();if(S.visit===td){codeMsg('One visit a day, Private. Come back tomorrow.');return}S.visit=td;store();FX.ok();codeMsg('VISITOR PASS. Three minutes. Go.');setTimeout(()=>startBattle(1,{visit:1}),900);return}
  for(const tag of['candy','spook','flag','vets','NEON']){const y=new Date().getFullYear();if(k===gearCode(tag,tag==='NEON'?'':y).replace(/-/g,'')){wrong=0;const m=new Date().getMonth(),d=new Date().getDate();const inWin=tag==='NEON'||tag==='candy'&&m===11||tag==='spook'&&m===9||tag==='vets'&&m===10||tag==='flag'&&(m===5||m===4&&d>=25||m===6&&d<=4);if(!inWin){codeMsg('That paint is only issued in its season.');return}const p=tag==='NEON'?'neon':tag;S.paints[p]=1;sign_();store();FX.ok();codeMsg(PAINTS[p].n+' keyboard paint issued. Find it in the Barracks.');return}}
  const g=GUESS[k];if(g){FX.click();if(g==='dream'){codeMsg('Hmm. Something feels strange…');setTimeout(()=>startBattle(1,{dream:1}),900)}else codeMsg(g);return}
  if(k==='CLIMBTOGLORY'){codeMsg('That word belongs at the Vortex, Soldier. It only works there.');return}
- const r=loadCode(t);if(r>0){FX.ok();vo('save',{force:1});wrong=0;codeMsg('Code accepted. '+total()+' stars loaded.');$('#cOut').value=saveCode();rankUI()}else if(r<0)missC('NICE TRY, PRIVATE. Drop and give me twenty.');else missC("That's not a code, Private. Check for typos.")}
+ const r=codeLoad(t);if(r===2||r===3){wrong=0;return}if(r>0){FX.ok();vo('save',{force:1});wrong=0;codeMsg('Code accepted. '+total()+' stars loaded.');$('#cOut').value=saveCode();rankUI();$('#cPick').append(bt('UNDO',()=>{S=JSON.parse(UNDO);S.sx=sxFix(S.sx);sign_();store();UNDO=null;$('#cPick').innerHTML='';$('#cOut').value=saveCode();rankUI();codeMsg('Undone. Your old save is back.')}))}else if(r<0)missC('NICE TRY, PRIVATE. Drop and give me twenty.');else missC("That's not a code, Private. Check for typos.")}
 function tryRadio(){const k=$('#kIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!k||locked())return;if(k==='CLIMBTOGLORY'){codeMsg('Not on this radio. That word belongs at the Vortex.');return}const c=RC[h32('r'+k)];if(!c){missC('Static. Nobody on that channel.');return}wrong=0;FX.star();$('#kIn').value='';const L=['iron','flip','red','gold','hooah','zulu','open'];if(c==='off')for(const q of L)CH_[q]=0;else if(c==='all')for(const q of L)CH_[q]=1;else CH_[c]=CH_[c]?0:1;codeMsg(CH_.any()?'CHEATS ON. No stars until you sign off.':'Radio silent. Back to regular duty.');labels()}
 function rankUI(){const i=rankI(),t=total(),n=RK[i+1];$('#rank').textContent=`${RK[i][1]} ${RK[i][2]} · ★ ${t}${n?' · NEXT AT '+n[0]:''}${CH_.any()?' · CHEATS ON':''}`}
 const lvOpen=(u,i)=>{if(CH_.open)return true;if(i===0)return true;if(i===6)return!!S.fp&&(S.st[u][5]>0||S.recon&&u!=='sf');if(S.st[u][i-1]>0)return true;if(S.recon&&u!=='sf')return true;const o=ORDERS.find(x=>x[1]===i);if(o&&S.orders[o[0]]===weekNow()&&u!=='sf')return true;return false};
 
 /* ---------- screens ---------- */
 let cur='menu',backStack=[],fromScreen='menu';
-function musicFor(id){if(['menu','brief','settings','sound','about','manual','barracks','code','access','controls','testpick','wacky','numpick','cadpick','special','lessons','analyzer','handsetup','keycheck','profile','dvic','reset','credits'].includes(id)){if(id==='lessons'&&storyLessons)music('school');else music('main-menu')}else if(id==='story')music('sunrise');else if(id==='atest')musicStop()}
+function musicFor(id){if(['menu','brief','settings','sound','about','manual','barracks','code','access','controls','testpick','wacky','numpick','cadpick','special','lessons','analyzer','handsetup','keycheck','profile','dvic','reset','credits','normal','more','spdoor'].includes(id)){if(id==='lessons'&&storyLessons)music('school');else music('main-menu')}else if(id==='story')music('sunrise');else if(id==='atest'||id==='sx')musicStop()}
 let storyLessons=0;
-function show(id,opt={}){const was=cur;if(was&&was!==id&&!['pause','sound','settings','handsetup','controls','fsb','brk','kbreq'].includes(id)&&!['pause','sound','settings','handsetup','controls','fsb','brk','kbreq'].includes(was))fromScreen=was;if(id!==was&&!opt.keep)hush();if(['pause','sound','settings','handsetup','controls','access','analyzer','fsb','brk','kbreq','keycheck','profile','dvic','code','radio'].includes(id)&&was&&was!==id)backStack.push(was);if(id==='menu')backStack=[];
+function show(id,opt={}){const was=cur;if(was&&was!==id&&!['pause','sound','settings','handsetup','controls','fsb','brk','kbreq'].includes(id)&&!['pause','sound','settings','handsetup','controls','fsb','brk','kbreq'].includes(was))fromScreen=was;if(id!==was&&!opt.keep)hush();if(['pause','sound','settings','handsetup','controls','access','analyzer','fsb','brk','kbreq','keycheck','profile','dvic','code','radio','reset'].includes(id)&&was&&was!==id&&!opt.back)backStack.push(was);if(id==='menu')backStack=[];
  cur=id;fi=-1;$$('.pf').forEach(b=>b.classList.remove('pf'));$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('#toast').style.display='none';listen=null;bigOff();
  const inPlay=(B&&B.phase!=='done')||(CD&&!CD.done);if(!['pause','sound','settings','handsetup','controls','fsb','brk','access','keycheck','dvic','profile','analyzer'].includes(id)||!inPlay){if(id!=='type'&&TY.on&&id!=='brk'&&id!=='pause'&&id!=='sound'&&id!=='settings'&&id!=='handsetup'){TY.on=0}if(!['pause','sound','settings','handsetup','controls','fsb','brk'].includes(id)){if(B){B=null}if(CD){kill(CD.src,.1);CD=null}$('#hud').classList.remove('on');SCN=null}}
  if(id!=='atest'&&AT&&AT.phase!=='done'){AT=null;AN.bucket='bg';speakStop()}
  if(!inPlay&&id!=='type')musicFor(id);
  if(id==='menu'){rankUI();if(was&&was!=='menu'&&!opt.quiet)vo('welcome')}
- if(id==='brief')briefUI();if(id==='lessons')lessonsUI();if(id==='code'){$('#cOut').value=saveCode();$('#cIn').value='';$('#cMsg').textContent='';vo('save')}if(id==='radio'){$('#kIn').value='';$('#kMsg').textContent=''}
+ if(id==='brief')briefUI();if(id==='lessons')lessonsUI();if(id==='code'){$('#cOut').value=saveCode();$('#cIn').value='';$('#cMsg').textContent='';$('#cPick').innerHTML='';$('#qrBox').style.display='none';$('#cMain').style.display='flex';vo('save')}if(id==='radio'){$('#kIn').value='';$('#kMsg').textContent=''}
  if(id==='manual')manualUI();if(id==='story')read('story',1);if(id==='about'){read('about')}if(id==='credits')creditsStart();if(id==='reset')$('#rSnd').textContent=[SND.m,SND.mu,SND.v,SND.fx].join(' / ');
  if(id==='settings')setUI();if(id==='sound')sndUI();if(id==='controls')conUI();if(id==='access'){accUI();vo('access')}if(id==='handsetup'){hsUI();vo('handsetup')}if(id==='analyzer')anUI();if(id==='atest')atStart();if(id==='barracks')brUI();if(id==='keycheck'){if(!KC)KC={mode:'check',got:{},pick:null,dead:{}};kcUI()}if(id==='profile')apUI();if(id==='dvic')$('#dvMsg').textContent=S.acc.react?`On file: reaction ${S.acc.react} ms${S.acc.bounce?', bounce '+S.acc.bounce+' ms':''}.`:'';
- if(id==='testpick'){vo('test');$('#tpBest').textContent=S.best.test?`Your best: ${S.best.test} net WPM`:'';$('#certName').value=S.certName||''}if(id==='wacky'){wackUI();vo('wacky')}if(id==='numpick'){vo('numpad');numUI()}if(id==='cadpick')cadUI();if(id==='special'){spUI();vo('special')}
+ if(id==='testpick'){vo('test');$('#tpBest').textContent=S.best.test?`Your best: ${S.best.test} net WPM`:'';$('#certName').value=S.certName||''}if(id==='wacky'){wackUI();vo('wacky')}if(id==='numpick'){vo('numpad');numUI()}if(id==='cadpick')cadUI();if(id==='special'){spUI();vo('special')}if(id==='spdoor')spDoorUI();if(id==='menu')bakUI();
  labels();layout()}
-function goBack(){if(listen){listen=null;conUI();return}FX.click();if(cur==='pause'){resume();return}if(cur==='type'){quitType();return}if(cur==='keycheck'){kcDone();return}if(cur==='handsetup'){hsSave();return}if(cur==='clip'){show('wacky');return}if(cur==='radio'){show('about');return}if(cur==='atest'){show('menu');return}
- const b=backStack.pop();if(b&&b!==cur){if(b==='pause'&&(B||CD||TY.on)){show('pause');return}show(b);return}if(cur&&cur!=='menu')show('menu')}
+function goBack(){if(listen){listen=null;conUI();return}FX.click();if(cur==='pause'){resume();return}if(cur==='type'){quitType();return}if(cur==='keycheck'){kcDone();return}if(cur==='handsetup'){hsSave();return}if(cur==='clip'){show('wacky');return}if(cur==='radio'){show('about');return}if(cur==='atest'){show('normal');return}if(cur==='sx'){sxBack();return}
+ const b=backStack.pop();if(b&&b!==cur){if(b==='pause'&&(B||CD||TY.on)){show('pause',{back:1});return}show(b,{back:1});return}if(cur&&cur!=='menu')show(DOOR[cur]||'menu')}
 function quitType(){if(!TY.on){show('menu');return}const k=TY.kind;TY.on=0;speakStop();if(k==='lesson')show('lessons');else if(k==='test')show('testpick');else if(k==='wacky')show('wacky');else if(k==='num')show('numpick');else if(k==='drill')show('special');else show('menu')}
 function labels(){rankUI();$$('[data-hc]').forEach(b=>b.textContent='HIGH CONTRAST: '+(S.hc?'ON':'OFF'))}
 function pause(){if(paused)return;if(B&&B.phase!=='done'||CD&&!CD.done||TY.on&&cur==='type'){paused=true;if(CD&&CD.src){kill(CD.src,.05);CD.src=null;CD.metro=1;CD.pausedAt=clock()-CD.t0}show('pause')}}
@@ -1580,7 +1650,7 @@ $('#stGo').onclick=()=>{FX.ok();show('brief')};
 function lessonsUI(){$('#lsTitle').textContent=storyLessons?'KEYBOARD RECON SCHOOL':'REGULAR MODE · TYPING CLASS';$('#lShort').classList.toggle('sel',!S.lsLong);$('#lLong').classList.toggle('sel',!!S.lsLong);$('#lSched').textContent='CLASS SCHEDULE: '+(S.sched?'ON':'OFF');$('#lPace').textContent=`Hand Setup: ${setupName()} · Pace ${Math.floor(paceStart())}`;
  const L=$('#lList');L.innerHTML='';LES.forEach((l,i)=>{const op=i===0||S.ls[i-1]>0||S.recon||CH_.open;const d=document.createElement('div');d.className='cr';d.innerHTML=`<span><b class="g">${i+1}.</b> ${l.n}<small>${S.ls[i]?'★'.repeat(S.ls[i]):op?'not done yet':'🔒 finish lesson '+i}</small></span><button class="btn${op?'':' lock'}">${S.ls[i]?'AGAIN':'START'}</button>`;d.lastChild.onclick=()=>{if(!op){FX.bad();return}FX.ok();startLesson(i)};L.append(d)});
  let note='';if(S.sched){const td=new Date().toDateString();note=S.lastClass===td?'Today\'s drill is done. Weekly test: Typing Test, 3 minutes, on Fridays.':'Class schedule: one lesson a day, a 3-minute typing test every Friday.'+(new Date().getDay()===5?' Today is Friday: test day!':'')}$('#lNote').textContent=note||'Short lessons: 4 lines, about 3 minutes, 2 new keys. Long: 9 lines, about 8 minutes. Every Hand Setup earns full stars.'}
-$('#lShort').onclick=()=>{S.lsLong=0;store();FX.click();lessonsUI();vo('lessonpick')};$('#lLong').onclick=()=>{S.lsLong=1;store();FX.click();lessonsUI()};$('#lSched').onclick=()=>{S.sched^=1;store();FX.click();lessonsUI()};$('#lBack').onclick=()=>{FX.click();show(storyLessons?'brief':'menu')};
+$('#lShort').onclick=()=>{S.lsLong=0;store();FX.click();lessonsUI();vo('lessonpick')};$('#lLong').onclick=()=>{S.lsLong=1;store();FX.click();lessonsUI()};$('#lSched').onclick=()=>{S.sched^=1;store();FX.click();lessonsUI()};$('#lBack').onclick=()=>{FX.click();show(storyLessons?'brief':'normal')};
 function startLesson(i){if(needKb())return;buildPlan();const L=LES[i],story=storyLessons;const lines=lessonLines(i,S.lsLong);const nk=L.k?[...L.k].map(c=>c===';'?'semicolon':c===','?'comma':c==='.'?'period':c==='/'?'slash':c.toUpperCase()).join(' and '):'';
  startType({kind:'lesson',title:'LESSON '+(i+1)+' · '+L.n.toUpperCase(),lines,mode:'wait',story,music:story?'school':null,voice:story?(i===0?'homerow':S.acc.mode==='one'&&i<2?'onehand':'newkeys'):null,voice2:story&&i===0?'bumps':null,hint:nk?`New keys: ${nk}. ${L.home?'Feel the bumps on F and J.':'Reach, then come back home.'}`:L.caps?'Shift with the other hand\'s pinky.':'',read:true,
   end:s=>{const n=s.acc>=97?3:s.acc>=90?2:1;const before=rankI();if(n>S.ls[i])S.ls[i]=n;if(S.ls.every(v=>v===3))S.paints.dcu=1;S.lastClass=new Date().toDateString();sign_();store();const pb=s.wpm>(S.best['l'+i]||0);if(pb)S.best['l'+i]=s.wpm;store();TY.on=0;
@@ -1642,6 +1712,7 @@ function setUI(){const L=$('#setList'),y=L.scrollTop;L.innerHTML='';
  row(L,'TYPING ANALYZER','What the analyzer has found while you play','OPEN',()=>show('analyzer'),'gold');
  row(L,'DISABLED VETERAN ACCESS','Hand Setup, Keyboard Check, Key Swap, Auto pace, DVIC, Access Code','OPEN',()=>show('access'),'gold');
  row(L,'AUTO-ROTATE','Turns the game sideways on a phone held upright',S.norot?'OFF':'ON',()=>{S.norot^=1;store();layout()});
+ row(L,'RESET PROGRESS','Clears stars, lessons, Special Typing and settings. Save a code first.','RESET',()=>show('reset'),'red');
  L.scrollTop=y}
 function sndUI(){$$('.sl input').forEach(i=>{i.value=S.snd[i.dataset.v];i.nextElementSibling.textContent=i.value});$('#sMus').textContent='MUSIC: '+(S.snd.mus?'ON':'OFF');$('#sChat').textContent='VOICE: '+['EVERY TIME','ONCE PER 30 S','ONCE PER 2 MIN','OFF'][S.snd.chat];$('#sTxt').textContent='RADIO TEXT: '+['NORMAL','BIG','BIGGER'][S.snd.txt];$('#sRead').textContent='READ WORDS ALOUD: '+(S.snd.read?'ON':'OFF');$('#sMute').textContent='MUTE ALL: '+(S.snd.mute?'ON':'OFF');
  const V=$('#sVoices');V.innerHTML='';for(const[k,n,line]of[['calm','CHESTNUT (SCHOOL)','again'],['field','CHESTNUT (FIELD)','inbound'],['story','STORYTELLER','st5'],['typos','TYPOS',null]]){const b=document.createElement('button');b.className='btn'+(S.snd.voices[k]?' sel':'');b.style.fontSize='12px';b.textContent=(S.snd.voices[k]?'☑ ':'☐ ')+n;b.onclick=()=>{S.snd.voices[k]^=1;store();FX.tick();sndUI()};const p=document.createElement('button');p.className='btn';p.textContent='▶';p.style.minWidth='44px';p.onclick=()=>{chatT=-1e9;if(line)vo(line,{force:1,force2:1});else{whT=0;whisper()}};V.append(b,p)}}
@@ -1697,7 +1768,7 @@ let hsHit=[];
 $('#hands').addEventListener('pointerup',e=>{if(S.acc.mode!=='pick')return;const r=$('#hands').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1480,y=(e.clientY-r.top)/r.height*400;const h=hsHit.find(h=>Math.hypot(h.x-x,h.y-y)<h.r);if(!h)return;const on=S.acc.fingers;on[h.f]=on[h.f]===1?2:on[h.f]===2?0:1;FX.tick();hsUI()});
 function hsKey(e){if(!hsPlace)return false;const f=hsPlace.list[hsPlace.i];if(!KEY[e.code]){return true}S.acc.place=S.acc.place||{};S.acc.place[f]=e.code;FX.key();hsPlace.i++;if(hsPlace.i>=hsPlace.list.length){hsPlace=null;toast('Placement saved. Lessons rebuild around your home keys.',2.5)}hsUI();return true}
 function hsSave(stay){buildPlan();store();hsPlace=null;if(!stay)goBackFrom('handsetup')}
-function goBackFrom(id){const b=backStack.pop();if(b==='pause'&&(B||CD||TY.on)){show('pause');return}show(b||'access')}
+function goBackFrom(id){const b=backStack.pop();if(b==='pause'&&(B||CD||TY.on)){show('pause',{back:1});return}show(b||'access',{back:1})}
 $('#hsDone').onclick=()=>{FX.ok();hsSave()};
 /* ---------- Keyboard Check and Key Swap ---------- */
 let KC=null;
@@ -1799,9 +1870,9 @@ NOT MEDICAL ADVICE — just a recommendation. Squirrel Hunter XP · Claude AI
 `}
 let clearArm=0;$('#anClear').onclick=()=>{if(!clearArm){clearArm=1;$('#anClear').textContent='SURE? TAP AGAIN';FX.warn1();setTimeout(()=>{clearArm=0;$('#anClear').textContent='CLEAR RESULTS'},3000);return}clearArm=0;$('#anClear').textContent='CLEAR RESULTS';S.an={bg:anBlank(),test:anBlank(),testDone:0};store();FX.ok();toast('Analyzer results cleared');anUI()};
 $('#anRetest').onclick=()=>{FX.ok();show('atest')};
-$('#atQuit').onclick=()=>{FX.click();speakStop();AT=null;AN.bucket='bg';show('menu')};$('#atSkip').onclick=()=>{if(AT&&AT.phase==='go'){FX.click();roundEnd()}else if(AT&&(AT.phase==='say'||AT.phase==='off'||AT.phase==='ready')){speakStop();AT.phase='off';AT.t=1}};
+$('#atQuit').onclick=()=>{FX.click();speakStop();AT=null;AN.bucket='bg';show('normal')};$('#atSkip').onclick=()=>{if(AT&&AT.phase==='go'){FX.click();roundEnd()}else if(AT&&(AT.phase==='say'||AT.phase==='off'||AT.phase==='ready')){speakStop();AT.phase='off';AT.t=1}};
 /* ---------- Field Manual, Storyline, About, Credits ---------- */
-const MAN=[['THE GOAL','Learn to type from home row up, then hold the line against the Typos. Typing a word right is the only thing that hurts a Typo.'],['STORY MODE','Seven levels, dusk to dawn: Keyboard Recon School at Fort Drum, the Black River Trail, Poors Island, downtown Watertown, Sackets Harbor, Thompson Park and the Vortex.'],['REGULAR MODE','Just the lessons. No music, no talking, no story. Same Hand Setup, Auto pace and stars.'],['BATTLE','Start typing the word on any Typo; the game locks onto it. Finish the word to knock it down. Backspace fixes a letter.'],['UNITS','Junior Squirrel can\'t lose. Boot Camp: a wrong key lets the Typo step closer. Mountain Infantry: backspace it. Rangers: backspace, and the Typo speeds up. Special Forces: a wrong key resets the word. On Rangers and Special Forces your typos spawn more Typos.'],['TRAIL SAFETY','Walkers and bikers come first. You can never hit one. Type "on your left" to pass. Trying to fire past one is a safety violation.'],['HAZELNUT','Clean words fill his meter. Then type a power-up: airstrike, slowmo, short (short words) or sandbags. F4 or a controller button uses the first one.'],['SPEED DUELS','Bosses type too, a little faster than your own average. First to the end of the line wins.'],['THE CODE WORD','The footprint at Sackets Harbor gives the first letters. At the Vortex, type the whole motto to seal it.'],['ENDLESS','Hold as long as you can. The map changes every three waves. Survive long enough and something classified opens up.'],['TYPING TEST','3, 5 or 10 minutes, or open until you stop. Net WPM, accuracy and a printable certificate.'],['WACKADOODLES','Not words. Gibberish, wacky caps, binary, hex, MAC addresses, lot numbers, passwords, a story that goes off the rails, and the Clipboard drill. Turn up the wackadoodleness.'],['NUMPAD 10-KEY','Pointer 4, middle 5 (the bump), ring 6, thumb 0, pinky Enter. Scored in keystrokes per hour.'],['CADENCE','Letters fall down your finger lanes to the beat. Easy shows each letter in its finger\'s color.'],['FINGER COLORS','Pointer red, middle blue, ring green, pinky yellow, thumbs gray, the same on both hands.'],['DISABLED VETERAN ACCESS','Hand Setup for any mix of fingers, one hand, mirror mode, a stick or one-hand Dvorak. Keyboard Check, Key Swap, Sticky Shift, action keys on any switch, Auto pace, breaks, DVIC numbers and the Access Code. Every setup earns full stars.'],['TYPING ANALYZER','Runs quietly the whole time: double presses, held keys, neighbor-key hits, swapped letters, slow keys, drift. Results in Settings. The Analyzer Test on the menu adds a guided test, including your controller.'],['KEYS','Esc pauses. F2 reads the word again. F4 uses Hazelnut\'s power-up. Controllers: A Enter, X Backspace, LB Shift, RB Flip, START pause. Change any of them in Action Keys.'],['SAVES','Progress saves on this device. The Save code carries it to another one.']];
+const MAN=[['THE MAIN MENU','Two doors and a story. STORY MODE is the fight. NORMAL TYPING has the lessons, the typing test, Endless, Cadence, Wackadoodles, the 10-key and the drills. SPECIAL TYPING has the old ways. ACCESS, SETTINGS and MORE sit below. Reset Progress lives in Settings.'],['SPECIAL TYPING',"When the radios go down: Morse code taught the 1950s Army code school way (every letter at 20 WPM, only the gaps change, say it in code), a speed ladder from 5 to 40 WPM with a secret 60, copy behind, sending with a key, Lights Out; the POW tap code; braille Grade 1 then Grade 2 with six-key typing; Slate Check for the slate and stylus; hand letters with an optional camera check; and Army hand-and-arm signals from FM 21-60."],['THE GOAL','Learn to type from home row up, then hold the line against the Typos. Typing a word right is the only thing that hurts a Typo.'],['STORY MODE','Seven levels, dusk to dawn: Keyboard Recon School at Fort Drum, the Black River Trail, Poors Island, downtown Watertown, Sackets Harbor, Thompson Park and the Vortex.'],['REGULAR MODE','Just the lessons. No music, no talking, no story. Same Hand Setup, Auto pace and stars.'],['BATTLE','Start typing the word on any Typo; the game locks onto it. Finish the word to knock it down. Backspace fixes a letter.'],['UNITS','Junior Squirrel can\'t lose. Boot Camp: a wrong key lets the Typo step closer. Mountain Infantry: backspace it. Rangers: backspace, and the Typo speeds up. Special Forces: a wrong key resets the word. On Rangers and Special Forces your typos spawn more Typos.'],['TRAIL SAFETY','Walkers and bikers come first. You can never hit one. Type "on your left" to pass. Trying to fire past one is a safety violation.'],['HAZELNUT','Clean words fill his meter. Then type a power-up: airstrike, slowmo, short (short words) or sandbags. F4 or a controller button uses the first one.'],['SPEED DUELS','Bosses type too, a little faster than your own average. First to the end of the line wins.'],['THE CODE WORD','The footprint at Sackets Harbor gives the first letters. At the Vortex, type the whole motto to seal it.'],['ENDLESS','Hold as long as you can. The map changes every three waves. Survive long enough and something classified opens up.'],['TYPING TEST','3, 5 or 10 minutes, or open until you stop. Net WPM, accuracy and a printable certificate.'],['WACKADOODLES','Not words. Gibberish, wacky caps, binary, hex, MAC addresses, lot numbers, passwords, a story that goes off the rails, and the Clipboard drill. Turn up the wackadoodleness.'],['NUMPAD 10-KEY','Pointer 4, middle 5 (the bump), ring 6, thumb 0, pinky Enter. Scored in keystrokes per hour.'],['CADENCE','Letters fall down your finger lanes to the beat. Easy shows each letter in its finger\'s color.'],['FINGER COLORS','Pointer red, middle blue, ring green, pinky yellow, thumbs gray, the same on both hands.'],['DISABLED VETERAN ACCESS','Hand Setup for any mix of fingers, one hand, mirror mode, a stick or one-hand Dvorak. Keyboard Check, Key Swap, Sticky Shift, action keys on any switch, Auto pace, breaks, DVIC numbers and the Access Code. Every setup earns full stars.'],['TYPING ANALYZER','Runs quietly the whole time: double presses, held keys, neighbor-key hits, swapped letters, slow keys, drift. Results in Settings. The Analyzer Test on the menu adds a guided test, including your controller.'],['KEYS','Esc pauses. F2 reads the word again. F4 uses Hazelnut\'s power-up. Controllers: A Enter, X Backspace, LB Shift, RB Flip, START pause. Change any of them in Action Keys.'],['SAVES','Progress saves on this device. Save Code (under MORE) carries everything, Special Typing too, to another device: copy the code, scan the QR on your other device and paste what pops up, or save a results file (.txt) and load it later. If you clear your browser, any of these brings it all back. The game reminds you to back up when you have made progress.']];
 function manualUI(){const L=$('#manL');L.innerHTML='';MAN.forEach(([h,t],i)=>{const d=document.createElement('div');d.className='cr';d.id='m'+i;d.innerHTML=`<span><b class="g">${h}</b><small style="font-size:13.5px">${t}</small></span>`;L.append(d)})}
 const RD={about:[['ab1a','ab3','ab0'],['ab1b','ab2'],['ab1c'],['ab1d'],['ab1e','ab4']],story:[['st1'],['st2'],['st3'],['st4'],['st5'],['st6']]};
 const RMA=[0.0,8.71,16.74,23.14,27.92];
@@ -1813,7 +1884,7 @@ function read(id,intro){const btn=$('#'+id+' .rd'),all=RD[id]?RD[id].flat():[],c
 let AT_read=0;
 $$('.rd').forEach(b=>b.onclick=()=>{if(AU.read)hush();else read(b.closest('.screen').id,2)});
 let crY=0,crT=0,crDrag=null;
-function creditsStart(){const R=$('#crRoll');R.innerHTML=`<h2 style="font-size:34px">KEYBOARD RECON</h2><p class="sub">SHXP RECON</p><p>Created by · Lead &amp; Creative Designer</p><h2 style="color:#ff4a3d;font-size:28px">SQUIRREL HUNTER XP</h2><p>on YouTube</p><p class="g" style="font-size:19px;font-family:var(--st)">Built with Claude, by Anthropic</p><p>Drill Sergeant Chestnut · Hazelnut, ammo runner · the Typos</p><p>The Sackets Harbor footprint, found by <b>Snail Hunter OG</b></p><p>Music and voices made by Squirrel Hunter XP with Suno</p><p>In honor of the 10th Mountain Division (Light Infantry) and Fort Drum, home of the division since 1985.<br>Climb to Glory.</p><p>Thanks to the North Country: the Black River Trail, Poors Island, Public Square and the Paddock Arcade, Sackets Harbor, Thompson Park.</p><p>Inspired by the high school typing class where Squirrel Hunter XP learned to type, and by classic typing games and arcade invaders.</p><p>For everyone learning to type, and for every veteran relearning.</p><p class="g" style="font-family:var(--st);font-size:22px">TO THE TIPPY TOP!</p>`;crY=430;crT=0;vo('credits')}
+function creditsStart(){const R=$('#crRoll');R.innerHTML=`<h2 style="font-size:34px">KEYBOARD RECON</h2><p class="sub">SHXP RECON</p><p>Created by · Lead &amp; Creative Designer</p><h2 style="color:#ff4a3d;font-size:28px">SQUIRREL HUNTER XP</h2><p>on YouTube</p><p class="g" style="font-size:19px;font-family:var(--st)">Built with Claude, by Anthropic</p><p>Drill Sergeant Chestnut · Hazelnut, ammo runner · the Typos</p><p>The Sackets Harbor footprint, found by <b>Snail Hunter OG</b></p><p>Music and voices made by Squirrel Hunter XP with Suno</p><p>In honor of the 10th Mountain Division (Light Infantry) and Fort Drum, home of the division since 1985.<br>Climb to Glory.</p><p>Thanks to the North Country: the Black River Trail, Poors Island, Public Square and the Paddock Arcade, Sackets Harbor, Thompson Park.</p><p>Inspired by the high school typing class where Squirrel Hunter XP learned to type, and by classic typing games and arcade invaders.</p><p><b>Special Typing</b>: Morse taught the way of Army TM 11-459 (1943, 1957, 1968). Hand-and-arm signals from FM 21-60. In memory of the POWs of the Hanoi Hilton who passed the tap code wall to wall, June 1965.</p><p>Braille translation: liblouis (LGPL) · QR codes: qrcode-generator by Kazuhiko Arase (MIT) · Hand letter pictures: ASL alphabet, public domain (CC0), Wikimedia Commons · Camera check: MediaPipe Hands by Google (Apache 2.0), only when you turn it on</p><p>For everyone learning to type, and for every veteran relearning.</p><p class="g" style="font-family:var(--st);font-size:22px">TO THE TIPPY TOP!</p>`;crY=430;crT=0;vo('credits')}
 $('#crRoll').addEventListener('pointerdown',e=>{crDrag=e.clientY});addEventListener('pointerup',()=>crDrag=null);$('#crRoll').addEventListener('pointermove',e=>{if(crDrag===null)return;const d=(e.clientY-crDrag)/BK;crDrag=e.clientY;if(d>0)crY=Math.min(430,crY+d)});
 function creditsTick(dt){if(cur!=='credits')return;const R=$('#crRoll'),h=R.offsetHeight;if(RM){R.style.transform='translateY(0)';return}if(crDrag===null){if(crY<-h){crT+=dt;if(crT>5){crY=430;crT=0}}else crY-=28*dt}R.style.transform=`translateY(${crY}px)`}
 /* ---------- reset ---------- */
@@ -1835,6 +1906,457 @@ for(const[i,f]of[['#cIn',tryCode],['#kIn',tryRadio]])$(i).addEventListener('keyd
 let tapN=0,tapT=0;$('#pArmy').addEventListener('pointerup',()=>{const n=performance.now();tapN=n-tapT<700?tapN+1:1;tapT=n;if(tapN>=5){tapN=0;FX.warn();show('radio')}});
 $('#sgt').onclick=()=>{if(!B)return;FX.click();say(pick(['Eyes up. Trust your fingers.','Slow is smooth. Smooth is fast.','Walkers first, Soldier.','Clean words fill Hazelnut\'s meter.','Backspace is your friend.']),3)};
 
+/* ---------- SPECIAL TYPING (Dec 16, 2026): doors, the sx screen, save code extras, results file, QR, backup reminder ---------- */
+const DOOR={testpick:'normal',cadpick:'normal',wacky:'normal',numpick:'normal',special:'normal',lessons:'normal',atest:'normal',manual:'more',story:'more',about:'more',barracks:'more',credits:'more',code:'more',normal:'menu',more:'menu',spdoor:'menu',sx:'spdoor'};
+let SXM=null;// the Special Typing mode that is on screen: {id,title,tabs,tab,render,key,up,stop,back}
+const SXV=k=>'sp/'+k;
+'morse hear twenty listen sayit newletter earned speedup typewriter copybehind plateau twentygpm highspeed legend key rhythm goodcopy sayagain tapcode rowcol lights braille dots b-a feel sixkey chord grade1 grade2 display goodread feelagain hands watch jz name words camera yourway gotit again2'.split(' ').forEach(k=>VO[SXV(k)]='calm');
+'abcdefghijklmnopqrstuvwxyz0123456789'.split('').forEach(c=>VO[SXV('l-'+c)]='calm');
+'rd1 rd2 rd3 rd4'.split(' ').forEach(k=>VO[SXV(k)]='story');
+const sxSay=(k,o={})=>vo(SXV(k),{force:1,...o});
+const hesc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function sxScore(){const x=S.sx;return x.m.n-2+x.m.ld+x.t.n+(x.b.g1-5)+x.b.g2+x.h.n+x.h.sig+(x.m.keyBest>0?1:0)}
+/* ---------- the Special Typing door ---------- */
+const SPD=[
+ ['morse','MORSE CODE SCHOOL',()=>`${S.sx.m.n} of ${MORSE_ORDER.length} characters · ladder ${S.sx.m.ld?MLAD[S.sx.m.ld-1]+' WPM':'not started'}`],
+ ['tap','TAP CODE',()=>`${Math.max(4,S.sx.t.n)} of 25 letters`],
+ ['braille','BRAILLE',()=>`Grade 1: ${S.sx.b.g1} of 26 · Grade 2: ${S.sx.b.g2} of ${G2W.length}`],
+ ['slate','SLATE CHECK',()=>'See it as read, then flip it to punch it'],
+ ['hand','HAND LETTERS',()=>`${Math.max(5,S.sx.h.n)} of 26 letters · ${S.sx.h.w} words`],
+ ['signals','HAND & ARM SIGNALS',()=>`${S.sx.h.sig} of ${SIGS.length} signals · FM 21-60`],
+ ['radiodown',"RADIO'S DOWN",()=>'The story, and the men who made the tap code'],
+ ['archive','ARCHIVE ROOM',()=>'The real Army manuals and records'],
+];
+function spDoorUI(){const G=$('#spGrid');G.innerHTML='';for(const[id,n,sub]of SPD){const b=document.createElement('button');b.className='btn'+(id==='radiodown'?' gold':'');b.innerHTML=`${n}<small>${hesc(sub())}</small>`;b.onclick=()=>{FX.ok();sxOpen(id)};G.append(b)}}
+/* ---------- one screen for every mode ---------- */
+const SXMODES={};
+function sxOpen(id,tab){const M=SXMODES[id];if(!M)return;$('#toast').style.display='none';if(SXM&&SXM.stop)SXM.stop();SXM=M;M.id=id;$('#sxT').textContent=M.title;if(tab!=null)M.tab=tab;else if(M.tab==null)M.tab=M.tabs?M.tabs[0][0]:'';if(cur!=='sx')show('sx');else{hush();musicStop()}sxTabs();M.open&&M.open();sxDraw()}
+function sxTabs(){const T=$('#sxTabs');T.innerHTML='';if(!SXM||!SXM.tabs)return;for(const[k,n]of SXM.tabs){const b=document.createElement('button');b.className='btn'+(SXM.tab===k?' sel':'');b.textContent=n;b.onclick=()=>{FX.click();if(SXM.stop)SXM.stop();SXM.tab=k;sxTabs();SXM.open&&SXM.open();sxDraw()};T.append(b)}}
+function sxDraw(){if(SXM&&SXM.render){const B=$('#sxB');B.innerHTML='';SXM.render(B);labels()}}
+function sxBack(){if(SXM&&SXM.back&&SXM.back())return;if(SXM&&SXM.stop)SXM.stop();SXM=null;show('spdoor')}
+$('#sxBack').onclick=()=>{FX.click();sxBack()};
+// leaving the sx screen any other way stops the mode
+const _show0=show;show=function(id,opt){if(id!=='sx'&&cur==='sx'&&SXM){if(SXM.stop)SXM.stop();if(!['pause','settings','sound','fsb','brk'].includes(id))SXM=null}return _show0(id,opt)};
+/* small builders */
+function el(tag,attrs={},html=''){const e=document.createElement(tag);for(const k in attrs){if(k==='style')e.style.cssText=attrs[k];else if(k.startsWith('on'))e[k]=attrs[k];else e.setAttribute(k,attrs[k])}if(html)e.innerHTML=html;return e}
+function bt(label,fn,cls=''){return el('button',{class:'btn '+cls,onclick:()=>{FX.click();fn()}},label)}
+function sxLog(arr,ok,n=20){arr.push(ok?1:0);while(arr.length>n)arr.shift();return arr.reduce((a,b)=>a+b,0)/arr.length}
+/* ---------- results text (S2 file, S3 copy) ---------- */
+function resultsText(){const x=S.sx,d=new Date(),i=rankI();const L=[];
+ L.push('KEYBOARD RECON · RESULTS','Squirrel Hunter XP · Fort Drum, N.Y.','Saved '+d.toLocaleString(),'');
+ L.push('RANK: '+RK[i][2]+' ('+RK[i][1]+')','STARS: '+total());
+ if(S.best.test)L.push('TYPING TEST BEST: '+S.best.test+' net WPM');
+ if(S.endBest)L.push('ENDLESS BEST WAVE: '+S.endBest);
+ L.push('LESSONS PASSED: '+S.ls.filter(v=>v>0).length+' of '+NL,'');
+ L.push('SPECIAL TYPING');
+ L.push('  Morse code: '+x.m.n+' of '+MORSE_ORDER.length+' characters ('+MORSE_ORDER.slice(0,x.m.n).join('')+')');
+ L.push('  Morse speed ladder: '+(x.m.ld?MLAD[x.m.ld-1]+' WPM passed':'not started')+(x.m.legend?' · LEGEND (60 WPM)':''));
+ if(x.m.keyBest)L.push('  Morse sending (key): best '+x.m.keyBest+' WPM clean');
+ if(x.m.cbBest)L.push('  Copy behind: best '+x.m.cbBest+' WPM');
+ L.push('  Tap code: '+Math.max(4,x.t.n)+' of 25 letters');
+ L.push('  Braille Grade 1: '+x.b.g1+' of 26 letters · Grade 2: '+x.b.g2+' of '+G2W.length+' short forms');
+ L.push('  Hand letters: '+Math.max(5,x.h.n)+' of 26 · words spelled: '+x.h.w);
+ L.push('  Hand and arm signals: '+x.h.sig+' of '+SIGS.length,'');
+ L.push('SAVE CODE (paste it in Save Code to bring all of this back):',saveCode(),'');
+ L.push('keyboard-recon.netlify.app');return L.join('\r\n')}
+function copyText(t,okMsg){const done=()=>{FX.ok();codeMsg(okMsg);bakMark()};try{navigator.clipboard.writeText(t).then(done,()=>{fallbackCopy(t);done()})}catch(_){fallbackCopy(t);done()}}
+function fallbackCopy(t){const a=el('textarea');a.value=t;a.style.cssText='position:absolute;left:-9999px';document.body.append(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+function saveTxt(){const t=resultsText(),d=new Date(),n='Keyboard Recon Results '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.txt';try{const b=new Blob([t],{type:'text/plain'}),u=URL.createObjectURL(b),a=el('a',{href:u,download:n});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);FX.ok();codeMsg('Saved '+n+'. Keep it somewhere safe.');bakMark()}catch(e){copyText(t,'Could not save a file here, so the results were copied instead.')}}
+$('#cTxt').onclick=saveTxt;$('#cRes').onclick=()=>copyText(resultsText(),'Results copied. Paste them anywhere.');
+$('#cTxtIn').onclick=()=>{FX.click();$('#cFile').value='';$('#cFile').click()};
+$('#cFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#cIn').value=String(r.result).slice(0,4000);tryCode()};r.readAsText(f)};
+$('#mResults').onclick=()=>{FX.click();show('code');setTimeout(()=>codeMsg('Save a results file, or copy your results, with the buttons above.'),30)};
+/* ---------- the silly QR (his idea, Dec 15) ---------- */
+const QRJOKES=["What's the point of a QR code that does nothing once you scan it?","You're holding the phone that made it. What are you going to scan it with, Private?","This QR code has been cleared for public release. Nothing in it is classified. Mostly.","Scan me. Or don't. I'm a QR code, not your First Sergeant.","Copy and paste your code without actually copying and pasting it.","Squirrels can't read QR codes. Hazelnut tried.","This square holds your whole career, Soldier. Don't sneeze on it.","Recon reports: one QR code, zero Typos. Area secure."];
+const QRIN=["Nothing to see here, Soldier. Paste all of this in Save Code.","Squirrel Hunter XP says paste this in Keyboard Recon.","Recon complete. Paste this in Save Code.","Hooah. Paste this whole thing in Save Code."];
+let QRLIB=null;function qrLib(){if(QRLIB)return QRLIB;return QRLIB=new Promise((ok,no)=>{if(window.qrcode)return ok(window.qrcode);const s=el('script',{src:'lib/qrcode.js'});s.onload=()=>window.qrcode?ok(window.qrcode):no();s.onerror=()=>{QRLIB=null;no()};document.head.append(s)})}
+function qrShow(){FX.click();const code=saveCode(),inLine=pick(QRIN),txt=inLine+'\n'+code;qrLib().then(Q=>{const q=Q(0,'M');q.addData(txt);q.make();const n=q.getModuleCount(),c=$('#qrC'),x=c.getContext('2d'),px=Math.floor(220/(n+8));c.width=c.height=px*(n+8);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+4)*px,(r+4)*px,px,px);c.style.width=c.style.height='220px';$('#qrLine').textContent=pick(QRJOKES);$('#cMain').style.display='none';$('#qrBox').style.display='flex';bakMark()}).catch(()=>{codeMsg('The QR maker did not load. Use Copy Code for now.')})}
+$('#cQR').onclick=qrShow;$('#qrNew').onclick=()=>{FX.click();let j;do j=pick(QRJOKES);while(j===$('#qrLine').textContent);$('#qrLine').textContent=j};$('#qrClose').onclick=()=>{FX.click();$('#qrBox').style.display='none';$('#cMain').style.display='flex'};
+/* ---------- loading a code: same signed checks, plus "you already have this one", "which save?" and Undo ---------- */
+let UNDO=null;
+function codeFromText(t){const m=String(t).toUpperCase().match(/KR[-\s]*[A-Z0-9]{5}(?:[-\s]+[A-Z0-9]{1,5}){3,}/);return m?m[0]:t}
+const normCode=t=>String(t).toUpperCase().replace(/[^A-Z0-9]/g,'');
+function codeLoad(t){const before=JSON.stringify(S);if(normCode(t)===normCode(saveCode())){FX.click();codeMsg('You already have this one.');return 2}
+ const has=total()>0||sxScore()>0;const snap=JSON.parse(before);const r=loadCode(t);if(r<=0)return r;
+ if(has){const newS=JSON.stringify(S);S=snap;sxPick(newS);return 3}
+ UNDO=before;return 1}
+function sxPick(newS){const a=S,b=JSON.parse(newS);const sum=o=>{const t=UNITS.slice(1).reduce((s,U)=>s+o.st[U.id].reduce((x,y)=>x+y,0),0)+o.ls.reduce((x,y)=>x+y,0);const x=sxFix(o.sx);return `★ ${t} · Morse ${x.m.n} · Braille ${x.b.g1} · Hands ${x.h.n}`};
+ codeMsg('Which save do you want? Nothing changes until you pick.');const P=$('#cPick');P.innerHTML='';
+ P.append(bt('KEEP MINE ('+sum(a)+')',()=>{P.innerHTML='';codeMsg('Kept yours. Nothing changed.')}),bt('USE THE CODE ('+sum(b)+')',()=>{UNDO=JSON.stringify(S);S=b;S.sx=sxFix(S.sx);sign_();store();P.innerHTML='';P.append(bt('UNDO',()=>{S=JSON.parse(UNDO);S.sx=sxFix(S.sx);sign_();store();UNDO=null;P.innerHTML='';$('#cOut').value=saveCode();rankUI();codeMsg('Undone. Your old save is back.')}));FX.ok();vo('save',{force:1});codeMsg('Code accepted. '+total()+' stars loaded.');$('#cOut').value=saveCode();rankUI()},'gold'))}
+/* ---------- S5: backup reminder ---------- */
+const prog=()=>total()+sxScore()+S.ls.reduce((a,b)=>a+b,0);
+function bakMark(){S.sx.bak.t=Date.now();S.sx.bak.p=prog();store();bakUI()}
+function bakUI(){const b=$('#bakNag');if(!b)return;const x=S.sx.bak,p=prog(),td=new Date().toDateString();const due=p>=4&&p>x.p&&x.later!==td&&(Date.now()-x.t>3*864e5||p-x.p>=12);b.style.display=due?'flex':'none'}
+$('#bakGo').onclick=()=>{FX.ok();show('code');setTimeout(()=>codeMsg('Copy the code, make a QR, or save a results file. Any one of them backs you up.'),30)};
+$('#bakLater').onclick=()=>{FX.click();S.sx.bak.later=new Date().toDateString();store();bakUI()};
+/* ---------- the Archive Room: the real manuals and records ---------- */
+const ARCH=[
+ ['TM 11-459 International Morse Code (1957)','The Army and Air Force code school manual. Every letter at the 20-word character, only the spacing changes. Public domain.','https://archive.org/details/Tm11-4591957'],
+ ['TM 11-459 Learning International Morse Characters (1943)','The World War II version: tape and record methods, sight reading for blinker lights.','https://www.govinfo.gov/content/pkg/GOVPUB-W-824b48e17943859ed2af2b45952379df/html/GOVPUB-W-824b48e17943859ed2af2b45952379df.htm'],
+ ['TM 11-459 International Morse Code (1968)','The Vietnam-era edition, with the remedial program for operators stuck on a speed.','https://www.radionerds.com/images/9/90/TM_11-459.pdf'],
+ ['USAFI Basic Radio Code (1942 records)','The 78-RPM code training records: aptitude test, the letters, and practice up to 16 WPM.','https://archive.org/details/U.S._Armed_Forces_Institute_Basic_Radio_Code_ca1942/'],
+ ['TM 11-454 The Radio Operator (1942)','How the Signal Corps picked and trained radio operators.','https://www.govinfo.gov/content/pkg/GOVPUB-W-acb71c623334fe5d4bbedc2079c317bb/html/GOVPUB-W-acb71c623334fe5d4bbedc2079c317bb.htm'],
+ ['FM 21-60 Visual Signals (1987)','The hand-and-arm signals in this game come from here.','https://archive.org/details/fm21_60'],
+];
+SXMODES.archive={title:'ARCHIVE ROOM',render(B){B.append(el('p',{class:'sub',style:'margin:0 0 4px'},'Learn from the source. These open in a new tab.'));const L=el('div',{class:'list one',style:'max-height:350px'});for(const[n,t,u]of ARCH){const d=el('div',{class:'cr'},`<span>${hesc(n)}<small>${hesc(t)}</small></span>`);const a=el('a',{class:'btn',href:u,target:'_blank',rel:'noopener',style:'text-decoration:none'},'OPEN');d.append(a);L.append(d)}B.append(L)}};
+
+/* ---------- MORSE CODE SCHOOL: the old Army way (TM 11-459). Every character at the 20-word character, only the gaps change. ---------- */
+const MC={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..','1':'.----','2':'..---','3':'...--','4':'....-','5':'.....','6':'-....','7':'--...','8':'---..','9':'----.','0':'-----'};
+const MORSE_ORDER='ETANIMSORKDUWGHVFLPJBXCYZQ1234567890'.split('');
+const MLAD=[5,8,10,13,15,18,20,25,30,35,40,60];
+const MWORDS='the and you that was for are with his they one have this from had not but what all were when there can said use each which she how their will other about out many then them these some her would make like him into time has look two more write see number way could people than first water been call who oil its now find long down day did get come made may part over new sound take only little work know place year live back give most very after thing our just name good sentence man think say great where help through much before line right too mean old any same tell boy follow came want show also around form three small set put end does another well large must big even such because turn here why ask went men read need land different home move try kind hand picture again change off play spell air away animal house point page letter mother answer found study still learn should america world high every near add food between own below country plant last school father keep tree never start city earth eye light thought head under story saw left few while along might close something seem next hard open example begin life always those both paper together got group often run important until children side feet car mile night walk white sea began grow took river four carry state once book hear stop without second later miss idea enough eat face watch far really almost let above girl sometimes mountain cut young talk soon list song being leave family army radio squad hooah north fort drum river squirrel recon'.split(' ');
+const mVoice=p=>p.split('').map((s,i,a)=>s==='-'?'DAH':i===a.length-1?'dit':'di').join('-');
+const mDots=p=>p.replace(/\./g,'·').replace(/-/g,'−').split('').join(' ');
+/* timing: c = character speed (WPM), e = overall speed with the longer gaps (Farnsworth) */
+function mPlan(text,c,e){const u=1.2/c;let tc=3*u,tw=7*u;if(e<c){const ta=(60*c-37.2*e)/(c*e);tc=3*ta/19;tw=7*ta/19}
+ const on=[],chars=[];let t=0;const W=text.toUpperCase().split(/\s+/).filter(Boolean);
+ W.forEach((w,wi)=>{[...w].forEach((ch,ci)=>{const p=MC[ch];if(!p)return;const t0=t;[...p].forEach((s,k)=>{const d=s==='.'?u:3*u;on.push([t,d]);t+=d;if(k<p.length-1)t+=u});chars.push({ch,t0,t1:t});if(ci<w.length-1)t+=tc});if(wi<W.length-1)t+=tw});return{on,chars,len:t}}
+const MK={tok:0,osc:null,g:null,raf:0,lamp:null,live:null};
+function mStop(){MK.tok++;cancelAnimationFrame(MK.raf);try{if(MK.g){MK.g.gain.cancelScheduledValues(0);MK.g.gain.value=0}if(MK.osc)MK.osc.stop()}catch(e){}MK.osc=MK.g=null;if(MK.lamp)MK.lamp.classList.remove('lit');if(sidetone.o)sidetoneOff()}
+function mPlay(text,{c=20,e=20,onChar,done,lights}={}){mStop();const tok=MK.tok,P=mPlan(text,c,e),see=S.sx.see,useSnd=see.snd&&!lights&&on()&&AU.ctx,useLt=see.lt||lights;
+ const lead=.12;let a0=0;
+ if(useSnd){const x=AU.ctx,o=x.createOscillator(),g=x.createGain();o.type='sine';o.frequency.value=650;g.gain.value=0;o.connect(g);g.connect(AU.F);a0=x.currentTime+lead;const r=.004,V=.6;for(const[t,d]of P.on){g.gain.setValueAtTime(0,a0+t);g.gain.linearRampToValueAtTime(V,a0+t+r);g.gain.setValueAtTime(V,a0+t+d-r);g.gain.linearRampToValueAtTime(0,a0+t+d)}o.start(a0);o.stop(a0+P.len+.1);MK.osc=o;MK.g=g}
+ const p0=performance.now()+lead*1000;let ci=-1;
+ const loop=()=>{if(tok!==MK.tok)return;const t=(performance.now()-p0)/1000;let lit=false;if(useLt)for(const[s,d]of P.on){if(t>=s&&t<s+d){lit=true;break}if(s>t)break}if(MK.lamp)MK.lamp.classList.toggle('lit',lit);
+  const k=P.chars.findIndex(q=>t>=q.t0&&t<q.t1+.01);if(k>=0&&k!==ci){ci=k;onChar&&onChar(k,P.chars[k].ch)}
+  if(t>P.len+.05){if(MK.lamp)MK.lamp.classList.remove('lit');done&&done();return}MK.raf=requestAnimationFrame(loop)};MK.raf=requestAnimationFrame(loop);return P}
+/* the hand key sidetone */
+const sidetone={o:null,g:null};function sidetoneOn(){if(!on()||!AU.ctx||sidetone.o)return;const x=AU.ctx,o=x.createOscillator(),g=x.createGain();o.frequency.value=650;g.gain.value=0;o.connect(g);g.connect(AU.F);o.start();g.gain.linearRampToValueAtTime(.6,x.currentTime+.005);sidetone.o=o;sidetone.g=g}
+function sidetoneOff(){const s=sidetone;if(!s.o)return;try{const x=AU.ctx;s.g.gain.cancelScheduledValues(0);s.g.gain.setValueAtTime(s.g.gain.value,x.currentTime);s.g.gain.linearRampToValueAtTime(0,x.currentTime+.006);s.o.stop(x.currentTime+.02)}catch(e){}s.o=s.g=null}
+/* Levenshtein for grading copy */
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array(n+1).fill(0).map((_,i)=>i);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]}
+const keyCh=e=>{if(e.ctrlKey||e.metaKey||e.altKey||!e.key||e.key.length!==1)return'';return e.key.toUpperCase()};
+/* ---------- the mode ---------- */
+const ML={};// live state of the Morse screen
+SXMODES.morse={title:'MORSE CODE',tabs:[['learn','SCHOOL'],['lights','LIGHTS OUT'],['ladder','LADDER'],['copy','COPY BEHIND'],['send','SEND']],
+ open(){Object.keys(ML).forEach(k=>delete ML[k]);ML.phase='idle';if(this.tab==='ladder'&&!S.sx.m.cbIntro){S.sx.m.cbIntro=1;store();sxSay('copybehind')}if(this.tab==='send'&&!S.sx.m.keyIntro){S.sx.m.keyIntro=1;store();sxSay('key')}if(this.tab==='lights')sxSay('lights')},
+ stop(){mStop();clearTimeout(ML.tm);clearTimeout(ML.tm2);ML.phase='idle'},
+ render(B){const t=this.tab;if(t==='learn'||t==='lights')mLearnUI(B);else if(t==='ladder')mLadderUI(B);else if(t==='copy')mCopyUI(B);else mSendUI(B)},
+ key(e){const t=this.tab;if(t==='learn'||t==='lights')return mLearnKey(e);if(t==='ladder'||t==='copy')return mCopyKey(e);return mSendKey(e)},
+ up(e){if(this.tab==='send')mSendUp(e)}};
+/* see-it-too switches */
+function mSeeRow(lightsOut){const x=S.sx.see,R=el('div',{class:'row',style:'gap:5px'});const tg=(k,n)=>{const b=bt(n+(x[k]?' ON':' OFF'),()=>{x[k]^=1;store();sxDraw()},x[k]?'sel':'');R.append(b)};if(!lightsOut){tg('snd','SOUND');tg('lt','LIGHT')}tg('dots','DOTS');tg('voice','CODE VOICE');return R}
+function mLampEl(){const L=el('div',{class:'mlamp'});MK.lamp=L;return L}
+/* ===== CODE SCHOOL (and LIGHTS OUT): hear it, type it ===== */
+function mSet(){return MORSE_ORDER.slice(0,S.sx.m.n)}
+function mLearnUI(B){const x=S.sx.m,lo=SXM.tab==='lights',set=mSet(),acc=x.hist.length?Math.round(x.hist.reduce((a,b)=>a+b,0)/x.hist.length*100):0;
+ const W=el('div',{class:'mwrap'});
+ const left=el('div',{class:'mleft2'});left.append(mLampEl());const live=el('div',{class:'mlive'},'');MK.live=live;left.append(live);
+ const big=el('div',{class:'mbig',id:'mBig'},ML.big||'?');const sub=el('div',{class:'mvoice',id:'mSub'},ML.sub||(lo?'Read the flashes. Type the letter.':'Listen. Type the letter you heard.'));left.append(big,sub);
+ const right=el('div',{class:'mright'});
+ right.append(el('div',{class:'mtitle'},lo?'LIGHTS OUT: no sound, read the light':'Characters at 20 WPM · spacing at '+x.eff+' WPM'));
+ const chips=el('div',{class:'chips'});MORSE_ORDER.forEach((c,i)=>chips.append(el('span',{class:'chip'+(i<x.n?' have':'')+(i===x.n-1?' new':'')},c)));right.append(chips);
+ right.append(el('div',{class:'mtitle'},`Last ${x.hist.length} answers: ${acc}% · 90% over 20 earns a new letter`));
+ const bar=el('div',{class:'bar'});bar.append(el('i',{style:`width:${acc}%`}));right.append(bar);
+ const sp=el('div',{class:'row',style:'gap:5px'});sp.append(el('span',{class:'mtitle'},'Spacing'),bt('−',()=>{x.eff=Math.max(5,x.eff-1);store();sxDraw()}),el('b',{class:'mtitle'},x.eff+' WPM'),bt('+',()=>{x.eff=Math.min(20,x.eff+1);store();if(!x.sped){x.sped=1;sxSay('speedup')}sxDraw()}));right.append(sp);
+ const go=mSeeRow(lo);go.append(bt(ML.phase==='idle'?'START (ENTER)':'SAY AGAIN (SPACE)',()=>ML.phase==='idle'?mLearnStart():mLearnReplay(),'gold'));if(ML.phase!=='idle')go.append(bt('STOP',()=>{SXM.stop();sxDraw()}));right.append(go);
+ if(x.plat===x.n&&x.at>=150)right.append(el('div',{class:'coach'},'Stuck on a speed? Every operator hits that wall. One to three weeks. Keep plugging.'));
+ W.append(left,right);B.append(W)}
+function mLearnStart(){const x=S.sx.m;ML.phase='intro';sxDraw();const go=()=>{ML.phase='wait';mNext()};if(!x.intro){x.intro=1;store();sxSay('morse',{late:1,end:()=>sxSay('hear',{late:1,end:()=>sxSay('twenty',{late:1,end:()=>sxSay('sayit',{late:1,end:go})})})})}else sxSay('listen',{late:1,end:go})}
+function mPickCh(){const s=mSet(),x=S.sx.m;let c;do{c=Math.random()<.35?s[s.length-1]:(ML.miss&&ML.miss.length&&Math.random()<.3?pick(ML.miss):pick(s))}while(s.length>2&&c===ML.ch&&c===ML.prev);ML.prev=ML.ch;return c}
+function mNext(){if(SXM!==SXMODES.morse)return;ML.ch=mPickCh();ML.got=0;ML.big='?';ML.sub='';mRefresh();mPlayCh()}
+function mPlayCh(){const x=S.sx.m,lo=SXM.tab==='lights';ML.phase='play';mPlay(ML.ch,{c:20,e:x.eff,lights:lo,onChar:()=>{if(S.sx.see.dots&&MK.live)MK.live.textContent=mDots(MC[ML.ch])},done:()=>{if(ML.phase==='play')ML.phase='wait';if(MK.live&&!ML.got)setTimeout(()=>{if(MK.live&&!ML.got)MK.live.textContent=''},400)}})}
+function mLearnReplay(){if(ML.phase==='idle'||!ML.ch)return;if(!ML.saidAgain){ML.saidAgain=1;sxSay('sayagain',{end:()=>mPlayCh()})}else mPlayCh()}
+function mRefresh(){const b=$('#mBig'),s=$('#mSub');if(b)b.textContent=ML.big;if(s)s.textContent=ML.sub}
+function mLearnKey(e){if(e.code==='Escape')return false;if(e.code==='Enter'&&ML.phase==='idle'){mLearnStart();return true}if(ML.phase==='idle'||ML.phase==='intro'||ML.phase==='fb')return false;
+ if(e.code==='Space'){mLearnReplay();return true}const k=keyCh(e);if(!k||!MC[k])return false;
+ const x=S.sx.m,ok=k===ML.ch,p=MC[ML.ch];ML.got=1;x.at++;sxLog(x.hist,ok,20);ML.miss=ML.miss||[];
+ if(ok){FX.ok();ML.big=ML.ch;ML.sub=mVoice(p);if(MK.live)MK.live.textContent=mDots(p);mRefresh();store();ML.phase='fb';ML.tm=setTimeout(()=>{if(!mUnlock())mNext()},520)}
+ else{FX.bad();ML.miss.push(ML.ch);ML.big=ML.ch;ML.sub='Not '+k+'. '+mVoice(p);if(MK.live)MK.live.textContent=mDots(p);mRefresh();store();ML.phase='fb';mStop();
+  const again=()=>{mPlay(ML.ch,{c:20,e:x.eff,lights:SXM.tab==='lights',done:()=>{ML.tm=setTimeout(()=>{if(!mUnlock())mNext()},700)}})};
+  const say=()=>{if(S.sx.see.voice&&S.snd.read&&!S.snd.mute){try{speechSynthesis.cancel()}catch(_){}speak(mVoice(p).replace(/-/g,' '),1,1)}};
+  sxSay('l-'+ML.ch.toLowerCase(),{late:1,end:()=>{say();again()}})}
+ const bar=$('#sxB .bar i');if(bar){const a=Math.round(x.hist.reduce((q,w)=>q+w,0)/x.hist.length*100);bar.style.width=a+'%'}
+ if(x.at>=150&&x.plat!==x.n){x.plat=x.n;store();setTimeout(()=>sxSay('plateau'),900)}return true}
+function mUnlock(){const x=S.sx.m;if(x.hist.length<20)return false;const a=x.hist.reduce((q,w)=>q+w,0)/x.hist.length;if(a<.9||x.n>=MORSE_ORDER.length)return false;
+ x.n++;x.hist=[];x.at=0;store();const c=MORSE_ORDER[x.n-1];ML.phase='fb';ML.big=c;ML.sub='NEW: '+c+'  '+mVoice(MC[c]);sxDraw();FX.ding();bigMsg('NEW LETTER: '+c,mVoice(MC[c]),1.6);
+ let k=0;const rep=()=>{if(SXM!==SXMODES.morse)return;if(k++<3)mPlay(c,{c:20,e:S.sx.m.eff,lights:SXM.tab==='lights',done:()=>{ML.tm=setTimeout(rep,600)}});else{ML.phase='wait';mNext()}};
+ sxSay('earned',{late:1,end:()=>sxSay('newletter',{late:1,end:rep})});return true}
+/* ===== SPEED LADDER and COPY BEHIND: groups or words, type while it plays ===== */
+function mGroups(n){const s=S.sx.m.n>=10?mSet():'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');const g=[];for(let i=0;i<n;i++){let w='';for(let k=0;k<5;k++)w+=pick(s);g.push(w)}return g.join(' ')}
+function mWords(sec,e){const g=[];let len=0;while(len<sec*e*5/60+10){const w=pick(MWORDS).toUpperCase();g.push(w);len+=w.length+1}return g.join(' ')}
+function mLadderUI(B){const x=S.sx.m;B.append(el('p',{class:'sub',style:'margin:0'},'Five groups of five. Characters never slower than 20 WPM. Type while it plays: copy behind, one letter back. 90% passes the step.'));
+ const L=el('div',{class:'ladder'});MLAD.forEach((w,i)=>{if(i===11&&x.ld<11)return;const done=x.ld>i,next=x.ld===i;const b=el('button',{class:'btn'+(done?' sel':'')+(next?' gold':''),onclick:()=>{if(i>x.ld){FX.bad();toast('Pass '+MLAD[i-1]+' WPM first');return}FX.click();mCopyStart('ladder',w,i)}},`${w}<small>${i===11?'LEGEND':done?'PASSED':next?'NEXT':'WPM'}</small>`);if(i>x.ld)b.classList.add('lock');L.append(b)});B.append(L);
+ const marks=el('div',{class:'mtitle',style:'margin-top:4px'},'18 = switch to the typewriter · 20 = intercept school standard · 30 to 40 = high speed operator'+(x.ld>=11?' · 60 = LEGEND':''));B.append(marks);mCopyPanel(B)}
+function mCopyUI(B){const x=S.sx.m;B.append(el('p',{class:'sub',style:'margin:0'},'Real words, one minute. Stay one letter back and keep your hands moving. Best clean copy: '+(x.cbBest?x.cbBest+' WPM':'none yet')+'.'));
+ const R=el('div',{class:'row'});R.append(el('span',{class:'mtitle'},'Speed'));[5,8,10,13,15,18,20,25,30,35,40].forEach(w=>R.append(bt(String(w),()=>{ML.cbw=w;sxDraw()},(ML.cbw||10)===w?'sel':'')));B.append(R);
+ B.append(bt('START (ENTER)',()=>mCopyStart('copy',ML.cbw||10),'gold'));mCopyPanel(B)}
+function mCopyPanel(B){const P=el('div',{class:'cpanel'});const top=el('div',{class:'row',style:'flex-wrap:nowrap;gap:10px'});top.append(mLampEl(),el('div',{class:'mtitle',id:'cpInfo'},ML.info||''));P.append(top);const T=el('div',{class:'cptype',id:'cpType'},hesc(ML.typed||''));P.append(T);if(ML.res)P.append(el('div',{class:'mres'},ML.res));B.append(P)}
+function mCopyStart(kind,w,step){mStop();clearTimeout(ML.tm2);const c=Math.max(20,w),txt=kind==='ladder'?mGroups(5):mWords(60,w);ML.kind=kind;ML.w=w;ML.step=step;ML.sent=txt;ML.typed='';ML.res='';ML.phase='play';ML.info=(kind==='ladder'?'STEP: '+w+' WPM':'COPY BEHIND: '+w+' WPM')+' · type now';sxDraw();
+ mPlay(txt,{c,e:w,done:()=>{ML.phase='tail';ML.info='Finish the last letters. ENTER when done.';const i=$('#cpInfo');if(i)i.textContent=ML.info;ML.tm2=setTimeout(mCopyEnd,kind==='ladder'?2600:2000)}})}
+function mCopyKey(e){if(e.code==='Escape')return false;if(ML.phase!=='play'&&ML.phase!=='tail'){if(e.code==='Enter'&&SXM.tab==='copy'){mCopyStart('copy',ML.cbw||10);return true}return false}
+ if(e.code==='Enter'){if(ML.phase==='tail'){clearTimeout(ML.tm2);mCopyEnd()}return true}
+ if(e.code==='Backspace'){ML.typed=ML.typed.slice(0,-1)}else if(e.code==='Space'){if(ML.typed&&!ML.typed.endsWith(' '))ML.typed+=' '}else{const k=keyCh(e);if(!k)return false;ML.typed+=k;FX.key()}
+ const T=$('#cpType');if(T){T.textContent=ML.typed.slice(-60)}return true}
+function mCopyEnd(){if(ML.phase==='idle')return;mStop();ML.phase='idle';const a=ML.sent.replace(/\s/g,''),b=ML.typed.replace(/\s/g,''),d=lev(a,b),acc=Math.max(0,1-d/a.length),x=S.sx.m,pct=Math.round(acc*100);
+ if(ML.kind==='ladder'){const pass=acc>=.9;ML.res=`${pct}% · ${pass?'PASSED '+ML.w+' WPM':'Not yet. 90% passes.'}<br><small>Sent: ${hesc(ML.sent)}</small>`;
+  if(pass){const first=x.ld<ML.step+1;x.ld=Math.max(x.ld,ML.step+1);if(ML.w===60)x.legend=1;store();FX.ding();const w=ML.w;sxSay(w===60?'legend':w===18&&first?'typewriter':w===20&&first?'twentygpm':w>=30&&w<=40&&first?'highspeed':'goodcopy')}else{FX.bad();if(ML.w>=20)sxSay('plateau')}}
+ else{const got=Math.round(ML.w*acc);ML.res=`${pct}% copied at ${ML.w} WPM`+(acc>=.9&&ML.w>x.cbBest?' · NEW BEST':'');if(acc>=.9){if(ML.w>x.cbBest){x.cbBest=ML.w;store()}FX.ding();sxSay('goodcopy')}else FX.bad()}
+ ML.info='';sxDraw()}
+/* ===== SEND: the straight key. Hold SPACE (or the key on screen). ===== */
+const MREV=Object.fromEntries(Object.entries(MC).map(([k,v])=>[v,k]));
+function mSendUI(B){const x=S.sx.m;if(!ML.target)mSendNew();
+ B.append(el('p',{class:'sub',style:'margin:0'},'Hold SPACE (or press the key) for each dit and dah. Light touch. Let your wrist do the work. Best clean send: '+(x.keyBest?x.keyBest+' WPM':'none yet')+'.'));
+ const W=el('div',{class:'mwrap'});const left=el('div',{class:'mleft2'});left.append(el('div',{class:'mtitle'},'SEND THIS'),el('div',{class:'mbig',style:'font-size:44px'},ML.target),el('div',{class:'mvoice'},ML.target.split('').map(c=>mVoice(MC[c])).join('  ·  ')));
+ const key=el('button',{class:'mkey',id:'mKey'},'KEY');const dn=ev=>{ev.preventDefault();mKeyDown()},up=ev=>{ev.preventDefault();mKeyUp()};key.addEventListener('pointerdown',dn);key.addEventListener('pointerup',up);key.addEventListener('pointerleave',up);key.addEventListener('pointercancel',up);left.append(key);
+ const right=el('div',{class:'mright'});right.append(el('div',{class:'mtitle'},'WHAT YOU SENT'),el('div',{class:'mlive',id:'mEls',style:'min-height:28px'},ML.els||''),el('div',{class:'mbig',id:'mDec',style:'font-size:40px'},ML.dec||''),el('div',{class:'mres',id:'mRes'},ML.res||''));
+ right.append(el('div',{class:'row'},''));right.lastChild.append(bt('NEW WORD',()=>{mSendNew();sxDraw()}),bt('CLEAR',()=>{mSendClear();sxDraw()}));W.append(left,right);B.append(W)}
+function mSendNew(){const s=S.sx.m.n>=8?mSet():MORSE_ORDER.slice(0,8);const ok=MWORDS.filter(w=>w.length<=5&&[...w.toUpperCase()].every(c=>s.includes(c)));ML.target=(ok.length?pick(ok):pick(s)+pick(s)+pick(s)).toUpperCase();mSendClear()}
+function mSendClear(){ML.presses=[];ML.gaps=[];ML.cur='';ML.dec='';ML.els='';ML.res='';ML.down=0;ML.lastUp=0;ML.u=ML.u||.08}
+function mSendKey(e){if(e.code==='Escape')return false;if(e.code==='Space'){if(!e.repeat)mKeyDown();return true}if(e.code==='Enter'){mSendGrade();return true}return false}
+function mSendUp(e){if(e.code==='Space')mKeyUp()}
+function mKeyDown(){if(ML.down)return;audioInit();clearTimeout(ML.tm2);const n=performance.now();if(ML.lastUp){const g=(n-ML.lastUp)/1000;ML.gaps.push(g);if(g>2.4*ML.u&&ML.cur){mSendLetter();if(g>5.5*ML.u)ML.dec+=' '}}ML.down=n;sidetoneOn();const k=$('#mKey');k&&k.classList.add('dn')}
+function mKeyUp(){if(!ML.down)return;const n=performance.now(),d=(n-ML.down)/1000;ML.down=0;sidetoneOff();const k=$('#mKey');k&&k.classList.remove('dn');
+ const dah=d>2*ML.u;ML.presses.push([d,dah]);ML.cur+=dah?'-':'.';// keep the unit tuned to the hand
+ const u2=dah?d/3:d;ML.u=clamp(ML.u*.7+u2*.3,.03,.4);ML.lastUp=n;ML.els=(ML.els+(dah?'−':'·')).slice(-40);const E=$('#mEls');if(E)E.textContent=ML.els;
+ ML.tm2=setTimeout(()=>{if(ML.cur)mSendLetter();mSendGrade()},Math.max(1400,ML.u*9000))}
+function mSendLetter(){const c=MREV[ML.cur]||'?';ML.dec+=c;ML.cur='';ML.els+='  ';const D=$('#mDec');if(D)D.textContent=ML.dec}
+function mSendGrade(){if(ML.cur)mSendLetter();if(!ML.presses.length)return;const dits=ML.presses.filter(p=>!p[1]).map(p=>p[0]),dahs=ML.presses.filter(p=>p[1]).map(p=>p[0]);const avg=a=>a.reduce((x,y)=>x+y,0)/(a.length||1);
+ const u=dits.length?avg(dits):avg(dahs)/3,ratio=dits.length&&dahs.length?avg(dahs)/avg(dits):3,wpm=Math.round(1.2/u),sent=ML.dec.replace(/\s/g,''),ok=sent===ML.target;
+ const rOk=ratio>2.2&&ratio<4.2;ML.res=`${ok?'GOOD COPY':'Sent '+(sent||'?')+', wanted '+ML.target} · about ${wpm} WPM · dah is ${ratio.toFixed(1)}× a dit (3 is perfect)`;
+ const x=S.sx.m;if(ok){FX.ding();if(wpm>x.keyBest){x.keyBest=wpm;store()}sxSay(rOk?'goodcopy':'rhythm');ML.tm2=setTimeout(()=>{if(SXM===SXMODES.morse&&SXM.tab==='send'){mSendNew();sxDraw()}},2600)}else{FX.bad();sxSay(rOk?'sayagain':'rhythm');ML.tm2=setTimeout(()=>{if(SXM===SXMODES.morse&&SXM.tab==='send'){mSendClear();sxDraw()}},3000)}
+ const R=$('#mRes');if(R)R.textContent=ML.res;ML.presses=[];ML.lastUp=0}
+
+/* ---------- TAP CODE: the POW grid. Row first, then column. C stands in for K. ---------- */
+const TAPG=['ABCDE','FGHIJ','LMNOP','QRSTU','VWXYZ'];
+const tapRC=ch=>{ch=ch.toUpperCase();if(ch==='K')ch='C';for(let r=0;r<5;r++){const c=TAPG[r].indexOf(ch);if(c>=0)return[r+1,c+1]}return null};
+const TAPORDER='ETAINOSRHLDCUMFPGWYBVXQJZ'.split('');// most used letters first
+const TAPWORDS=['GBU','OK','HI','GN','HOME','NAVY','ARMY','FAITH','HOPE','FAMILY','HOLD ON','I HEAR YOU','STAY STRONG','GOD BLESS','FREEDOM','BROTHER','TOGETHER','REMEMBER'];
+function knock(del=0,loud=1){if(!on())return;noise(.05,.35*loud,700,del);tone(120,.07,'sine',.18*loud,70,del);tone(900,.02,'triangle',.04*loud,null,del)}
+const TK={tok:0,tm:[]};function tStop(){TK.tok++;TK.tm.forEach(clearTimeout);TK.tm=[]}
+function tPlay(word,{onKnock,done}={}){tStop();const tok=TK.tok;let t=200;const at=(ms,f)=>TK.tm.push(setTimeout(()=>{if(tok===TK.tok)f()},ms));
+ [...word.toUpperCase()].forEach(ch=>{if(ch===' '){t+=1400;return}const rc=tapRC(ch);if(!rc)return;for(let i=0;i<rc[0];i++){at(t,()=>{knock();onKnock&&onKnock(ch,0,i)});t+=260}t+=520;for(let i=0;i<rc[1];i++){at(t,()=>{knock();onKnock&&onKnock(ch,1,i)});t+=260}t+=1000});at(t,()=>done&&done());return t}
+function twoBack(){knock(0,.8);knock(.2,.8)}
+const TL={};
+SXMODES.tap={title:'TAP CODE',tabs:[['learn','LISTEN'],['send','KNOCK'],['wall','WALL TALK'],['grid','THE GRID']],
+ open(){Object.keys(TL).forEach(k=>delete TL[k]);TL.phase='idle';if(!S.sx.t.intro){S.sx.t.intro=1;store();sxSay('tapcode',{late:1,end:()=>sxSay('rowcol')})}},
+ stop(){tStop();clearTimeout(TL.tm)},
+ render(B){const t=this.tab;if(t==='grid')tGridUI(B,true);else if(t==='send')tSendUI(B);else tLearnUI(B)},
+ key(e){const t=this.tab;if(t==='send')return tSendKey(e);if(t==='learn'||t==='wall')return tLearnKey(e);return false},
+ up(e){}};
+function tGridUI(B,info){const G=el('div',{class:'tgrid'});G.append(el('b',{},''));for(let c=1;c<=5;c++)G.append(el('b',{},String(c)));TAPG.forEach((row,r)=>{G.append(el('b',{},String(r+1)));[...row].forEach(ch=>G.append(el('span',{id:'tg'+ch},ch==='C'?'C/K':ch)))});
+ if(!info){B.append(G);return G}const W=el('div',{class:'mwrap'});const R=el('div',{class:'mright'});R.append(el('div',{class:'mtitle'},'HOW IT WORKS'),el('p',{style:'margin:0;text-align:left;font-size:14px'},'Five rows, five letters in each. Tap the row, pause, tap the column. B is 1 then 2. There is no K: use C. Two knocks back means: I hear you.'),el('p',{style:'margin:0;text-align:left;font-size:14px'},'In June 1965, American POWs in the Hanoi Hilton passed this code wall to wall, and camp to camp.'));
+ R.append(bt("RADIO'S DOWN: THE STORY",()=>sxOpen('radiodown'),'gold'));W.append(G,R);B.append(W);return G}
+const tN=()=>Math.max(4,S.sx.t.n);function tSet(){return TAPORDER.slice(0,tN())}
+function tLearnUI(B){const x=S.sx.t,wall=SXM.tab==='wall';const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});L.append(tGridUI(L,false));
+ const R=el('div',{class:'mright'});R.append(el('div',{class:'mtitle'},wall?'WALL TALK: listen to the whole message, then type it':'Listen to the knocks. Type the letter.'));
+ R.append(el('div',{class:'mbig',id:'tBig'},TL.big||'?'),el('div',{class:'mvoice',id:'tSub'},TL.sub||''),el('div',{class:'cptype',id:'tType'},hesc(TL.typed||'')));
+ R.append(el('div',{class:'mtitle'},`${tN()} of 25 letters · ${x.wall||0} messages read`));const row=el('div',{class:'row'});row.append(bt(TL.phase==='idle'?'START (ENTER)':'AGAIN (SPACE)',()=>TL.phase==='idle'?tNext():tAgain(),'gold'));R.append(row);W.append(L,R);B.append(W)}
+function tLit(ch,r,c){$$('.tgrid span').forEach(s=>s.classList.remove('hit','row'));const rc=tapRC(ch);if(!rc)return;if(r)TAPG[rc[0]-1].split('').forEach(q=>{const s=$('#tg'+q);s&&s.classList.add('row')});if(c){const s=$('#tg'+(ch==='K'?'C':ch));s&&s.classList.add('hit')}}
+function tNext(){const wall=SXM.tab==='wall';TL.ans=wall?pick(TAPWORDS):pick(tSet());TL.typed='';TL.big='?';TL.sub='';sxDraw();tAgain()}
+function tAgain(){TL.phase='play';$$('.tgrid span').forEach(s=>s.classList.remove('hit','row'));tPlay(TL.ans,{done:()=>{if(TL.phase==='play')TL.phase='wait'}})}
+function tLearnKey(e){if(e.code==='Escape')return false;if(TL.phase==='idle'){if(e.code==='Enter'){tNext();return true}return false}if(TL.phase==='fb')return true;
+ if(e.code==='Space'&&SXM.tab==='learn'){tAgain();return true}const wall=SXM.tab==='wall',x=S.sx.t;
+ if(wall){if(e.code==='Backspace'){TL.typed=TL.typed.slice(0,-1)}else if(e.code==='Space'){TL.typed+=' '}else if(e.code==='Enter'){tWallCheck();return true}else{const k=keyCh(e);if(!k)return false;TL.typed+=k;FX.key()}const T=$('#tType');if(T)T.textContent=TL.typed;return true}
+ const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;const ans=TL.ans,ok=k===ans||(ans==='C'&&k==='K');const rc=tapRC(ans);
+ TL.big=ans;TL.sub=`row ${rc[0]}, column ${rc[1]}`;tLit(ans,1,1);
+ if(ok){FX.ok();twoBack();x.lh=x.lh||[];sxLog(x.lh,1,10);if(x.lh.length>=10&&x.lh.reduce((a,b)=>a+b,0)>=9&&tN()<25){x.n=tN()+1;x.lh=[];FX.ding();bigMsg('NEW LETTER',TAPORDER[x.n-1],1.2)}store()}else{FX.bad();x.lh=x.lh||[];sxLog(x.lh,0,10);TL.sub='Not '+k+'. '+TL.sub;store()}
+ TL.phase='fb';tStop();const B=$('#tBig'),Sb=$('#tSub');if(B)B.textContent=TL.big;if(Sb)Sb.textContent=TL.sub;TL.tm=setTimeout(()=>{TL.phase='wait';tNext()},ok?1100:1900);return true}
+function tWallCheck(){const a=TL.ans.replace(/\s/g,''),b=TL.typed.replace(/\s/g,'').replace(/K/g,'C'),x=S.sx.t;const ok=a.replace(/K/g,'C')===b;TL.big=TL.ans;TL.sub=ok?'Message received.':'You typed '+(TL.typed||'nothing')+'.';if(ok){FX.ding();twoBack();x.wall=(x.wall||0)+1;if(tN()<25&&x.wall%3===0)x.n=tN()+1;store()}else FX.bad();TL.phase='fb';tStop();sxDraw();TL.tm=setTimeout(()=>{TL.phase='wait';tNext()},2200)}
+/* KNOCK: you send. SPACE (or the wall) is one knock. Short pause between row and column, long pause ends the letter. */
+function tSendUI(B){if(!TL.target)TL.target=pick(tSet());const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});L.append(el('div',{class:'mtitle'},'KNOCK THIS LETTER'),el('div',{class:'mbig'},TL.target),el('div',{class:'mvoice'},(r=>`row ${r[0]}, column ${r[1]}`)(tapRC(TL.target))));
+ const wall=el('button',{class:'mkey twall',id:'tWall'},'WALL');wall.addEventListener('pointerdown',ev=>{ev.preventDefault();tKnock()});L.append(wall);
+ const R=el('div',{class:'mright'});R.append(el('div',{class:'mtitle'},'Tap SPACE or the wall. Pause between row and column. Wait and it reads your letter.'),el('div',{class:'mbig',id:'tGot',style:'font-size:40px'},TL.got||''),el('div',{class:'mres',id:'tRes'},TL.res||''));W.append(L,R);B.append(W)}
+function tSendKey(e){if(e.code==='Escape')return false;if(e.code==='Space'){if(!e.repeat)tKnock();return true}return false}
+function tKnock(){audioInit();knock();clearTimeout(TL.tm);const n=performance.now();TL.k=TL.k||[];if(TL.last&&n-TL.last>450&&TL.k.length===1)TL.k.push(0);if(!TL.k.length)TL.k=[0];TL.k[TL.k.length-1]++;TL.last=n;const G=$('#tGot');if(G)G.textContent=TL.k.join(' · ');TL.tm=setTimeout(tRead,1300)}
+function tRead(){const k=TL.k||[];TL.k=[];TL.last=0;const x=S.sx.t;let got='?';if(k.length===2&&k[0]<=5&&k[1]<=5)got=TAPG[k[0]-1][k[1]-1];const ok=got===TL.target||(TL.target==='K'&&got==='C');TL.got=got;TL.res=ok?'Two knocks back: I hear you.':`You knocked ${k.join(' then ')||'nothing'}. ${TL.target} is ${tapRC(TL.target).join(' then ')}.`;
+ if(ok){FX.ok();setTimeout(twoBack,250);x.snd=(x.snd||0)+1;store();TL.tm=setTimeout(()=>{TL.target=pick(tSet());TL.got='';TL.res='';if(SXM===SXMODES.tap)sxDraw()},1500)}else FX.bad();if(SXM===SXMODES.tap)sxDraw()}
+/* RADIO'S DOWN: the story and the honor page */
+const RDP=["The Typos jammed every radio in the North Country. Screens went dark. So Drill Sergeant Chestnut taught the old ways. Light. Sound. Touch. Hands.","Long before that, in June of 1965, four American prisoners of war in the Hanoi Hilton had no radio at all. Captain Smitty Harris. Lieutenant Phillip Butler. Lieutenant Robert Peel. Lieutenant Commander Robert Shumaker.","They could not make a dash on a concrete wall. So they used a grid. Five rows, five letters in each. Tap the row. Tap the column. Two knocks back meant: I hear you.","That code went from wall to wall, and camp to camp. It kept those men together, and it kept them strong. We learn it to remember them."];
+SXMODES.radiodown={title:"RADIO'S DOWN",tabs:[['story','THE STORY'],['honor','HONOR PAGE']],open(){TL.rp=-1},stop(){hush()},
+ render(B){if(this.tab==='honor'){rdHonor(B);return}const P=el('div',{class:'rdp'});RDP.forEach((t,i)=>P.append(el('p',{id:'rdp'+i,class:TL.rp===i?'reading':''},hesc(t))));B.append(P);const R=el('div',{class:'row'});R.append(bt('READ TO ME',rdRead,'gold'),bt('LEARN THE TAP CODE',()=>sxOpen('tap')),bt('HONOR PAGE',()=>{SXM.tab='honor';sxTabs();sxDraw()}));B.append(R)}};
+function rdRead(){let i=0;const nx=()=>{if(SXM!==SXMODES.radiodown||i>3){TL.rp=-1;$$('.rdp p').forEach(p=>p.classList.remove('reading'));return}TL.rp=i;$$('.rdp p').forEach((p,k)=>p.classList.toggle('reading',k===i));sxSay('rd'+(i+1),{late:1,end:ok=>{i++;if(ok===false&&!on()){TL.rp=-1;return}setTimeout(nx,ok?900:0)}})};nx()}
+function rdHonor(B){const H=el('div',{class:'honor'});H.append(el('h3',{},'THE TAP CODE, JUNE 1965 · HOA LO PRISON, HANOI'));
+ const men=[['Captain Carlyle "Smitty" Harris','U.S. Air Force'],['Lieutenant Phillip Butler','U.S. Navy'],['Lieutenant Robert Peel','U.S. Air Force'],['Lieutenant Commander Robert Shumaker','U.S. Navy']];
+ const L=el('div',{class:'men'});men.forEach(([n,b])=>L.append(el('div',{},`<b>${hesc(n)}</b><small>${b}</small>`)));H.append(L);
+ H.append(el('p',{},'Smitty Harris remembered a tap code from his survival training and taught it to the men around him. Locked apart and forbidden to talk, American prisoners used it for years to pass news, prayers and names, and to keep each other going.'),el('p',{class:'g',style:'font-family:var(--st);font-size:20px'},'We learn it to remember them.'));
+ B.append(H);B.append(bt('LEARN THE TAP CODE',()=>sxOpen('tap'),'gold'))}
+
+/* ---------- BRAILLE: six dots, two columns, three rows. Grade 1 then Grade 2. Plus SLATE CHECK for the slate and stylus. ---------- */
+const BRL={a:[1],b:[1,2],c:[1,4],d:[1,4,5],e:[1,5],f:[1,2,4],g:[1,2,4,5],h:[1,2,5],i:[2,4],j:[2,4,5],k:[1,3],l:[1,2,3],m:[1,3,4],n:[1,3,4,5],o:[1,3,5],p:[1,2,3,4],q:[1,2,3,4,5],r:[1,2,3,5],s:[2,3,4],t:[2,3,4,5],u:[1,3,6],v:[1,2,3,6],w:[2,4,5,6],x:[1,3,4,6],y:[1,3,4,5,6],z:[1,3,5,6]};
+const G2W=[['but','b'],['can','c'],['do','d'],['every','e'],['from','f'],['go','g'],['have','h'],['just','j'],['knowledge','k'],['like','l'],['more','m'],['not','n'],['people','p'],['quite','q'],['rather','r'],['so','s'],['that','t'],['us','u'],['very','v'],['will','w'],['it','x'],['you','y'],['as','z'],['and',[1,2,3,4,6]],['for',[1,2,3,4,5,6]],['of',[1,2,3,5,6]],['the',[2,3,4,6]],['with',[2,3,4,5,6]]];
+const g2dots=w=>Array.isArray(w[1])?w[1]:BRL[w[1]];
+const dotsToU=d=>String.fromCharCode(0x2800+d.reduce((a,n)=>a|1<<(n-1),0));
+const uToDots=ch=>{const v=ch.charCodeAt(0)-0x2800,d=[];if(v<0||v>255)return d;for(let i=0;i<6;i++)if(v&1<<i)d.push(i+1);return d};
+/* our own Grade 1 (UEB, letter by letter) for when the big translator is not loaded */
+const BPUN={'.':[2,5,6],',':[2],'?':[2,3,6],'!':[2,3,5],"'":[3],'-':[3,6],':':[2,5],';':[2,3],'(':[5,1,2,6],')':[5,3,4,5],'"':[2,3,6]};
+function g1own(text){let out='';for(const line of[text]){const W=line.split(/(\s+)/);for(const w of W){if(/^\s+$/.test(w)){out+=' ';continue}const caps=w.replace(/[^A-Za-z]/g,'');const allCaps=caps.length>1&&caps===caps.toUpperCase();if(allCaps)out+=dotsToU([6])+dotsToU([6]);let num=false;for(const ch of w){const l=ch.toLowerCase();if(/[0-9]/.test(ch)){if(!num){out+=dotsToU([3,4,5,6]);num=true}out+=dotsToU(BRL['jabcdefghi'[+ch]]);continue}if(num&&/[a-j]/.test(l))out+=dotsToU([5,6]);num=false;if(BRL[l]){if(!allCaps&&ch!==l)out+=dotsToU([6]);out+=dotsToU(BRL[l])}else if(BPUN[ch]){const p=BPUN[ch];if(ch==='('||ch===')'){out+=dotsToU([5]);out+=dotsToU(p.slice(1))}else out+=dotsToU(p)}}}}return out}
+/* liblouis (LGPL), loaded only when Slate Check opens: real UEB Grade 1 and Grade 2 */
+const LOU={C:null,ready:null,base:'lib/louis/',names:['unicode.dis','en-ueb-g2.ctb','en-ueb-g1.ctb','en-ueb-chardefs.uti','latinLetterDef8Dots.uti','en-ueb-math.ctb','braille-patterns.cti'],
+ init(){if(this.ready)return this.ready;return this.ready=new Promise((ok,no)=>{const s=el('script',{src:this.base+'lou.js'});s.onload=()=>{const C=this.C=window.liblouisBuild;if(!C){no();return}Promise.all(this.names.map(n=>fetch(this.base+'tables/'+n).then(r=>{if(!r.ok)throw n;return r.arrayBuffer()}))).then(bufs=>{try{C.FS.mkdir('/t')}catch(e){}this.names.forEach((n,i)=>C.FS.writeFile('/t/'+n,new Uint8Array(bufs[i]),{encoding:'binary'}));ok(1)}).catch(e=>{this.C=null;no(e)})};s.onerror=()=>{this.ready=null;no()};document.head.append(s)})},
+ tr(g,s){const C=this.C;if(!C||!s)return null;try{const n=s.length*4+64,ib=C._malloc(s.length*2+2);for(let i=0;i<s.length;i++)C.setValue(ib+i*2,s.charCodeAt(i),'i16');const ob=C._malloc(n*2),bl=C._malloc(4),sl=C._malloc(4);C.setValue(bl,n,'i32');C.setValue(sl,s.length,'i32');const ok=C.ccall('lou_translateString','number',['string','number','number','number','number','number','number','number'],['/t/unicode.dis,/t/en-ueb-g'+g+'.ctb',ib,sl,ob,bl,0,0,0]);let r='';const L=C.getValue(bl,'i32');for(let i=0;i<L;i++)r+=String.fromCharCode(C.getValue(ob+i*2,'i16')&0xffff);[ib,ob,bl,sl].forEach(p=>C._free(p));return ok?r:null}catch(e){return null}}};
+function toBraille(text,g){return text.split('\n').map(line=>{if(!line.trim())return'';const r=LOU.C?LOU.tr(g,line):null;return r!=null?r.replace(/⠀/g,' '):g1own(line)}).join('\n')}
+/* big cell drawing (reading side by default; mirror = slate side) */
+function cellSVG(dots,{size=64,nums=false,mirror=false,lit=[],click=null,bad=[],miss=[]}={}){const w=size,h=size*1.45,r=size*.16;const pos=n=>{const c=n<=3?0:1,row=(n-1)%3;const cx=(mirror?1-c:c)?w*.7:w*.3;return[cx,h*(.2+row*.3)]};
+ let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" class="bcell">`;for(let n=1;n<=6;n++){const[x,y]=pos(n),f=dots.includes(n),L=lit.includes(n),B=bad.includes(n),M=miss.includes(n);s+=`<circle cx="${x}" cy="${y}" r="${r}" class="d${f?' f':''}${L?' l':''}${B?' bad':''}${M?' miss':''}" data-n="${n}"/>`;if(nums)s+=`<text x="${x+(mirror?(n<=3?1:-1):(n<=3?-1:1))*r*1.75}" y="${y+r*.45}" class="dn">${n}</text>`}return s+'</svg>'}
+const BRX={};
+SXMODES.braille={title:'BRAILLE',tabs:[['read','READ'],['write','SIX-KEY'],['g2','GRADE 2'],['slate','SLATE CHECK']],
+ open(){if(this.tab==='slate'){this.tab='read';sxOpen('slate');return}Object.keys(BRX).forEach(k=>delete BRX[k]);BRX.keys=new Set();BRX.chord=new Set();const x=S.sx.b;
+  if(this.tab==='read'){if(!x.intro){x.intro=1;store();sxSay('braille',{late:1,end:()=>sxSay('dots',{late:1,end:()=>sxSay('b-a')})})}else sxSay('feel')}
+  if(this.tab==='write'){if(!x.sixIntro){x.sixIntro=1;store();sxSay('sixkey',{late:1,end:()=>sxSay('chord')})}}
+  if(this.tab==='g2')sxSay(x.g1>=26?'grade2':'grade1');bNext()},
+ stop(){clearTimeout(BRX.tm)},
+ render(B){const t=this.tab;if(t==='write')bWriteUI(B);else bReadUI(B)},
+ key(e){return this.tab==='write'?bWriteKey(e):bReadKey(e)},up(e){if(this.tab==='write')bWriteUp(e)}};
+function bPool(){const t=SXM.tab,x=S.sx.b;if(t==='g2'){const n=Math.max(4,x.g2);return G2W.slice(0,n).map(w=>({ans:w[0],dots:g2dots(w),label:w[0]}))}const L='abcdefghijklmnopqrstuvwxyz'.slice(0,x.g1).split('');return L.map(c=>({ans:c,dots:BRL[c],label:c}))}
+function bNext(){const P=bPool();let q;do q=Math.random()<.35?P[P.length-1]:pick(P);while(P.length>2&&BRX.q&&q.ans===BRX.q.ans);BRX.q=q;BRX.typed='';BRX.fb='';BRX.phase='wait';BRX.chord=new Set();BRX.keys=new Set()}
+function bProg(){const t=SXM.tab,x=S.sx.b;return t==='g2'?`Grade 2 short forms: ${Math.max(4,x.g2)} of ${G2W.length}${x.g1<26?' · finish Grade 1 first for the full set':''}`:`Grade 1 letters: ${x.g1} of 26 · 90% over 15 adds a letter`}
+function bReadUI(B){const q=BRX.q,t=SXM.tab;const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});L.innerHTML=cellSVG(q.dots,{size:110,nums:S.sx.sl.nums});L.append(el('div',{class:'mvoice'},'dots '+q.dots.join('-')));
+ const R=el('div',{class:'mright'});R.append(el('div',{class:'mtitle'},t==='g2'?'This cell alone is a whole word. Type the word, then ENTER.':'Feel each cell. Type the letter.'),el('div',{class:'mbig',id:'bTyped',style:'font-size:40px'},hesc(BRX.typed||'')||'?'),el('div',{class:'mres',id:'bFb'},BRX.fb||''),el('div',{class:'mtitle'},bProg()));
+ const ch=el('div',{class:'chips'});bPool().forEach(p=>ch.append(el('span',{class:'chip have',title:p.label},p.label.length>3?p.label.slice(0,4):p.label)));R.append(ch);
+ const r=el('div',{class:'row'});r.append(bt('DOT NUMBERS '+(S.sx.sl.nums?'ON':'OFF'),()=>{S.sx.sl.nums^=1;store();sxDraw()}),bt('SLATE CHECK',()=>sxOpen('slate'),'gold'));R.append(r);W.append(L,R);B.append(W)}
+function bReadKey(e){if(e.code==='Escape')return false;if(BRX.phase!=='wait')return true;const g2=SXM.tab==='g2';
+ if(g2){if(e.code==='Backspace'){BRX.typed=BRX.typed.slice(0,-1)}else if(e.code==='Enter'){bCheck(BRX.typed.trim().toLowerCase()===BRX.q.ans);return true}else{const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;BRX.typed+=k.toLowerCase();FX.key()}const T=$('#bTyped');if(T)T.textContent=BRX.typed||'?';return true}
+ const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;BRX.typed=k.toLowerCase();bCheck(BRX.typed===BRX.q.ans);return true}
+function bCheck(ok){const x=S.sx.b,g2=SXM.tab==='g2'||(SXM.tab==='write'&&BRX.g2);x.hist=x.hist||[];const a=sxLog(x.hist,ok,15);BRX.phase='fb';
+ if(ok){FX.ok();BRX.fb='That’s the one. '+BRX.q.label.toUpperCase()+' = dots '+BRX.q.dots.join('-');if(Math.random()<.25)vo(SXV('goodread'))}else{FX.bad();BRX.fb='Not that one. '+BRX.q.label.toUpperCase()+' is dots '+BRX.q.dots.join('-')+'.';vo(SXV('feelagain'))}
+ if(SXM.tab==='write'&&ok)x.six=(x.six||0)+1;
+ if(x.hist.length>=15&&a>=.9){if(SXM.tab==='g2'){if(Math.max(4,x.g2)<G2W.length){x.g2=Math.max(4,x.g2)+1;x.hist=[];FX.ding();bigMsg('NEW SHORT FORM',G2W[x.g2-1][0].toUpperCase(),1.3)}}else if(x.g1<26){x.g1++;x.hist=[];FX.ding();bigMsg('NEW LETTER',String.fromCharCode(96+x.g1).toUpperCase(),1.3);if(x.g1===26)setTimeout(()=>sxSay('grade2'),1400)}}
+ store();sxDraw();BRX.tm=setTimeout(()=>{bNext();sxDraw()},ok?900:2000)}
+/* SIX-KEY: S D F = dots 1 2 3, J K L = dots 4 5 6. Press together, let go to send the cell. */
+const SIXK={KeyS:1,KeyD:2,KeyF:3,KeyJ:4,KeyK:5,KeyL:6};
+function bWriteUI(B){const q=BRX.q;const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});L.append(el('div',{class:'mtitle'},'BRAILLE THIS'),el('div',{class:'mbig'},q.label.toUpperCase()));const cell=el('div',{id:'bLive'});cell.innerHTML=cellSVG([...BRX.chord],{size:96,nums:true,lit:[...BRX.keys]});L.append(cell);
+ const R=el('div',{class:'mright'});const kb=el('div',{class:'sixk'});[['S',1],['D',2],['F',3],['',0],['J',4],['K',5],['L',6]].forEach(([k,n])=>kb.append(n?el('span',{id:'sk'+n,class:BRX.keys.has(n)?'on':''},`${k}<small>dot ${n}</small>`):el('i')));R.append(kb);
+ R.append(el('div',{class:'mtitle'},'Press the keys together, like one chord. Let go and the cell goes in. On a touch screen, tap the dots, then SEND.'),el('div',{class:'mres',id:'bFb'},BRX.fb||''),el('div',{class:'mtitle'},bProg()+' · cells sent clean: '+(S.sx.b.six||0)));
+ R.append(bt('SEND (ENTER)',()=>bSend(),'gold'));W.append(L,R);B.append(W);
+ cell.querySelectorAll('circle').forEach(c=>c.addEventListener('pointerdown',ev=>{ev.preventDefault();const n=+c.dataset.n;BRX.chord.has(n)?BRX.chord.delete(n):BRX.chord.add(n);bLive()}))}
+function bLive(){const c=$('#bLive');if(!c)return;c.innerHTML=cellSVG([...BRX.chord],{size:96,nums:true,lit:[...BRX.keys]});c.querySelectorAll('circle').forEach(q=>q.addEventListener('pointerdown',ev=>{ev.preventDefault();const n=+q.dataset.n;BRX.chord.has(n)?BRX.chord.delete(n):BRX.chord.add(n);bLive()}));for(let n=1;n<=6;n++){const k=$('#sk'+n);k&&k.classList.toggle('on',BRX.keys.has(n))}}
+function bWriteKey(e){if(e.code==='Escape')return false;if(BRX.phase!=='wait')return true;const n=SIXK[e.code];if(n){if(!e.repeat){BRX.keys.add(n);BRX.chord.add(n);FX.key();bLive()}return true}if(e.code==='Enter'){bSend();return true}if(e.code==='Backspace'){BRX.chord.clear();bLive();return true}return false}
+function bWriteUp(e){const n=SIXK[e.code];if(!n||BRX.phase!=='wait')return;BRX.keys.delete(n);bLive();if(!BRX.keys.size&&BRX.chord.size)bSend()}
+function bSend(){if(BRX.phase!=='wait'||!BRX.chord.size)return;const got=[...BRX.chord].sort().join(),want=[...BRX.q.dots].sort().join();bCheck(got===want)}
+/* ---------- SLATE CHECK: type or paste, see it as read, FLIP to see how to punch it on the slate ---------- */
+const SLATES={card:{n:'CARD SLATE 6 × 19',lines:6,cells:19,grooves:2},full:{n:'FULL PAGE 27 × 30',lines:27,cells:30,grooves:0}};
+const SC={page:0,check:null,sel:0,trans:'',louis:0};
+SXMODES.slate={title:'SLATE CHECK',open(){SC.page=0;SC.check=null;const x=S.sx.sl;SC.louis=LOU.C?2:1;LOU.init().then(()=>{SC.louis=2;slTrans();if(SXM===SXMODES.slate)sxDraw()}).catch(()=>{SC.louis=0;if(SXM===SXMODES.slate)sxDraw()});slTrans()},
+ stop(){},render(B){slUI(B)},key(e){return slKey(e)},up(e){slUp(e)}};
+function slTrans(){const x=S.sx.sl;SC.trans=toBraille(x.text||'',x.g===2&&LOU.C?2:1)}
+function slLayout(){const x=S.sx.sl,sz=SLATES[x.size],W=sz.cells,lines=[];for(const para of SC.trans.split('\n')){let line='';const words=para.split(' ').filter(w=>w.length);if(!words.length){lines.push('');continue}for(let w of words){while(w.length>W){if(line){lines.push(line);line=''}lines.push(w.slice(0,W-1)+dotsToU([3,6]));w=w.slice(W-1)}if(!line)line=w;else if(line.length+1+w.length<=W)line+=' '+w;else{lines.push(line);line=w}}lines.push(line)}return{lines,sz}}
+function slUI(B){const x=S.sx.sl,{lines,sz}=slLayout(),per=slPer(),slate=x.side==='slate';
+ const top=el('div',{class:'row',style:'flex-wrap:nowrap;gap:5px;width:100%'});const ta=el('textarea',{id:'slIn',rows:'1',maxlength:'1200','aria-label':'Text for the slate',placeholder:'Type or paste anything here'});ta.value=x.text;ta.addEventListener('input',()=>{x.text=ta.value;store();slTrans();SC.check=null;slRedraw()});ta.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.code==='Escape'){ta.blur()}});top.append(ta);
+ const tg=(a,b,on,fa,fb)=>{const g=el('div',{class:'seg'});g.append(bt(a,fa,on?'sel':''),bt(b,fb,on?'':'sel'));return g};
+ top.append(tg('GRADE 1','GRADE 2',x.g===1,()=>{x.g=1;store();slTrans();SC.check=null;sxDraw()},()=>{if(!LOU.C){toast(SC.louis===0?'Grade 2 needs the braille translator, and it did not load.':'Loading the Grade 2 translator…');return}x.g=2;store();slTrans();SC.check=null;sxDraw()}));
+ top.append(tg('CARD 6×19','FULL 27×30',x.size==='card',()=>{x.size='card';store();SC.view=0;SC.check=null;sxDraw()},()=>{x.size='full';store();SC.view=0;SC.check=null;sxDraw()}));
+ top.append(bt(slate?'FLIP ⟲ READ SIDE':'FLIP ⟲ SLATE SIDE',()=>{x.side=slate?'read':'slate';store();SC.check=null;FX.ok();sxDraw()},'gold flip'));B.append(top);
+ const bar=el('div',{class:'row',style:'gap:5px;flex-wrap:nowrap'});bar.append(bt('DOT NUMBERS '+(x.nums?'ON':'OFF'),()=>{x.nums^=1;store();sxDraw()},x.nums?'sel':''),bt('PUNCH ORDER '+(x.order?'ON':'OFF'),()=>{x.order^=1;store();sxDraw()},x.order?'sel':''),bt(SC.check?'CHECK IT (ENTER)':'CHECK MY SLATE',()=>slCheckBtn(),SC.check?'gold':''),bt('PRINT',slPrint));
+ if(sz.lines>per)bar.append(bt('▲',()=>{SC.view=Math.max(0,(SC.view||0)-1);slRedraw()}),bt('▼',()=>{SC.view=(SC.view||0)+1;slRedraw()}));B.append(bar);
+ B.append(el('div',{class:'mtitle',id:'slInfo',style:'width:100%;text-align:left;font-size:12.5px'}));
+ const cv=el('canvas',{id:'slC',width:'1520',height:'520',style:'width:760px;height:260px;touch-action:none'});B.append(cv);cv.addEventListener('pointerdown',slClick);slRedraw()}
+const slPer=()=>S.sx.sl.size==='card'?6:6;
+function slRedraw(){const c=$('#slC');if(!c)return;const x=S.sx.sl,{lines,sz}=slLayout(),slate=x.side==='slate';const per=slPer();SC.view=clamp(SC.view||0,0,Math.max(0,Math.min(sz.lines,lines.length+1)-per));const used=lines.filter(l=>l.length).length,cells=lines.reduce((a,l)=>a+l.length,0);
+ const inf=$('#slInfo');if(inf)inf.innerHTML=SC.check?'<b>CHECK MY SLATE:</b> click the dots you punched (or press S D F J K L together for each cell), then CHECK IT.':(slate?'<b>SLATE SIDE:</b> punch right to left from the top right. Dots 1-2-3 on the RIGHT.':'<b>READING SIDE:</b> flip the paper, read left to right. Dots 1-2-3 on the LEFT.')+` · lines ${SC.view+1}–${Math.min(sz.lines,SC.view+per)} of ${sz.lines} · ${cells} cells${lines.length>sz.lines?' · <b>too long for one '+(x.size==='card'?'card':'page')+'</b>':''}`;
+ slPaint(c,lines,sz,{slate,from:SC.view,count:per,nums:x.nums,order:x.order,check:SC.check});SC.geo={per,sz,lines,slate}}
+function slPaint(c,lines,sz,{slate,from,count,nums,order,check,print,maxH=520}){const x=c.getContext('2d'),W=sz.cells,Wpx=c.width,pad=34,pitch=(Wpx-pad*2)/W,lab=order?22:10,ch=Math.min(pitch*.6*1.45,print?1e9:(maxH-pad*2)/count-lab),cw=ch/1.45,lh=ch+lab,H=pad*2+lh*count;if(!print)SC.g2={pad,pitch,cw,ch,lh,lab};if(c.height!==Math.round(H)){c.height=Math.round(H);if(!print)c.style.height=Math.round(H/2)+'px'}
+ x.fillStyle=print?'#fff':'#1c2416';x.fillRect(0,0,c.width,c.height);if(!print){x.fillStyle='#25301d';x.fillRect(pad/2,pad/2,Wpx-pad,c.height-pad)}
+ let num=0;for(let i=0;i<from;i++)num+=(lines[i]||'').replace(/ /g,'').length;
+ for(let li=0;li<count;li++){const L=from+li;if(L>=sz.lines)break;const y=pad+li*lh+lab-4,line=lines[L]||'';
+  if(sz.grooves&&L%sz.grooves===0&&L>0&&!print){x.fillStyle='#0d120a';x.fillRect(pad,y-lab+2,Wpx-pad*2,3)}
+  x.fillStyle=print?'#555':'#9aa58a';x.font=`bold ${Math.round(Math.min(26,ch*.42))}px Nunito,sans-serif`;x.textAlign=slate?'left':'right';x.fillText(String(L+1),slate?Wpx-pad+6:pad-6,y+ch*.6);
+  for(let j=0;j<W;j++){const col=slate?W-1-j:j,cx=pad+col*pitch+(pitch-cw)/2,ch0=line[j]||' ',dots=ch0===' '?[]:uToDots(ch0);
+   const key=L+':'+j,mine=check?(check.m[key]||[]):null,res=check&&check.res?check.res[key]:null;
+   slWin(x,cx,y,cw,ch,print);
+   for(let n=1;n<=6;n++){const c0=n<=3?0:1,row=(n-1)%3,cxx=cx+((slate?1-c0:c0)?cw*.72:cw*.28),cy=y+ch*(.2+row*.3),r=cw*.17;const want=dots.includes(n),have=check?mine.includes(n):want;
+    x.beginPath();x.arc(cxx,cy,r,0,TAU);if(have){x.fillStyle=print?'#000':slate?'#0b0f08':'#f4ecd2';x.fill();if(slate&&!print){x.strokeStyle='#cfd8bd';x.lineWidth=2;x.stroke()}}else{x.strokeStyle=print?'#bbb':'rgba(244,236,210,.25)';x.lineWidth=1.5;x.stroke()}
+    if(res&&((want&&!have)||(!want&&have))){x.beginPath();x.arc(cxx,cy,r*1.55,0,TAU);x.strokeStyle=want&&!have?'#ffbe2e':'#ff4a3d';x.lineWidth=3;x.stroke()}
+    if(nums&&(want||check)){x.fillStyle=print?'#666':'#ffbe2e';x.font=`bold ${Math.round(r*1.15)}px Nunito,sans-serif`;x.textAlign='center';x.fillText(String(n),cxx+((slate?1-c0:c0)?1:-1)*r*2.1,cy+r*.45)}}
+   if(check&&check.sel===key){x.strokeStyle='#1f6feb';x.lineWidth=4;x.strokeRect(cx-4,y-4,cw+8,ch+8)}
+   if(order&&ch0!==' '){num++;x.fillStyle=num===1?'#ffbe2e':print?'#444':'#cbbd8f';x.font=`bold ${Math.round(Math.min(22,lab*.85))}px Nunito,sans-serif`;x.textAlign='center';x.fillText(num===1?(slate?'START':'1'):String(num),cx+cw/2,y-5)}}
+  if(order&&slate&&line.trim()){x.strokeStyle='#ffbe2e';x.lineWidth=2;const ay=y+ch+5,x1=pad+(W-1)*pitch+pitch/2,x0=pad+(W-line.length)*pitch+pitch/2;x.beginPath();x.moveTo(x1,ay);x.lineTo(x0,ay);x.lineTo(x0+10,ay-5);x.moveTo(x0,ay);x.lineTo(x0+10,ay+5);x.stroke()}}}
+function slWin(x,cx,y,cw,ch,print){// the cell window with the wavy guides, like his slate
+ x.beginPath();const r=cw*.16,yy=[.2,.5,.8].map(f=>y+ch*f);x.moveTo(cx+r,y);x.lineTo(cx+cw-r,y);x.quadraticCurveTo(cx+cw,y,cx+cw,y+r);for(const q of yy){x.lineTo(cx+cw,q-r*1.1);x.quadraticCurveTo(cx+cw-r*.9,q,cx+cw,q+r*1.1)}x.lineTo(cx+cw,y+ch-r);x.quadraticCurveTo(cx+cw,y+ch,cx+cw-r,y+ch);x.lineTo(cx+r,y+ch);x.quadraticCurveTo(cx,y+ch,cx,y+ch-r);for(const q of yy.slice().reverse()){x.lineTo(cx,q+r*1.1);x.quadraticCurveTo(cx+r*.9,q,cx,q-r*1.1)}x.lineTo(cx,y+r);x.quadraticCurveTo(cx,y,cx+r,y);x.closePath();
+ x.fillStyle=print?'#fff':'#3e4e27';x.fill();x.strokeStyle=print?'#999':'#0d120a';x.lineWidth=2;x.stroke()}
+/* CHECK MY SLATE: click (or chord) the dots you punched; CHECK IT marks every wrong dot */
+function slCheckBtn(){const x=S.sx.sl;if(!SC.check){if(x.side!=='slate'){x.side='slate';store()}SC.check={m:{},res:null,sel:SC.view+':0'};sxDraw();return}
+ const{lines}=slLayout();let bad=0,good=0;SC.check.res={};const per=SC.geo.per;for(let L=SC.view;L<SC.view+per;L++){const line=lines[L]||'';for(let j=0;j<SLATES[x.size].cells;j++){const k=L+':'+j,want=line[j]&&line[j]!==' '?uToDots(line[j]):[],have=SC.check.m[k]||[];if(!want.length&&!have.length)continue;const ok=want.length===have.length&&want.every(n=>have.includes(n));SC.check.res[k]=ok?1:0;ok?good++:bad++}}
+ if(bad){FX.bad();toast(`${good} cells right, ${bad} to fix. Gold ring = missed dot, red ring = extra dot.`,3);vo(SXV('feelagain'))}else{FX.ding();toast('Every cell matches. Flip it and read it.',2.5);vo(SXV('goodread'))}slRedraw()}
+function slHit(ev){const c=$('#slC'),R=c.getBoundingClientRect(),k=c.width/R.width,mx=(ev.clientX-R.left)*k,my=(ev.clientY-R.top)*k;const x=S.sx.sl,sz=SLATES[x.size],W=sz.cells,{pad,pitch,cw,ch,lh,lab}=SC.g2;const li=Math.floor((my-pad)/lh),L=SC.view+li,y=pad+li*lh+lab-4;const col=Math.floor((mx-pad)/pitch),j=x.side==='slate'?W-1-col:col;if(li<0||li>=SC.geo.per||col<0||col>=W)return null;const cx=pad+col*pitch+(pitch-cw)/2;const right=mx>cx+cw/2,row=clamp(Math.floor((my-y)/(ch/3)),0,2);const c0=(x.side==='slate'?!right:right)?1:0;return{L,j,n:c0*3+row+1}}
+function slClick(ev){if(!SC.check)return;const h=slHit(ev);if(!h)return;const k=h.L+':'+h.j,m=SC.check.m[k]=SC.check.m[k]||[];const i=m.indexOf(h.n);i>=0?m.splice(i,1):m.push(h.n);SC.check.sel=k;SC.check.res=null;FX.key();slRedraw()}
+const SLK=new Set();function slKey(e){if(e.code==='Escape')return false;if(!SC.check)return false;const n=SIXK[e.code];if(n){if(!e.repeat){SLK.add(n);SC.chord=SC.chord||new Set();SC.chord.add(n)}return true}if(e.code==='Enter'){slCheckBtn();return true}if(e.code==='Backspace'||e.code==='Space'){slStep(e.code==='Space'?1:-1,e.code==='Backspace');return true}return false}
+function slUp(e){const n=SIXK[e.code];if(!n||!SC.check)return;SLK.delete(n);if(!SLK.size&&SC.chord&&SC.chord.size){const k=SC.check.sel;SC.check.m[k]=[...SC.chord];SC.chord.clear();SC.check.res=null;FX.key();slStep(1)}}
+function slStep(d,clear){const[L,j]=SC.check.sel.split(':').map(Number);const W=SLATES[S.sx.sl.size].cells;if(clear&&d<0){SC.check.m[L+':'+j]=[]}let nj=j+d,nl=L;if(nj>=W){nj=0;nl++}if(nj<0){nj=W-1;nl--}nl=clamp(nl,SC.view,SC.view+SC.geo.per-1);SC.check.sel=nl+':'+nj;slRedraw()}
+function slPrint(){const x=S.sx.sl,{lines,sz}=slLayout();const mk=slate=>{const c=document.createElement('canvas');c.width=1600;c.height=400;slPaint(c,lines,sz,{slate,from:0,count:Math.min(sz.lines,Math.max(lines.length,1)),nums:x.nums,order:x.order,print:1});return c.toDataURL('image/png')};
+ const a=mk(false),b=mk(true),t=hesc(x.text||'');const html=`<!DOCTYPE html><html><head><title>Slate Check</title><style>body{font-family:Arial,sans-serif;margin:18px}h2{margin:6px 0}img{width:100%;border:1px solid #999}p{margin:4px 0 10px}</style></head><body><h2>Keyboard Recon · Slate Check · ${SLATES[x.size].n} · Grade ${x.g}</h2><p>${t}</p><h2>READING SIDE (read left to right; dots 1-2-3 on the left)</h2><img src="${a}"><h2>SLATE SIDE (punch right to left, start top right; dots 1-2-3 on the right)</h2><img src="${b}"><script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`;
+ const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();FX.ok()}else{const l=el('a',{href:b,download:'Slate Check - slate side.png'});document.body.append(l);l.click();l.remove();toast('Pop-ups are blocked, so the slate side was saved as a picture.',3)}}
+
+/* ---------- HAND LETTERS (ASL fingerspelling; pictures: public domain CC0 ASL alphabet, Wikimedia Commons) and ARMY HAND-AND-ARM SIGNALS (FM 21-60) ---------- */
+const HORD='ABCDEFGHIKLMNOPQRSTUVWXYJZ'.split('');// J and Z move, so they come last
+const HWORDS=['HI','OK','YES','NO','MOM','DAD','ARMY','NAVY','HOME','HELP','LOVE','FOOD','GO','STOP','DOG','CAT','NUT','TREE','RUCK','FORT','DRUM','RECON','SQUAD','HOOAH','CHOW'];
+const himg=c=>`<img class="asl${S.sx.h.mir?' mir':''}" src="asl/${c.toLowerCase()}.png" alt="Hand letter ${c}" draggable="false">`;
+const HX={};
+SXMODES.hand={title:'HAND LETTERS',tabs:[['learn','LEARN'],['read','READ IT'],['words','WORDS'],['name','YOUR NAME'],['camera','CAMERA']],
+ open(){Object.keys(HX).forEach(k=>delete HX[k]);const x=S.sx.h,t=this.tab;if(t==='learn'){if(!x.intro){x.intro=1;store();sxSay('hands',{late:1,end:()=>sxSay('watch')})}else sxSay('watch')}if(t==='words')sxSay('words');if(t==='name')sxSay('name');hNext()},
+ stop(){clearTimeout(HX.tm);clearInterval(HX.iv);camStop()},
+ render(B){const t=this.tab;if(t==='camera')camUI(B);else if(t==='name')hNameUI(B);else hUI(B)},
+ key(e){const t=this.tab;if(t==='name')return false;if(t==='camera')return camKey(e);return hKey(e)}};
+const hSet=()=>HORD.slice(0,Math.max(5,S.sx.h.n));
+function hNext(){const t=SXM.tab;HX.typed='';HX.fb='';HX.phase='wait';clearInterval(HX.iv);if(t==='words'){const s=hSet();const ok=HWORDS.filter(w=>[...w].every(c=>s.includes(c)));HX.word=ok.length?pick(ok):[pick(s),pick(s)].join('');HX.i=0;HX.iv=setInterval(()=>{HX.i=(HX.i+1)%(HX.word.length+2);hShowI()},900)}else{const s=hSet();let c;do c=Math.random()<.35?s[s.length-1]:pick(s);while(s.length>2&&c===HX.c);HX.c=c;if(t==='learn'&&(c==='J'||c==='Z'))sxSay('jz')}}
+function hShowI(){const b=$('#hPic');if(!b)return;const c=HX.word[HX.i];b.innerHTML=c?himg(c):'<div class="mtitle" style="padding-top:60px">…</div>';const L=$('#hIdx');if(L)L.textContent=HX.i<HX.word.length?`letter ${HX.i+1} of ${HX.word.length}`:'again'}
+function hUI(B){const t=SXM.tab,x=S.sx.h;const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});const pic=el('div',{class:'hpic',id:'hPic'});L.append(pic);
+ if(t==='words'){pic.innerHTML=himg(HX.word[0]);L.append(el('div',{class:'mvoice',id:'hIdx'},'letter 1 of '+HX.word.length))}else pic.innerHTML=himg(HX.c);
+ const R=el('div',{class:'mright'});
+ if(t==='learn'){R.append(el('div',{class:'mtitle'},'Watch the hand, then make the letter with yours.'),el('div',{class:'mbig'},HX.c),el('div',{class:'mvoice'},HX.c==='J'||HX.c==='Z'?'J and Z move. Draw them in the air.':'Make it, hold it, then press GOT IT (ENTER).'));const r=el('div',{class:'row'});r.append(bt('GOT IT (ENTER)',()=>hGot(1),'gold'),bt('TRY AGAIN',()=>hGot(0)));R.append(r)}
+ else{R.append(el('div',{class:'mtitle'},t==='words'?'Read the fingerspelled word. Type it, then ENTER.':'What letter is this hand making? Type it.'),el('div',{class:'mbig',id:'hTyped',style:'font-size:40px'},hesc(HX.typed)||'?'),el('div',{class:'mres',id:'hFb'},HX.fb||''))}
+ R.append(el('div',{class:'mtitle'},`${Math.max(5,x.n)} of 26 letters · ${x.w} words read`));const ch=el('div',{class:'chips'});HORD.forEach((c,i)=>ch.append(el('span',{class:'chip'+(i<Math.max(5,x.n)?' have':'')},c)));R.append(ch);
+ R.append(bt('LEFT HAND: '+(x.mir?'ON':'OFF'),()=>{x.mir^=1;store();if(x.mir)sxSay('yourway');sxDraw()}));W.append(L,R);B.append(W)}
+function hGot(ok){const x=S.sx.h;if(ok){FX.ok();x.hist=x.hist||[];sxLog(x.hist,1,8);if(x.hist.length>=8&&Math.max(5,x.n)<26){x.n=Math.max(5,x.n)+1;x.hist=[];FX.ding();bigMsg('NEW LETTER',HORD[x.n-1],1.2)}if(Math.random()<.3)sxSay('gotit')}else{FX.click();sxSay('again2')}store();hNext();sxDraw()}
+function hKey(e){if(e.code==='Escape')return false;const t=SXM.tab;if(t==='learn'){if(e.code==='Enter'){hGot(1);return true}return false}if(HX.phase!=='wait')return true;
+ if(t==='words'){if(e.code==='Backspace')HX.typed=HX.typed.slice(0,-1);else if(e.code==='Enter'){hCheck(HX.typed===HX.word,HX.word);return true}else{const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;HX.typed+=k;FX.key()}const T=$('#hTyped');if(T)T.textContent=HX.typed||'?';return true}
+ const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;HX.typed=k;hCheck(k===HX.c,HX.c);return true}
+function hCheck(ok,ans){const x=S.sx.h;HX.phase='fb';clearInterval(HX.iv);x.hist=x.hist||[];const a=sxLog(x.hist,ok,12);if(ok){FX.ok();HX.fb='Got it. '+ans;if(SXM.tab==='words'){x.w++;sxSay('gotit')}}else{FX.bad();HX.fb='That was '+ans+'.';sxSay('again2')}
+ if(SXM.tab!=='words'&&x.hist.length>=12&&a>=.9&&Math.max(5,x.n)<26){x.n=Math.max(5,x.n)+1;x.hist=[];FX.ding();bigMsg('NEW LETTER',HORD[x.n-1],1.2)}store();sxDraw();HX.tm=setTimeout(()=>{hNext();sxDraw()},ok?900:1800)}
+function hNameUI(B){const x=S.sx.h;B.append(el('p',{class:'sub',style:'margin:0'},'Type your name. Watch it spelled, then spell it with your hand.'));const r=el('div',{class:'row',style:'flex-wrap:nowrap'});const inp=el('input',{type:'text',id:'hName',maxlength:'20',autocomplete:'off','aria-label':'Your name'});inp.value=HX.name||S.certName||'';inp.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.code==='Enter')go();else if(ev.code==='Escape'){inp.blur();sxBack()}});r.append(inp);const go=()=>{HX.name=inp.value.toUpperCase().replace(/[^A-Z]/g,'');HX.ni=0;clearInterval(HX.iv);if(!HX.name)return;FX.ok();HX.iv=setInterval(()=>{HX.ni=(HX.ni+1)%(HX.name.length+2);hNameShow()},1000);hNameShow()};r.append(bt('SPELL IT',go,'gold'),bt('LEFT HAND: '+(x.mir?'ON':'OFF'),()=>{x.mir^=1;store();if(x.mir)sxSay('yourway');hNameShow();sxDraw()}));B.append(r);
+ const strip=el('div',{class:'hstrip',id:'hStrip'});B.append(strip);if(HX.name)setTimeout(hNameShow,0)}
+function hNameShow(){const s=$('#hStrip');if(!s||!HX.name)return;s.innerHTML='';[...HX.name].forEach((c,i)=>{const d=el('div',{class:'hcell'+(i===HX.ni?' on':'')},himg(c)+`<b>${c}</b>`);s.append(d)})}
+/* CAMERA CHECK: off until turned on. Runs on this device; nothing is sent. Needs the internet once to fetch the hand tracker. */
+const CAM={on:0,st:null,lm:null,v:null,raf:0,res:null};
+const CAMOK={A:'xffff',B:'xEEEE',D:'xEfff',F:'xfEEE',I:'xfffE',L:'EEfff',U:'xEEff',V:'xEEff',W:'xEEEf',Y:'EfffE'};// thumb,index,middle,ring,pinky: E=out, f=folded, x=any
+function camUI(B){B.append(el('p',{class:'sub',style:'margin:0'},'Camera check is OFF until you turn it on. The picture stays on this device. Nothing is sent. It can check the letters A B D F I L U V W Y; for the rest, use GOT IT.'));
+ const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});const v=el('video',{id:'camV',playsinline:'',muted:'',style:'width:300px;height:225px;background:#111;border-radius:12px;transform:scaleX(-1)'});v.muted=true;L.append(v);
+ const R=el('div',{class:'mright'});const c=HX.cc||(HX.cc=pick(Object.keys(CAMOK)));R.append(el('div',{class:'mtitle'},'MAKE THIS LETTER'),el('div',{class:'hpic small'},himg(c)),el('div',{class:'mbig',style:'font-size:40px'},c),el('div',{class:'mres',id:'camMsg'},CAM.on?'Looking…':''));
+ const r=el('div',{class:'row'});r.append(bt(CAM.on?'CAMERA OFF':'TURN ON CAMERA',()=>{CAM.on?camStop():camStart();},'gold'),bt('NEXT LETTER',()=>{HX.cc=pick(Object.keys(CAMOK));sxDraw();if(CAM.on)camAttach()}),bt('GOT IT',()=>{HX.cc=pick(Object.keys(CAMOK));FX.ok();sxDraw();if(CAM.on)camAttach()}));R.append(r);W.append(L,R);B.append(W);if(CAM.on)setTimeout(camAttach,0)}
+function camKey(e){return false}
+function camAttach(){const v=$('#camV');if(v&&CAM.st){v.srcObject=CAM.st;v.play().catch(()=>{})}}
+async function camStart(){const m=$('#camMsg');try{if(m)m.textContent='Asking for the camera…';CAM.st=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});CAM.on=1;sxSay('camera');sxDraw();if(!CAM.lm){const mm=$('#camMsg');if(mm)mm.textContent='Loading the hand tracker (first time only)…';const V=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');const fs=await V.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');CAM.lm=await V.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},runningMode:'VIDEO',numHands:1})}camLoop()}catch(e){CAM.on=0;if(CAM.st){CAM.st.getTracks().forEach(t=>t.stop());CAM.st=null}const mm=$('#camMsg');if(mm)mm.textContent=e&&e.name==='NotAllowedError'?'Camera blocked. Allow it in the browser to use the check.':'Camera check could not start here (it needs a camera and the internet the first time).'}}
+function camStop(){cancelAnimationFrame(CAM.raf);if(CAM.st){CAM.st.getTracks().forEach(t=>t.stop());CAM.st=null}if(CAM.on){CAM.on=0;if(SXM&&SXM.tab==='camera')sxDraw()}}
+function camLoop(){if(!CAM.on||!CAM.lm)return;const v=$('#camV');if(v&&v.readyState>=2){const r=CAM.lm.detectForVideo(v,performance.now());const m=$('#camMsg');if(m){if(!r.landmarks||!r.landmarks.length){m.textContent='Show your hand to the camera.';HX.hold=0}else{const st=fingerState(r.landmarks[0]),want=CAMOK[HX.cc];let ok=[...want].every((w,i)=>w==='x'||(w==='E')===st[i]);if(HX.cc==='U'||HX.cc==='V'){const sp=spread(r.landmarks[0]);ok=ok&&(HX.cc==='V'?sp>.32:sp<.26)}if(ok){HX.hold=(HX.hold||0)+1;m.textContent=HX.hold>12?'GOT IT: '+HX.cc:'Hold it…';if(HX.hold===13){FX.ding();sxSay('gotit');setTimeout(()=>{HX.cc=pick(Object.keys(CAMOK));HX.hold=0;sxDraw();camAttach()},1300)}}else{HX.hold=0;m.textContent='Not yet. Check your fingers against the picture.'}}}}CAM.raf=requestAnimationFrame(camLoop)}
+function fingerState(p){const d=(a,b)=>Math.hypot(p[a].x-p[b].x,p[a].y-p[b].y);const ext=(tip,pip,mcp)=>d(tip,0)>d(pip,0)*1.08&&d(tip,mcp)>d(pip,mcp);return[d(4,5)>d(3,5)*1.25&&d(4,9)>d(2,9)*.9,ext(8,6,5),ext(12,10,9),ext(16,14,13),ext(20,18,17)]}
+function spread(p){const a=Math.atan2(p[8].y-p[5].y,p[8].x-p[5].x),b=Math.atan2(p[12].y-p[9].y,p[12].x-p[9].x);return Math.abs(a-b)}
+/* ---------- ARMY HAND-AND-ARM SIGNALS (FM 21-60, Visual Signals) ---------- */
+// arm angles in degrees: s = upper arm from straight down (90 = out to the side, 180 = straight up), e = elbow bend; side view for signals given toward the front
+const SIGS=[
+ {n:'ATTENTION',a:['attention'],d:'Extend the arm sideways, slightly above horizontal, palm to the front. Wave it to and away from the head several times.',f:t=>({R:{s:100,e:60+55*Math.sin(t*5)}})},
+ {n:'HALT',a:['halt','stop'],d:'Raise the hand straight up to the full extent of the arm, palm to the front. Hold it until understood.',f:t=>({R:{s:180-12*Math.max(0,Math.cos(t*1.5)-.6),e:0},palm:1})},
+ {n:'FREEZE',a:['freeze'],d:'Make a fist and raise it to head level. Hold it.',f:t=>({R:{s:90,e:95},fist:1})},
+ {n:'ASSEMBLE',a:['assemble','rally','assemble or rally'],d:'Raise the arm straight up, palm to the front, and wave it in large horizontal circles. Then point to the rally point.',f:t=>({R:{s:168+10*Math.sin(t*4),e:12+10*Math.cos(t*4)},palm:1})},
+ {n:'INCREASE SPEED',a:['increase speed','double time','rush'],d:'Raise the fist to shoulder level. Thrust it straight up to full extension and back, rapidly, several times.',f:t=>{const k=(Math.sin(t*7)+1)/2;return{R:{s:30+150*k,e:150*(1-k)},fist:1}}},
+ {n:'QUICK TIME',a:['quick time','slow down','decrease speed'],d:'Extend the arm sideways, palm to the front, and wave it slightly downward several times. Keep it straight, never above horizontal.',f:t=>({R:{s:72+18*Math.abs(Math.sin(t*4)),e:0},palm:1})},
+ {n:'DISPERSE',a:['disperse'],d:'Extend the arm overhead and wave the arm and hand to the front, left, right and rear, palm toward each direction.',f:t=>({R:{s:160+16*Math.sin(t*3),e:18*Math.sin(t*6)},palm:1})},
+ {n:'TAKE COVER',a:['take cover','down','dismount'],d:'Extend the arm sideways at 45 degrees above horizontal, palm down, then lower it to the side.',f:t=>{const k=(t*.8)%1;return{R:{s:k<.3?135:135-135*((k-.3)/.7),e:0}}}},
+ {n:'MOVE OUT',a:['move out','advance','forward','move forward'],side:1,d:'Face the way to go. Extend the arm to the rear, then swing it overhead and forward, palm down, until it points that way.',f:t=>{const k=Math.min(1,(t*.6)%1.4);return{R:{s:-40-230*k,e:0},palm:1}}},
+ {n:'JOIN ME',a:['join me','follow me','come forward'],side:1,d:'Point at the soldier or unit, then hold the arm forward, palm up, and beckon toward the body.',f:t=>({R:{s:90,e:75*Math.abs(Math.sin(t*3))},palm:1})},
+ {n:'READY',a:['ready','ready to move'],d:'Extend the arm toward the leader, then raise it slightly above horizontal, palm out.',f:t=>({R:{s:90+10*Math.min(1,(t%2)),e:0},palm:1})},
+ {n:'I DO NOT UNDERSTAND',a:['i do not understand',"i don't understand",'do not understand','dont understand','i dont understand'],d:'Raise both arms sideways to horizontal, then bend the elbows and cross the hands in front of the face, palms forward.',f:t=>{const k=Math.min(1,(t*.7)%1.5);return{R:{s:90,e:150*k},Lf:{s:90,e:150*k},palm:1}}},
+ {n:'HEAD COUNT',a:['head count','headcount'],side:1,d:'Tap the back of the helmet with an open hand, again and again.',f:t=>({R:{s:150,e:95+18*Math.sin(t*9)},palm:1})},
+];
+const SG={};
+SXMODES.signals={title:'HAND & ARM SIGNALS',tabs:[['learn','LEARN'],['quiz','NAME IT']],
+ open(){Object.keys(SG).forEach(k=>delete SG[k]);SG.i=0;sgNext()},stop(){cancelAnimationFrame(SG.raf)},
+ render(B){const s=SIGS[SG.i],q=this.tab==='quiz';const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});const c=el('canvas',{id:'sgC',width:'560',height:'500',style:'width:280px;height:250px'});L.append(c);
+  const R=el('div',{class:'mright'});if(q){R.append(el('div',{class:'mtitle'},'What signal is this? Type it, then ENTER.'),el('div',{class:'mbig',id:'sgT',style:'font-size:30px'},hesc(SG.typed||'')||'?'),el('div',{class:'mres',id:'sgFb'},SG.fb||''))}else{R.append(el('div',{class:'mbig',style:'font-size:30px'},s.n),el('p',{style:'margin:0;text-align:left;font-size:15px'},s.d),el('div',{class:'mtitle'},'From FM 21-60, Visual Signals'));const r=el('div',{class:'row'});r.append(bt('◀',()=>{SG.i=(SG.i+SIGS.length-1)%SIGS.length;sxDraw()}),el('span',{class:'mtitle'},`${SG.i+1} of ${SIGS.length}`),bt('▶',()=>{SG.i=(SG.i+1)%SIGS.length;sxDraw()}));R.append(r)}
+  R.append(el('div',{class:'mtitle'},`${S.sx.h.sig} of ${SIGS.length} signals named in a row`));W.append(L,R);B.append(W);cancelAnimationFrame(SG.raf);const t0=performance.now();const loop=()=>{sgDraw(c,SIGS[SG.i],(performance.now()-t0)/1000);SG.raf=requestAnimationFrame(loop)};loop()},
+ key(e){if(this.tab!=='quiz')return false;if(e.code==='Escape')return false;if(SG.phase!=='wait')return true;if(e.code==='Backspace')SG.typed=SG.typed.slice(0,-1);else if(e.code==='Enter'){sgCheck();return true}else if(e.code==='Space')SG.typed+=' ';else{const k=keyCh(e);if(!k)return false;SG.typed+=k;FX.key()}const T=$('#sgT');if(T)T.textContent=SG.typed||'?';return true}};
+function sgNext(){SG.typed='';SG.fb='';SG.phase='wait';if(SXM&&SXM.tab==='quiz'){let i;do i=Math.random()*SIGS.length|0;while(i===SG.i&&SIGS.length>1);SG.i=i}}
+function sgCheck(){const s=SIGS[SG.i],t=SG.typed.toLowerCase().replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim(),ok=s.a.includes(t)||t===s.n.toLowerCase();SG.phase='fb';const x=S.sx.h;if(ok){FX.ok();SG.fb='Correct: '+s.n;SG.streak=(SG.streak||0)+1;if(SG.streak>x.sig){x.sig=Math.min(SIGS.length,SG.streak);store()}}else{FX.bad();SG.fb='That was '+s.n+'. '+s.d;SG.streak=0}sxDraw();SG.tm=setTimeout(()=>{sgNext();if(SXM===SXMODES.signals)sxDraw()},ok?1000:3200)}
+function sgDraw(c,s,t){const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.fillStyle='#3b4a26';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2b361b';x.fillRect(0,430,c.width,70);
+ const P=s.f(t),ol='#c9b98a',uni='#6b7a45',sk='#d9a77a';x.lineCap='round';x.lineJoin='round';const cx=280,sh=200,hip=330;
+ // legs and body
+ x.strokeStyle=uni;x.lineWidth=34;x.beginPath();x.moveTo(cx-18,hip);x.lineTo(cx-26,440);x.moveTo(cx+18,hip);x.lineTo(cx+26,440);x.stroke();x.fillStyle='#2a2a22';x.fillRect(cx-50,430,48,16);x.fillRect(cx+2,430,48,16);
+ x.fillStyle=uni;x.beginPath();x.roundRect(cx-50,sh-12,100,hip-sh+24,18);x.fill();x.fillStyle='#4f5a33';x.fillRect(cx-50,hip-14,100,12);
+ // head and helmet
+ x.fillStyle=sk;x.beginPath();x.arc(cx,sh-50,34,0,TAU);x.fill();x.fillStyle='#55603a';x.beginPath();x.ellipse(cx,sh-66,42,30,0,Math.PI,0);x.fill();x.fillRect(cx-46,sh-68,92,10);
+ const arm=(side,A,front)=>{const sx=front?cx+side*50:cx,sy=sh+4,a1=A.s*Math.PI/180,a2=(A.s+A.e)*Math.PI/180,k=front?side:1;const ex=sx+k*Math.sin(a1)*72,ey=sy+Math.cos(a1)*72,hx=ex+k*Math.sin(a2)*64,hy=ey+Math.cos(a2)*64;
+  x.strokeStyle=uni;x.lineWidth=26;x.beginPath();x.moveTo(sx,sy);x.lineTo(ex,ey);x.lineTo(hx,hy);x.stroke();x.fillStyle=sk;x.beginPath();x.arc(hx,hy,P.fist?15:17,0,TAU);x.fill();if(P.palm&&!P.fist){x.strokeStyle=sk;x.lineWidth=7;const ang=Math.atan2(hy-ey,hx-ex);for(let q=-2;q<=2;q++){const g=ang+q*.18;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+Math.cos(g)*26,hy+Math.sin(g)*26);x.stroke()}}};
+ if(s.side){arm(1,{s:10,e:10},false);arm(1,P.R,false);x.fillStyle=ol;x.font='bold 24px Nunito,sans-serif';x.textAlign='left';x.fillText('side view · facing →',14,30)}else{arm(-1,P.Lf||{s:12,e:8},true);arm(1,P.R,true);x.fillStyle=ol;x.font='bold 24px Nunito,sans-serif';x.textAlign='left';x.fillText('facing you',14,30)}}
+
 
 /* ---------- keyboard routing ---------- */
 const TYPING_SCREENS=()=>cur==='type'||(!cur&&(B||CD));
@@ -1852,6 +2374,7 @@ addEventListener('keydown',e=>{IN.seen=1;audioInit();const code=e.code;
  const a=actOf('k',code);
  if(cur==='keycheck'&&kcKey(e))return;
  if(cur==='handsetup'&&hsKey(e))return;
+ if(cur==='sx'&&SXM&&SXM.key&&SXM.key(e)){e.preventDefault();return}
  if(cur==='atest'){if(code==='Escape'){$('#atQuit').click();return}atKey(e);return}
  if(code==='Escape'||a==='pause'&&!TYPING_SCREENS()){if(TYPING_SCREENS()&&!paused){if(cur==='type'&&TY.kind==='test'&&!TY.limit&&TY.t0){finishType();return}pause();return}if(cur==='pause'){resume();return}goBack();return}
  if(a==='pause'&&TYPING_SCREENS()&&code!=='Escape'&&!/^Key|^Digit/.test(code)){pause();return}
@@ -1861,7 +2384,7 @@ addEventListener('keydown',e=>{IN.seen=1;audioInit();const code=e.code;
  if(!cur&&CD&&!paused){cdKey(e);return}
  if(/^Arrow/.test(code)){e.preventDefault();foc(/Right|Down/.test(code)?1:-1)}
  else if(code==='Enter'&&fi>=0){const f=fl()[fi];f&&f.click()}});
-addEventListener('keyup',e=>{const code=e.code;delete IN.down[code];
+addEventListener('keyup',e=>{const code=e.code;delete IN.down[code];if(cur==='sx'&&SXM&&SXM.up&&!(e.target&&(e.target.type==='text'||e.target.tagName==='TEXTAREA')))SXM.up(e);
  if(S.acc.sticky&&/Shift/.test(code)&&IN.shiftTap){IN.shiftTap=0;IN.sticky=1;if(cur==='type')coachSay('Shift is ready: the next letter is a capital.',1.5)}
  if(S.acc.mode==='mirror'&&code===S.acc.flipKey&&S.acc.flipStyle==='hold'){const used=IN.flipUsed;IN.flipHeld=0;IN.flipUsed=0;if(!used){// a tap of the flip key on its own types a space
    const fake={code:'Space',key:' ',repeat:false,shiftKey:false,ctrlKey:false,metaKey:false,altKey:false,getModifierState:()=>false};if(cur==='type'&&TY.on)tyChar(' ',fake);else if(!cur&&B)bChar(' ',fake);}}
