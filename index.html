@@ -34,6 +34,8 @@ button{font-family:var(--st);font-weight:400;letter-spacing:.03em;cursor:pointer
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn.gold{background:linear-gradient(#ffdc74,#ffbe2e 55%,#d99712);color:#272b30;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 .btn.red{background:linear-gradient(#e2614a,#a8331f);color:#fff}
+.vbtn{white-space:nowrap;font-size:12px;min-width:118px}
+#sx .vbtn{min-width:0;padding-left:9px;padding-right:9px;font-size:15px}
 .btn.sel{outline:3px solid var(--acc);background:linear-gradient(#7d9350,#556b34);color:#f4ecd2}
 .btn:disabled{filter:grayscale(.9) brightness(.7);cursor:default}
 .pf{outline:4px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 7px #1f6feb!important}
@@ -248,7 +250,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
  </div></div>
 
  <div class="screen" id="sx"><div class="card box" id="sxCard" style="width:790px;height:440px;gap:5px;justify-content:flex-start">
-  <div class="top"><h2 id="sxT">MORSE</h2><div id="sxTabs" class="tabs" style="flex:1;justify-content:center;flex-wrap:nowrap"></div><button class="btn gold" id="sxBack">BACK</button></div>
+  <div class="top"><h2 id="sxT">MORSE</h2><div id="sxTabs" class="tabs" style="flex:1;justify-content:center;flex-wrap:nowrap"></div><button class="btn vbtn" data-voice></button><button class="btn gold" id="sxBack">BACK</button></div>
   <div id="sxB"></div>
  </div></div>
 
@@ -268,7 +270,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
  </div></div>
 
  <div class="screen" id="type">
-  <div id="tTop"><button class="btn" id="tQuit">◀ QUIT</button><div id="tTitle">LESSON</div><span class="stat" id="tWpm">0 WPM</span><span class="stat" id="tAcc">100%</span><span class="stat ext" id="tTime">0:00</span><span class="stat ext" id="tPace">PACE 5</span><button class="btn" id="tSay">READ IT</button><button class="btn" id="tPauseB">PAUSE</button></div>
+  <div id="tTop"><button class="btn" id="tQuit">◀ QUIT</button><div id="tTitle">LESSON</div><span class="stat" id="tWpm">0 WPM</span><span class="stat" id="tAcc">100%</span><span class="stat ext" id="tTime">0:00</span><span class="stat ext" id="tPace">PACE 5</span><button class="btn vbtn" data-voice></button><button class="btn" id="tSay">READ IT</button><button class="btn" id="tPauseB">PAUSE</button></div>
   <div id="tMeter"><i></i></div>
   <div id="tPaper"></div>
   <div id="tCoach"><span id="tMsg"></span></div>
@@ -284,7 +286,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
  </div></div>
 
  <div class="screen" id="wacky"><div class="card box" style="width:790px;gap:6px">
-  <div class="top"><h2>WACKADOODLES</h2><button class="btn gold" data-go="normal">BACK</button></div>
+  <div class="top"><h2>WACKADOODLES</h2><button class="btn vbtn" data-voice></button><button class="btn gold" data-go="normal">BACK</button></div>
   <p class="sub">None of these are words. Type them anyway. Pick the kind, then turn up the wackadoodleness.</p>
   <div class="tabs" id="wKinds"></div>
   <div class="row"><span class="sub">WACKADOODLENESS</span><input type="range" id="wSlide" min="1" max="6" step="1" style="width:300px;accent-color:#ffbe2e"><b class="g" id="wLvl" style="font-family:var(--st);min-width:120px;text-align:left"></b></div>
@@ -436,7 +438,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
 
  <div class="screen" id="pause"><div class="card box" style="width:520px"><h2>AT EASE</h2>
   <button class="btn gold" id="bRes" style="width:100%">RESUME</button>
-  <div class="row"><button class="btn" id="bRestart">RESTART</button><button class="btn" id="bPMap">MISSIONS</button><button class="btn" data-go="sound">SOUND &amp; TEXT</button><button class="btn" data-go="settings">SETTINGS</button></div>
+  <div class="row"><button class="btn" id="bRestart">RESTART</button><button class="btn vbtn" data-voice></button><button class="btn" id="bPMap">MISSIONS</button><button class="btn" data-go="sound">SOUND &amp; TEXT</button><button class="btn" data-go="settings">SETTINGS</button></div>
   <div class="row"><button class="btn" data-go="handsetup">HAND SETUP</button><button class="btn" data-fs>FULL SCREEN</button><button class="btn red" id="bPMenu">MAIN MENU</button></div></div></div>
  <div class="screen" id="result"><div class="card box" style="width:600px"><h2 id="rT"></h2><div class="stars" id="rS"></div><p id="rP"></p><div id="rB" class="box2"></div>
   <div class="row"><button class="btn gold" id="bNext">NEXT</button><button class="btn" id="bRetry">AGAIN</button><button class="btn" id="bCert">PRINT CERTIFICATE</button><button class="btn" id="bRMap">MISSIONS</button><button class="btn" id="bRMenu">MAIN MENU</button></div></div></div>
@@ -1624,7 +1626,7 @@ const lvOpen=(u,i)=>{if(CH_.open)return true;if(i===0)return true;if(i===6)retur
 let cur='menu',backStack=[],fromScreen='menu';
 function musicFor(id){if(['menu','brief','settings','sound','about','manual','barracks','code','access','controls','testpick','wacky','numpick','cadpick','special','lessons','analyzer','handsetup','keycheck','profile','dvic','reset','credits','normal','more','spdoor'].includes(id)){if(id==='lessons'&&storyLessons)music('school');else music('main-menu')}else if(id==='story')music('sunrise');else if(id==='atest'||id==='sx')musicStop()}
 let storyLessons=0;
-function show(id,opt={}){const was=cur;if(was&&was!==id&&!['pause','sound','settings','handsetup','controls','fsb','brk','kbreq'].includes(id)&&!['pause','sound','settings','handsetup','controls','fsb','brk','kbreq'].includes(was))fromScreen=was;if(id!==was&&!opt.keep)hush();if(['pause','sound','settings','handsetup','controls','access','analyzer','fsb','brk','kbreq','keycheck','profile','dvic','code','radio','reset'].includes(id)&&was&&was!==id&&!opt.back)backStack.push(was);if(id==='menu')backStack=[];
+function show(id,opt={}){setTimeout(()=>{try{vbUI()}catch(_){}},0);const was=cur;if(was&&was!==id&&!['pause','sound','settings','handsetup','controls','fsb','brk','kbreq'].includes(id)&&!['pause','sound','settings','handsetup','controls','fsb','brk','kbreq'].includes(was))fromScreen=was;if(id!==was&&!opt.keep)hush();if(['pause','sound','settings','handsetup','controls','access','analyzer','fsb','brk','kbreq','keycheck','profile','dvic','code','radio','reset'].includes(id)&&was&&was!==id&&!opt.back)backStack.push(was);if(id==='menu')backStack=[];
  cur=id;fi=-1;$$('.pf').forEach(b=>b.classList.remove('pf'));$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('#toast').style.display='none';listen=null;bigOff();
  const inPlay=(B&&B.phase!=='done')||(CD&&!CD.done);if(!['pause','sound','settings','handsetup','controls','fsb','brk','access','keycheck','dvic','profile','analyzer'].includes(id)||!inPlay){if(id!=='type'&&TY.on&&id!=='brk'&&id!=='pause'&&id!=='sound'&&id!=='settings'&&id!=='handsetup'){TY.on=0}if(!['pause','sound','settings','handsetup','controls','fsb','brk'].includes(id)){if(B){B=null}if(CD){kill(CD.src,.1);CD=null}$('#hud').classList.remove('on');SCN=null}}
  if(id!=='atest'&&AT&&AT.phase!=='done'){AT=null;AN.bucket='bg';speakStop()}
@@ -1691,7 +1693,7 @@ let wKind='gib',wLv=2;
 function wackUI(){const T=$('#wKinds');T.innerHTML='';for(const[k,n]of WK){const b=document.createElement('button');b.className='btn'+(wKind===k?' sel':'');b.textContent=n;b.onclick=()=>{wKind=k;FX.click();if(k==='story')vo('wacky-story');if(k==='clip')vo('clipboard');wackUI()};T.append(b)}$('#wSlide').value=wLv;$('#wLvl').textContent=WLV[wLv];wPrev()}
 function wPrev(){$('#wPrev').textContent=wKind==='clip'?clipRecords(wLv).slice(0,2).map(r=>`${r.lot}  ${r.sn}  ${r.nsn}  QTY ${r.qty}`).join('\n'):wackLine(wKind,wLv,Math.random,2);$('#wPrev').style.fontFamily=wLv>=6?'Nunito,sans-serif':'';$('#wNote').textContent=wLv>=6?'NIGHTMARE: look-alikes are back (I l 1 | O 0 o) in a font where they barely differ. Every character counts.':'Look-alike rule on: no I, l, 1, O, 0 or o mixed together, like ammunition lot numbers.'}
 $('#wSlide').oninput=()=>{wLv=+$('#wSlide').value;$('#wLvl').textContent=WLV[wLv];FX.tick();if(wLv===6)vo('nightmare');else if(wLv===5)vo('wacky-slider');wPrev()};$('#wNew').onclick=()=>{FX.click();wPrev()};
-$('#wGo').onclick=()=>{FX.ok();if(needKb())return;if(wKind==='clip'){startClip();return}buildPlan();const lines=Array.from({length:8},(_,i)=>wackLine(wKind,wLv,Math.random,i));startType({kind:'wacky',title:'WACKADOODLES · '+WK.find(x=>x[0]===wKind)[1]+' · '+WLV[wLv],lines,mode:'wait',music:'typing-test',read:false,voice:'wacky-pick',hint:'Every character counts.',end:s=>{TY.on=0;FX.ding();const key='w'+wKind+wLv;const n=s.acc>=98?3:s.acc>=92?2:1;S.best[key]=Math.max(S.best[key]||0,s.wpm);store();results({title:'WACKADOODLES SURVIVED',stars:n,lines:[`${s.wpm} WPM · ${s.acc}% accuracy`],retry:()=>$('#wGo').click(),next:()=>show('wacky'),nextT:'PICK ANOTHER'})}});if(wLv>=6)$('#tPaper').style.fontFamily='Nunito,sans-serif';else $('#tPaper').style.fontFamily=''};
+$('#wGo').onclick=()=>{FX.ok();if(needKb())return;if(wKind==='clip'){startClip();return}buildPlan();const lines=Array.from({length:8},(_,i)=>wackLine(wKind,wLv,Math.random,i));startType({kind:'wacky',title:'WACKADOODLES · '+WK.find(x=>x[0]===wKind)[1]+' · '+WLV[wLv],lines,mode:'wait',music:'typing-test',read:true,voice:'wacky-pick',hint:'Every character counts.',end:s=>{TY.on=0;FX.ding();const key='w'+wKind+wLv;const n=s.acc>=98?3:s.acc>=92?2:1;S.best[key]=Math.max(S.best[key]||0,s.wpm);store();results({title:'WACKADOODLES SURVIVED',stars:n,lines:[`${s.wpm} WPM · ${s.acc}% accuracy`],retry:()=>$('#wGo').click(),next:()=>show('wacky'),nextT:'PICK ANOTHER'})}});if(wLv>=6)$('#tPaper').style.fontFamily='Nunito,sans-serif';else $('#tPaper').style.fontFamily=''};
 // clipboard drill: paper sheet beside entry boxes; one wrong character rejects the record
 let CP=null;const CPF=[['lot','LOT NO.'],['sn','SERIAL NO.'],['nsn','NSN'],['qty','QTY'],['date','DATE']];
 function startClip(){CP={recs:clipRecords(wLv),i:0,rej:0,t0:performance.now(),ok:0};show('clip');music('typing-test');vo('clipboard');clipUI()}
@@ -1919,6 +1921,14 @@ $('#cGo').onclick=tryCode;$('#kGo').onclick=tryRadio;$('#cCopy').onclick=()=>{co
 for(const[i,f]of[['#cIn',tryCode],['#kIn',tryRadio]])$(i).addEventListener('keydown',e=>{e.stopPropagation();if(e.code==='Enter')f();else if(e.code==='Escape')goBack()});
 let tapN=0,tapT=0;$('#pArmy').addEventListener('pointerup',()=>{const n=performance.now();tapN=n-tapT<700?tapN+1:1;tapT=n;if(tapN>=5){tapN=0;FX.warn();show('radio')}});
 $('#sgt').onclick=()=>{if(!B)return;FX.click();say(pick(['Eyes up. Trust your fingers.','Slow is smooth. Smooth is fast.','Walkers first, Soldier.','Clean words fill Hazelnut\'s meter.','Backspace is your friend.']),3)};
+
+// shared VOICE ON/OFF button (typing screen, Wackadoodles, Special Typing, pause)
+function voiceOn(){return !!(S.snd.read||S.snd.chat!==3)}
+function vbUI(){$$('[data-voice]').forEach(b=>{const on=voiceOn();b.textContent=b.closest('#sx')?(on?'🔊':'🔇'):(on?'🔊 VOICE ON':'🔇 VOICE OFF');b.title='Computer voice and talking. Music and sound effects stay on.';b.classList.toggle('red',!on)})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-voice]');if(!b)return;e.stopPropagation();
+ if(voiceOn()){S.snd.chatWas=S.snd.chat===3?1:S.snd.chat;S.snd.readWas=S.snd.read;S.snd.read=0;S.snd.chat=3;hush()}
+ else{S.snd.chat=S.snd.chatWas!=null?S.snd.chatWas:1;S.snd.read=1;}
+ store();FX.tick();vbUI();try{sndUI()}catch(_){}b.blur()},true);
 
 /* ---------- SPECIAL TYPING (Dec 16, 2026): doors, the sx screen, save code extras, results file, QR, backup reminder ---------- */
 const DOOR={testpick:'normal',cadpick:'normal',wacky:'normal',numpick:'normal',special:'normal',lessons:'normal',atest:'normal',manual:'more',story:'more',about:'more',barracks:'more',credits:'more',code:'more',normal:'menu',more:'menu',spdoor:'menu',sx:'spdoor'};
