@@ -1,4 +1,4 @@
-# Keyboard Recon · v1.2
+# Keyboard Recon · v1.2.2
 
 **Learn to type with Drill Sergeant Chestnut, then hold the line against the Typos.**
 Keyboard Recon is a free typing school and a Last Stand typing game that runs in your browser. It goes from home row to numbers and symbols, then into a story campaign from Fort Drum to the Thompson Park Vortex, dusk to dawn.
@@ -30,7 +30,7 @@ Credits: **Squirrel Hunter XP** ([YouTube @SquirrelHunterXP](https://www.youtube
 | **More modes** | Endless · Cadence (letters fall down finger lanes to the beat) · Wackadoodles (gibberish, codes, passwords, lot numbers, the Clipboard drill) · Numpad 10-Key · Special Training. |
 | **Disabled Veteran Access** | Hand Setup (all 10 fingers, pick your fingers, one hand centered, mirror mode, one finger or mouth stick, one-hand Dvorak), Keyboard Check, Key Swap, action keys on any key, controller button or switch, Sticky Shift, double-press filter, Auto pace, breaks, Big Screen. Every setup earns full stars. |
 | **Typing Analyzer** | Runs quietly in every mode: double presses, held keys, neighbor-key hits, swapped letters, slow keys, hand drift. Results in Settings with a fix button on each finding. The **Analyzer Test** adds a guided test, including your controller, and a plain-words prompt you can give your own AI. |
-| **Special Typing** (new in 1.2) | When the radios go down: **Morse code** taught the 1950s Army code school way (every letter at 20 WPM, only the gaps change), a speed ladder from 5 to 40 WPM with a secret 60, copy behind, sending with a key, Lights Out · the **POW tap code**, with the story and an honor page · **braille** Grade 1 and Grade 2 with six-key typing · **Slate Check** for the slate and stylus (flip to the mirrored slate side, check your punches, print both sides) · **hand letters** (ASL fingerspelling) with an optional on-device camera check · Army **hand-and-arm signals** from FM 21-60 · an Archive Room of the real manuals. |
+| **Special Typing** (new in 1.2) | When the radios go down: **Morse code** taught the 1950s Army code school way (every letter at 20 WPM, only the gaps change), a speed ladder from 5 to 40 WPM with a secret 60, copy behind, sending with a key, Lights Out · the **POW tap code**, with the story and an honor page · **braille** Grade 1 and Grade 2 with a typing class (hand placement, dots under every letter) and six-key typing · **Slate Check** for the slate and stylus (flip to the mirrored slate side, check your punches, print both sides) · **hand letters** (ASL fingerspelling) with an optional on-device camera check · Army **hand-and-arm signals** from FM 21-60 · an Archive Room of the real manuals. |
 | **Saves that survive** | Save code, a QR code to move it to another device, and a results file (.txt) you can keep and load later. A reminder tells you when it's time to back up. |
 | **Works with DVIC** | Paste numbers from a [DVIC](https://github.com/squirrelhunterxp/DVIC) check-up into Keyboard Recon, or measure them with the Analyzer Test. |
 
@@ -83,7 +83,7 @@ Every action can be moved to any key, controller button or switch (Settings → 
 | ![Special Typing](docs/images/special-typing.png) | ![Tap code](docs/images/tap-code.png) |
 | **Special Typing**: the old ways, when the radios go down | **Tap code**: row first, then column. Two knocks back: I hear you |
 | ![Braille six-key](docs/images/braille.png) | ![Slate Check reading side](docs/images/slate-check-read.png) |
-| **Braille**: S D F J K L are the six dots. Press them together | **Slate Check**: the same words on the reading side |
+| **Braille**: F D S J K L are the six dots. Press them together | **Slate Check**: the same words on the reading side |
 | ![Hand letters](docs/images/hand-letters.png) | ![Hand and arm signals](docs/images/hand-arm-signals.png) |
 | **Hand letters**: your name, fingerspelled (left hand mirrors it) | **Hand-and-arm signals** from FM 21-60, moving |
 | ![Honor page](docs/images/honor-page.png) | ![QR save](docs/images/qr-save.png) |

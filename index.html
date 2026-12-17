@@ -190,6 +190,17 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
 #slIn{height:40px;resize:none;font-size:14px;padding:6px 8px;flex:1;min-width:0}.seg{display:flex}.seg .btn{min-height:36px;font-size:11.5px;padding:1px 7px;min-width:0;border-radius:0}.seg .btn:first-child{border-radius:10px 0 0 10px}.seg .btn:last-child{border-radius:0 10px 10px 0;margin-left:-3px}.btn.flip{min-height:40px;font-size:13px;min-width:0;white-space:nowrap}
 .hpic{width:200px;height:200px;background:#fffdf5;border:4px solid var(--ink);border-radius:16px;display:flex;align-items:center;justify-content:center}.hpic.small{width:110px;height:110px}.asl{max-width:86%;max-height:86%}.asl.mir{transform:scaleX(-1)}
 .hstrip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:760px}.hcell{width:84px;height:104px;background:#fffdf5;border:3px solid var(--ink);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px;color:#272b30}.hcell .asl{max-height:70px}.hcell.on{outline:4px solid #ffbe2e}.hcell b{font-family:var(--st)}
+
+/* Dec 17: braille class */
+.bcstrip{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:770px}
+.bcbox{width:38px;min-height:56px;border:2px solid var(--ink);border-radius:8px;background:var(--well);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:2px 0;color:var(--cardInk)}
+.bcbox b{font-family:var(--mono);font-size:17px;line-height:1.1}.bcbox .sp{font-size:9px;font-style:normal;margin-top:8px;opacity:.7}
+.bcbox.cur{outline:3px solid #ffbe2e;background:rgba(255,190,46,.22)}.bcbox.ok{opacity:.55}.bcbox.bad{border-color:#ff4a3d;background:rgba(255,74,61,.18);opacity:.8}
+.bcell.cc{color:var(--cardInk)}.kbs{color:var(--cardInk)}
+.bsteps ol{margin:4px 0;padding-left:20px;text-align:left;font-size:13.5px;line-height:1.35}.bsteps li{margin-bottom:4px}
+.bchart{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:100%}.bcc{border:2px solid var(--ink);border-radius:8px;background:var(--well);display:flex;flex-direction:column;align-items:center;padding:2px;color:var(--cardInk)}.bcc b{font-family:var(--st);font-size:20px;line-height:1}.bcc small{font-size:10.5px;font-weight:900;line-height:1.15}.bcc small.k{color:var(--cardSub)}
+.mchart{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;width:100%}.mchart.big{grid-template-columns:repeat(9,1fr);gap:5px}.mcc{border:2px solid var(--ink);border-radius:8px;background:var(--well);color:var(--cardInk);padding:1px 0;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit;line-height:1.05}.mcc b{font-family:var(--st);font-size:17px}.mcc span{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.02em}.mcc small{font-size:8.5px;font-weight:900;color:var(--cardSub)}.mchart.big .mcc b{font-size:24px}.mchart.big .mcc span{font-size:16px}.mchart.big .mcc small{font-size:11px}.mcc.new,.mcc.have{background:rgba(255,190,46,.28)}.mcc.new{outline:3px solid #ffbe2e}.mcc.hint{outline:4px solid #7fd04a;background:rgba(127,208,74,.35)}
+.msee .btn{min-height:30px;font-size:11px;padding:2px 8px;min-width:0}.msee .btn.gold{font-size:12.5px}#sxB .mright .row .btn{min-height:30px}.mchart.big .mcc b{font-size:20px}.mchart.big .mcc span{font-size:14px}.mchart.big .mcc small{font-size:8.6px;white-space:nowrap;letter-spacing:-.02em}.mchart,.mchart.big{grid-template-columns:repeat(9,minmax(0,1fr))}.mcc{overflow:hidden;min-width:0}.mcc span{white-space:nowrap;letter-spacing:-.04em}.mcc small{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2031,14 +2042,14 @@ function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let 
 const keyCh=e=>{if(e.ctrlKey||e.metaKey||e.altKey||!e.key||e.key.length!==1)return'';return e.key.toUpperCase()};
 /* ---------- the mode ---------- */
 const ML={};// live state of the Morse screen
-SXMODES.morse={title:'MORSE CODE',tabs:[['learn','SCHOOL'],['lights','LIGHTS OUT'],['ladder','LADDER'],['copy','COPY BEHIND'],['send','SEND']],
+SXMODES.morse={title:'MORSE CODE',tabs:[['learn','SCHOOL'],['chart','CHART'],['lights','LIGHTS OUT'],['ladder','LADDER'],['copy','COPY BEHIND'],['send','SEND']],
  open(){Object.keys(ML).forEach(k=>delete ML[k]);ML.phase='idle';if(this.tab==='ladder'&&!S.sx.m.cbIntro){S.sx.m.cbIntro=1;store();sxSay('copybehind')}if(this.tab==='send'&&!S.sx.m.keyIntro){S.sx.m.keyIntro=1;store();sxSay('key')}if(this.tab==='lights')sxSay('lights')},
  stop(){mStop();clearTimeout(ML.tm);clearTimeout(ML.tm2);ML.phase='idle'},
- render(B){const t=this.tab;if(t==='learn'||t==='lights')mLearnUI(B);else if(t==='ladder')mLadderUI(B);else if(t==='copy')mCopyUI(B);else mSendUI(B)},
- key(e){const t=this.tab;if(t==='learn'||t==='lights')return mLearnKey(e);if(t==='ladder'||t==='copy')return mCopyKey(e);return mSendKey(e)},
+ render(B){const t=this.tab;if(t==='chart')mChartUI(B);else if(t==='learn'||t==='lights')mLearnUI(B);else if(t==='ladder')mLadderUI(B);else if(t==='copy')mCopyUI(B);else mSendUI(B)},
+ key(e){const t=this.tab;if(t==='chart')return false;if(t==='learn'||t==='lights')return mLearnKey(e);if(t==='ladder'||t==='copy')return mCopyKey(e);return mSendKey(e)},
  up(e){if(this.tab==='send')mSendUp(e)}};
 /* see-it-too switches */
-function mSeeRow(lightsOut){const x=S.sx.see,R=el('div',{class:'row',style:'gap:5px'});const tg=(k,n)=>{const b=bt(n+(x[k]?' ON':' OFF'),()=>{x[k]^=1;store();sxDraw()},x[k]?'sel':'');R.append(b)};if(!lightsOut){tg('snd','SOUND');tg('lt','LIGHT')}tg('dots','DOTS');tg('voice','CODE VOICE');return R}
+function mSeeRow(lightsOut){const x=S.sx.see,R=el('div',{class:'row msee',style:'gap:4px'});const tg=(k,n)=>{const b=bt(n+(x[k]?' ON':' OFF'),()=>{x[k]^=1;store();sxDraw()},x[k]?'sel':'');R.append(b)};if(!lightsOut){tg('snd','SOUND');tg('lt','LIGHT')}tg('dots','DOTS');tg('voice','CODE VOICE');const c=S.sx.see.chart!==0;R.append(bt('CHART '+(c?'ON':'OFF'),()=>{S.sx.see.chart=c?0:1;store();sxDraw()},c?'sel':''));return R}
 function mLampEl(){const L=el('div',{class:'mlamp'});MK.lamp=L;return L}
 /* ===== CODE SCHOOL (and LIGHTS OUT): hear it, type it ===== */
 function mSet(){return MORSE_ORDER.slice(0,S.sx.m.n)}
@@ -2048,8 +2059,10 @@ function mLearnUI(B){const x=S.sx.m,lo=SXM.tab==='lights',set=mSet(),acc=x.hist.
  const big=el('div',{class:'mbig',id:'mBig'},ML.big||'?');const sub=el('div',{class:'mvoice',id:'mSub'},ML.sub||(lo?'Read the flashes. Type the letter.':'Listen. Type the letter you heard.'));left.append(big,sub);
  const right=el('div',{class:'mright'});
  right.append(el('div',{class:'mtitle'},lo?'LIGHTS OUT: no sound, read the light':'Characters at 20 WPM · spacing at '+x.eff+' WPM'));
- const chips=el('div',{class:'chips'});MORSE_ORDER.forEach((c,i)=>chips.append(el('span',{class:'chip'+(i<x.n?' have':'')+(i===x.n-1?' new':'')},c)));right.append(chips);
- right.append(el('div',{class:'mtitle'},`Last ${x.hist.length} answers: ${acc}% · 90% over 20 earns a new letter`));
+ if(ML.phase==='idle')right.append(el('div',{class:'coach',style:'font-size:12.5px'},'<b>How it works:</b> 1. Press START and listen to the beep. 2. Type the letter it was. 3. Not sure? <b>SPACE</b> plays it again. Press SPACE twice and it <b>shows you</b>. Your letters are in the chart: click one to hear it.'));
+ if(S.sx.see.chart!==0){const G=el('div',{class:'mchart'});mSet().forEach((c,i)=>{const b=el('button',{class:'mcc'+(i===x.n-1?' new':''),title:'Hear '+c},`<b>${c}</b><span>${mDots(MC[c])}</span><small>${mVoice(MC[c])}</small>`);b.onclick=()=>{if(ML.phase==='play')return;FX.click();mPlay(c,{c:20,e:x.eff,lights:lo})};G.append(b)});right.append(G)}
+ else{const chips=el('div',{class:'chips'});MORSE_ORDER.forEach((c,i)=>chips.append(el('span',{class:'chip'+(i<x.n?' have':'')+(i===x.n-1?' new':'')},c)));right.append(chips)}
+ right.append(el('div',{class:'mtitle'},`${x.n} of ${MORSE_ORDER.length} letters · last ${x.hist.length} answers: ${acc}% · 90% over 20 earns the next one`));
  const bar=el('div',{class:'bar'});bar.append(el('i',{style:`width:${acc}%`}));right.append(bar);
  const sp=el('div',{class:'row',style:'gap:5px'});sp.append(el('span',{class:'mtitle'},'Spacing'),bt('−',()=>{x.eff=Math.max(5,x.eff-1);store();sxDraw()}),el('b',{class:'mtitle'},x.eff+' WPM'),bt('+',()=>{x.eff=Math.min(20,x.eff+1);store();if(!x.sped){x.sped=1;sxSay('speedup')}sxDraw()}));right.append(sp);
  const go=mSeeRow(lo);go.append(bt(ML.phase==='idle'?'START (ENTER)':'SAY AGAIN (SPACE)',()=>ML.phase==='idle'?mLearnStart():mLearnReplay(),'gold'));if(ML.phase!=='idle')go.append(bt('STOP',()=>{SXM.stop();sxDraw()}));right.append(go);
@@ -2057,9 +2070,9 @@ function mLearnUI(B){const x=S.sx.m,lo=SXM.tab==='lights',set=mSet(),acc=x.hist.
  W.append(left,right);B.append(W)}
 function mLearnStart(){const x=S.sx.m;ML.phase='intro';sxDraw();const go=()=>{ML.phase='wait';mNext()};if(!x.intro){x.intro=1;store();sxSay('morse',{late:1,end:()=>sxSay('hear',{late:1,end:()=>sxSay('twenty',{late:1,end:()=>sxSay('sayit',{late:1,end:go})})})})}else sxSay('listen',{late:1,end:go})}
 function mPickCh(){const s=mSet(),x=S.sx.m;let c;do{c=Math.random()<.35?s[s.length-1]:(ML.miss&&ML.miss.length&&Math.random()<.3?pick(ML.miss):pick(s))}while(s.length>2&&c===ML.ch&&c===ML.prev);ML.prev=ML.ch;return c}
-function mNext(){if(SXM!==SXMODES.morse)return;ML.ch=mPickCh();ML.got=0;ML.big='?';ML.sub='';mRefresh();mPlayCh()}
+function mNext(){if(SXM!==SXMODES.morse)return;ML.ch=mPickCh();ML.got=0;ML.rep=0;ML.big='?';ML.sub='What letter was that? Type it. SPACE = again.';mRefresh();mPlayCh()}
 function mPlayCh(){const x=S.sx.m,lo=SXM.tab==='lights';ML.phase='play';mPlay(ML.ch,{c:20,e:x.eff,lights:lo,onChar:()=>{if(S.sx.see.dots&&MK.live)MK.live.textContent=mDots(MC[ML.ch])},done:()=>{if(ML.phase==='play')ML.phase='wait';if(MK.live&&!ML.got)setTimeout(()=>{if(MK.live&&!ML.got)MK.live.textContent=''},400)}})}
-function mLearnReplay(){if(ML.phase==='idle'||!ML.ch)return;if(!ML.saidAgain){ML.saidAgain=1;sxSay('sayagain',{end:()=>mPlayCh()})}else mPlayCh()}
+function mLearnReplay(){if(ML.phase==='idle'||!ML.ch)return;ML.rep=(ML.rep||0)+1;if(ML.rep>=2){ML.big=ML.ch;ML.sub='It was '+ML.ch+': '+mVoice(MC[ML.ch])+'. Type '+ML.ch+'.';mRefresh();const L=MK.live;if(L)L.textContent=mDots(MC[ML.ch]);$$('.mcc').forEach(b=>b.classList.toggle('hint',b.querySelector('b').textContent===ML.ch))}else{ML.sub='Listen again… ('+(2-ML.rep)+' more and it shows you)';mRefresh()}if(!ML.saidAgain){ML.saidAgain=1;sxSay('sayagain',{end:()=>mPlayCh()})}else mPlayCh()}
 function mRefresh(){const b=$('#mBig'),s=$('#mSub');if(b)b.textContent=ML.big;if(s)s.textContent=ML.sub}
 function mLearnKey(e){if(e.code==='Escape')return false;if(e.code==='Enter'&&ML.phase==='idle'){mLearnStart();return true}if(ML.phase==='idle'||ML.phase==='intro'||ML.phase==='fb')return false;
  if(e.code==='Space'){mLearnReplay();return true}const k=keyCh(e);if(!k||!MC[k])return false;
@@ -2119,6 +2132,11 @@ function mSendGrade(){if(ML.cur)mSendLetter();if(!ML.presses.length)return;const
  const rOk=ratio>2.2&&ratio<4.2;ML.res=`${ok?'GOOD COPY':'Sent '+(sent||'?')+', wanted '+ML.target} · about ${wpm} WPM · dah is ${ratio.toFixed(1)}× a dit (3 is perfect)`;
  const x=S.sx.m;if(ok){FX.ding();if(wpm>x.keyBest){x.keyBest=wpm;store()}sxSay(rOk?'goodcopy':'rhythm');ML.tm2=setTimeout(()=>{if(SXM===SXMODES.morse&&SXM.tab==='send'){mSendNew();sxDraw()}},2600)}else{FX.bad();sxSay(rOk?'sayagain':'rhythm');ML.tm2=setTimeout(()=>{if(SXM===SXMODES.morse&&SXM.tab==='send'){mSendClear();sxDraw()}},3000)}
  const R=$('#mRes');if(R)R.textContent=ML.res;ML.presses=[];ML.lastUp=0}
+
+/* ===== CHART: every character, its sound, its dots and dashes. Click to hear it. ===== */
+function mChartUI(B){const x=S.sx.m;B.append(el('p',{class:'sub',style:'margin:0'},'Click any letter to hear it. Learn the SOUND, not the dots: say it in code, like A = di-DAH. Gold = the letters you have in Code School.'));
+ const G=el('div',{class:'mchart big'});MORSE_ORDER.forEach((c,i)=>{const v=mVoice(MC[c]);const b=el('button',{class:'mcc'+(i<x.n?' have':''),title:'Hear '+c},`<b>${c}</b><span>${mDots(MC[c])}</span><small style="${v.length>15?'font-size:7.4px':''}">${v}</small>`);b.onclick=()=>{FX.click();audioInit();mPlay(c,{c:20,e:20})};G.append(b)});B.append(G);
+ B.append(el('div',{class:'mtitle'},'Letters are listed in the order Code School teaches them: most-used first.'))}
 
 /* ---------- TAP CODE: the POW grid. Row first, then column. C stands in for K. ---------- */
 const TAPG=['ABCDE','FGHIJ','LMNOP','QRSTU','VWXYZ'];
@@ -2193,14 +2211,13 @@ function toBraille(text,g){return text.split('\n').map(line=>{if(!line.trim())re
 function cellSVG(dots,{size=64,nums=false,mirror=false,lit=[],click=null,bad=[],miss=[]}={}){const w=size,h=size*1.45,r=size*.16;const pos=n=>{const c=n<=3?0:1,row=(n-1)%3;const cx=(mirror?1-c:c)?w*.7:w*.3;return[cx,h*(.2+row*.3)]};
  let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" class="bcell">`;for(let n=1;n<=6;n++){const[x,y]=pos(n),f=dots.includes(n),L=lit.includes(n),B=bad.includes(n),M=miss.includes(n);s+=`<circle cx="${x}" cy="${y}" r="${r}" class="d${f?' f':''}${L?' l':''}${B?' bad':''}${M?' miss':''}" data-n="${n}"/>`;if(nums)s+=`<text x="${x+(mirror?(n<=3?1:-1):(n<=3?-1:1))*r*1.75}" y="${y+r*.45}" class="dn">${n}</text>`}return s+'</svg>'}
 const BRX={};
-SXMODES.braille={title:'BRAILLE',tabs:[['read','READ'],['write','SIX-KEY'],['g2','GRADE 2'],['slate','SLATE CHECK']],
- open(){if(this.tab==='slate'){this.tab='read';sxOpen('slate');return}Object.keys(BRX).forEach(k=>delete BRX[k]);BRX.keys=new Set();BRX.chord=new Set();const x=S.sx.b;
+SXMODES.braille={title:'BRAILLE',tabs:[['hands','HANDS'],['class','CLASS'],['chart','CHART'],['read','READ'],['g2','GRADE 2'],['slate','SLATE']],
+ open(){if(this.tab==='slate'){this.tab='class';sxOpen('slate');return}if(this.tab==='hands'||this.tab==='class'||this.tab==='chart'){bcOpen(this.tab);return}Object.keys(BRX).forEach(k=>delete BRX[k]);BRX.keys=new Set();BRX.chord=new Set();const x=S.sx.b;
   if(this.tab==='read'){if(!x.intro){x.intro=1;store();sxSay('braille',{late:1,end:()=>sxSay('dots',{late:1,end:()=>sxSay('b-a')})})}else sxSay('feel')}
-  if(this.tab==='write'){if(!x.sixIntro){x.sixIntro=1;store();sxSay('sixkey',{late:1,end:()=>sxSay('chord')})}}
   if(this.tab==='g2')sxSay(x.g1>=26?'grade2':'grade1');bNext()},
- stop(){clearTimeout(BRX.tm)},
- render(B){const t=this.tab;if(t==='write')bWriteUI(B);else bReadUI(B)},
- key(e){return this.tab==='write'?bWriteKey(e):bReadKey(e)},up(e){if(this.tab==='write')bWriteUp(e)}};
+ stop(){clearTimeout(BRX.tm);bcStop()},
+ render(B){const t=this.tab;if(t==='hands')bcHandsUI(B);else if(t==='class')bcClassUI(B);else if(t==='chart')bcChartUI(B);else bReadUI(B)},
+ key(e){const t=this.tab;if(t==='hands'||t==='class')return bcKey(e);if(t==='chart')return false;return bReadKey(e)},up(e){const t=this.tab;if(t==='hands'||t==='class')bcUp(e)}};
 function bPool(){const t=SXM.tab,x=S.sx.b;if(t==='g2'){const n=Math.max(4,x.g2);return G2W.slice(0,n).map(w=>({ans:w[0],dots:g2dots(w),label:w[0]}))}const L='abcdefghijklmnopqrstuvwxyz'.slice(0,x.g1).split('');return L.map(c=>({ans:c,dots:BRL[c],label:c}))}
 function bNext(){const P=bPool();let q;do q=Math.random()<.35?P[P.length-1]:pick(P);while(P.length>2&&BRX.q&&q.ans===BRX.q.ans);BRX.q=q;BRX.typed='';BRX.fb='';BRX.phase='wait';BRX.chord=new Set();BRX.keys=new Set()}
 function bProg(){const t=SXM.tab,x=S.sx.b;return t==='g2'?`Grade 2 short forms: ${Math.max(4,x.g2)} of ${G2W.length}${x.g1<26?' · finish Grade 1 first for the full set':''}`:`Grade 1 letters: ${x.g1} of 26 · 90% over 15 adds a letter`}
@@ -2216,8 +2233,8 @@ function bCheck(ok){const x=S.sx.b,g2=SXM.tab==='g2'||(SXM.tab==='write'&&BRX.g2
  if(SXM.tab==='write'&&ok)x.six=(x.six||0)+1;
  if(x.hist.length>=15&&a>=.9){if(SXM.tab==='g2'){if(Math.max(4,x.g2)<G2W.length){x.g2=Math.max(4,x.g2)+1;x.hist=[];FX.ding();bigMsg('NEW SHORT FORM',G2W[x.g2-1][0].toUpperCase(),1.3)}}else if(x.g1<26){x.g1++;x.hist=[];FX.ding();bigMsg('NEW LETTER',String.fromCharCode(96+x.g1).toUpperCase(),1.3);if(x.g1===26)setTimeout(()=>sxSay('grade2'),1400)}}
  store();sxDraw();BRX.tm=setTimeout(()=>{bNext();sxDraw()},ok?900:2000)}
-/* SIX-KEY: S D F = dots 1 2 3, J K L = dots 4 5 6. Press together, let go to send the cell. */
-const SIXK={KeyS:1,KeyD:2,KeyF:3,KeyJ:4,KeyK:5,KeyL:6};
+/* SIX-KEY, Perkins style (the standard): F D S = dots 1 2 3 (left pointer, middle, ring), J K L = dots 4 5 6 (right pointer, middle, ring). Press together, let go to send the cell. Fixed Dec 17: was S D F. */
+const SIXK={KeyF:1,KeyD:2,KeyS:3,KeyJ:4,KeyK:5,KeyL:6};
 function bWriteUI(B){const q=BRX.q;const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});L.append(el('div',{class:'mtitle'},'BRAILLE THIS'),el('div',{class:'mbig'},q.label.toUpperCase()));const cell=el('div',{id:'bLive'});cell.innerHTML=cellSVG([...BRX.chord],{size:96,nums:true,lit:[...BRX.keys]});L.append(cell);
  const R=el('div',{class:'mright'});const kb=el('div',{class:'sixk'});[['S',1],['D',2],['F',3],['',0],['J',4],['K',5],['L',6]].forEach(([k,n])=>kb.append(n?el('span',{id:'sk'+n,class:BRX.keys.has(n)?'on':''},`${k}<small>dot ${n}</small>`):el('i')));R.append(kb);
  R.append(el('div',{class:'mtitle'},'Press the keys together, like one chord. Let go and the cell goes in. On a touch screen, tap the dots, then SEND.'),el('div',{class:'mres',id:'bFb'},BRX.fb||''),el('div',{class:'mtitle'},bProg()+' · cells sent clean: '+(S.sx.b.six||0)));
@@ -2246,7 +2263,7 @@ function slUI(B){const x=S.sx.sl,{lines,sz}=slLayout(),per=slPer(),slate=x.side=
  const cv=el('canvas',{id:'slC',width:'1520',height:'520',style:'width:760px;height:260px;touch-action:none'});B.append(cv);cv.addEventListener('pointerdown',slClick);slRedraw()}
 const slPer=()=>S.sx.sl.size==='card'?6:6;
 function slRedraw(){const c=$('#slC');if(!c)return;const x=S.sx.sl,{lines,sz}=slLayout(),slate=x.side==='slate';const per=slPer();SC.view=clamp(SC.view||0,0,Math.max(0,Math.min(sz.lines,lines.length+1)-per));const used=lines.filter(l=>l.length).length,cells=lines.reduce((a,l)=>a+l.length,0);
- const inf=$('#slInfo');if(inf)inf.innerHTML=SC.check?'<b>CHECK MY SLATE:</b> click the dots you punched (or press S D F J K L together for each cell), then CHECK IT.':(slate?'<b>SLATE SIDE:</b> punch right to left from the top right. Dots 1-2-3 on the RIGHT.':'<b>READING SIDE:</b> flip the paper, read left to right. Dots 1-2-3 on the LEFT.')+` · lines ${SC.view+1}–${Math.min(sz.lines,SC.view+per)} of ${sz.lines} · ${cells} cells${lines.length>sz.lines?' · <b>too long for one '+(x.size==='card'?'card':'page')+'</b>':''}`;
+ const inf=$('#slInfo');if(inf)inf.innerHTML=SC.check?'<b>CHECK MY SLATE:</b> click the dots you punched (or press the six keys F D S J K L together for each cell), then CHECK IT.':(slate?'<b>SLATE SIDE:</b> punch right to left from the top right. Dots 1-2-3 on the RIGHT.':'<b>READING SIDE:</b> flip the paper, read left to right. Dots 1-2-3 on the LEFT.')+` · lines ${SC.view+1}–${Math.min(sz.lines,SC.view+per)} of ${sz.lines} · ${cells} cells${lines.length>sz.lines?' · <b>too long for one '+(x.size==='card'?'card':'page')+'</b>':''}`;
  slPaint(c,lines,sz,{slate,from:SC.view,count:per,nums:x.nums,order:x.order,check:SC.check});SC.geo={per,sz,lines,slate}}
 function slPaint(c,lines,sz,{slate,from,count,nums,order,check,print,maxH=520}){const x=c.getContext('2d'),W=sz.cells,Wpx=c.width,pad=34,pitch=(Wpx-pad*2)/W,lab=order?22:10,ch=Math.min(pitch*.6*1.45,print?1e9:(maxH-pad*2)/count-lab),cw=ch/1.45,lh=ch+lab,H=pad*2+lh*count;if(!print)SC.g2={pad,pitch,cw,ch,lh,lab};if(c.height!==Math.round(H)){c.height=Math.round(H);if(!print)c.style.height=Math.round(H/2)+'px'}
  x.fillStyle=print?'#fff':'#1c2416';x.fillRect(0,0,c.width,c.height);if(!print){x.fillStyle='#25301d';x.fillRect(pad/2,pad/2,Wpx-pad,c.height-pad)}
@@ -2280,9 +2297,105 @@ function slPrint(){const x=S.sx.sl,{lines,sz}=slLayout();const mk=slate=>{const 
  const a=mk(false),b=mk(true),t=hesc(x.text||'');const html=`<!DOCTYPE html><html><head><title>Slate Check</title><style>body{font-family:Arial,sans-serif;margin:18px}h2{margin:6px 0}img{width:100%;border:1px solid #999}p{margin:4px 0 10px}</style></head><body><h2>Keyboard Recon · Slate Check · ${SLATES[x.size].n} · Grade ${x.g}</h2><p>${t}</p><h2>READING SIDE (read left to right; dots 1-2-3 on the left)</h2><img src="${a}"><h2>SLATE SIDE (punch right to left, start top right; dots 1-2-3 on the right)</h2><img src="${b}"><script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`;
  const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();FX.ok()}else{const l=el('a',{href:b,download:'Slate Check - slate side.png'});document.body.append(l);l.click();l.remove();toast('Pop-ups are blocked, so the slate side was saved as a picture.',3)}}
 
+/* ---------- BRAILLE TYPING CLASS (Dec 17, 2026): hand placement, a typing class with dots under each letter, and an alphabet chart ---------- */
+// Perkins style: left hand F D S = dots 1 2 3, right hand J K L = dots 4 5 6. Pointer = dots 1 and 4, middle = 2 and 5, ring = 3 and 6.
+const BKEY={1:'F',2:'D',3:'S',4:'J',5:'K',6:'L'};
+const BFIN={1:'left pointer',2:'left middle',3:'left ring',4:'right pointer',5:'right middle',6:'right ring'};
+const BCOL={1:'#ffbe2e',4:'#ffbe2e',2:'#4aa3ff',5:'#4aa3ff',3:'#7fd04a',6:'#7fd04a'};// pointer gold, middle blue, ring green
+const BCLS=[
+ {n:'A B C D E',sub:'pointer and middle fingers',L:'abcde',W:['bad','cab','dad','ace','bed','bead','dab','add']},
+ {n:'F G H I J',sub:'same fingers, new shapes',L:'fghij',W:['big','dig','fig','hid','jab','chief','beg','gig']},
+ {n:'K L M N O',sub:'the ring fingers join in',L:'klmno',W:['look','mom','no','on','lake','moon','old','milk']},
+ {n:'P Q R S T',sub:'all three left fingers',L:'pqrst',W:['stop','rest','post','trip','quest','part','star','top']},
+ {n:'U V X Y Z',sub:'right ring finger (dot 6)',L:'uvxyz',W:['run','vex','yes','zoo','buzz','fox','you','yard']},
+ {n:'W and review',sub:'every letter',L:'w',W:['war','wet','wow','with','who','was','work','walk']},
+ {n:'ARMY WORDS',sub:'real words, all letters',L:'',W:['army','squad','hooah','fort','drum','recon','nut','tree','radio','river','acorn','salute']},
+];
+const BC={};
+const bDotsOf=ch=>ch===' '?[]:(BRL[ch]||[]);
+const bKeysOf=d=>d.slice().sort((a,b)=>[3,2,1,4,5,6].indexOf(a)-[3,2,1,4,5,6].indexOf(b)).map(n=>BKEY[n]).join(' + ');
+const bLetterOf=d=>{const k=[...d].sort().join();for(const c in BRL)if(BRL[c].slice().sort().join()===k)return c;return null};
+/* the cell, with each dot in its finger's color */
+function cellC(dots,{size=60,nums=true,lit=[]}={}){const w=size,h=size*1.45,r=size*.17;let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" class="bcell cc" style="overflow:visible;margin:0 ${nums?r*1.6:0}px">`;
+ for(let n=1;n<=6;n++){const c=n<=3?0:1,row=(n-1)%3,x=c?w*.7:w*.3,y=h*(.2+row*.3),f=dots.includes(n),L=lit.includes(n);
+  s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${f?BCOL[n]:'none'}" stroke="${f||L?BCOL[n]:'currentColor'}" stroke-width="${L?4:2}" opacity="${f||L?1:.35}"/>`;
+  if(nums)s+=`<text x="${x+(c?1:-1)*r*1.85}" y="${y+r*.45}" font-size="${Math.max(9,r*1.1)}" font-weight="900" text-anchor="middle" fill="currentColor" opacity=".8">${n}</text>`}return s+'</svg>'}
+/* the keyboard home row with the six keys, finger colors, dot numbers and the hands above */
+function kbSVG({want=[],down=[],hands=true,w=560}={}){const K=['A','S','D','F','G','H','J','K','L',';'],kw=46,gap=6,x0=12,y0=hands?92:12,H=y0+kw+64;const dotOf={S:3,D:2,F:1,J:4,K:5,L:6};
+ let s=`<svg viewBox="0 0 ${x0*2+K.length*(kw+gap)} ${H}" width="${w}" class="kbs" style="max-width:100%">`;
+ K.forEach((k,i)=>{const x=x0+i*(kw+gap),d=dotOf[k],W=d&&want.includes(d),D=d&&down.includes(d);const fill=D?BCOL[d]:W?BCOL[d]:d?'#3b4a26':'#2a2f24';const op=d?(W||D?1:.55):.35;
+  s+=`<g data-dot="${d||''}" style="cursor:${d?'pointer':'default'}"><rect x="${x}" y="${y0}" width="${kw}" height="${kw}" rx="8" fill="${fill}" opacity="${op}" stroke="${W?'#fff':'#0d120a'}" stroke-width="${W?3:2}"/>`;
+  s+=`<text x="${x+kw/2}" y="${y0+20}" text-anchor="middle" font-size="17" font-weight="900" fill="${W||D?'#1b1b1b':'#e9e2c8'}">${k}</text>`;
+  if(d)s+=`<text x="${x+kw/2}" y="${y0+36}" text-anchor="middle" font-size="12" font-weight="900" fill="${W||D?'#1b1b1b':'#e9e2c8'}">dot ${d}</text>`;
+  if(k==='F'||k==='J')s+=`<rect x="${x+kw/2-7}" y="${y0+kw-5}" width="14" height="2.5" rx="1.2" fill="${W||D?'#1b1b1b':'#e9e2c8'}"/>`;s+='</g>'});
+ const sx=x0+3*(kw+gap),sw=4*(kw+gap)-gap;s+=`<rect x="${sx}" y="${y0+kw+10}" width="${sw}" height="26" rx="7" fill="#2a2f24" stroke="#0d120a" stroke-width="2"/><text x="${sx+sw/2}" y="${y0+kw+28}" text-anchor="middle" font-size="12" font-weight="900" fill="#e9e2c8">SPACE · thumbs = blank cell</text>`;
+ if(hands){// fingertips above the keys: pinky rests, three fingers work
+  const tip=(i,col,label,on)=>{const x=x0+i*(kw+gap)+kw/2;return`<g><rect x="${x-15}" y="${on?y0-62:y0-56}" width="30" height="${on?60:52}" rx="15" fill="${col}" opacity="${on?1:.75}" stroke="#0d120a" stroke-width="2"/><text x="${x}" y="${y0-66}" text-anchor="middle" font-size="10.5" font-weight="900" fill="currentColor">${label}</text></g>`};
+  s+=tip(0,'#8a8173','pinky',0)+tip(1,BCOL[3],'ring',want.includes(3)||down.includes(3))+tip(2,BCOL[2],'middle',want.includes(2)||down.includes(2))+tip(3,BCOL[1],'pointer',want.includes(1)||down.includes(1));
+  s+=tip(6,BCOL[4],'pointer',want.includes(4)||down.includes(4))+tip(7,BCOL[5],'middle',want.includes(5)||down.includes(5))+tip(8,BCOL[6],'ring',want.includes(6)||down.includes(6))+tip(9,'#8a8173','pinky',0);
+  s+=`<text x="${x0+2*(kw+gap)}" y="14" text-anchor="middle" font-size="13" font-weight="900" fill="currentColor">LEFT HAND</text><text x="${x0+7.5*(kw+gap)}" y="14" text-anchor="middle" font-size="13" font-weight="900" fill="currentColor">RIGHT HAND</text>`}
+ return s+'</svg>'}
+function kbHook(box){box.querySelectorAll('g[data-dot]').forEach(g=>{const d=+g.dataset.dot;if(!d)return;g.addEventListener('pointerdown',ev=>{ev.preventDefault();BC.chord.has(d)?BC.chord.delete(d):BC.chord.add(d);bcLive()})})}
+function bcOpen(tab){bcStop();BC.chord=new Set();BC.keys=new Set();BC.tab=tab;const x=S.sx.b;if(x.cd==null)x.cd=1;if(x.ck==null)x.ck=1;if(x.cls==null)x.cls=0;
+ if(tab==='hands'){BC.demo=0;if(!x.handsIntro){x.handsIntro=1;store();sxSay('chord')}}
+ if(tab==='class'){BC.lv=BC.lv!=null?BC.lv:Math.min(x.cls,BCLS.length-1);bcNewLine()}}
+function bcStop(){clearInterval(BC.iv);BC.iv=0}
+/* ===== HANDS: how to sit, which finger is which dot, and a demo ===== */
+function bcHandsUI(B){const W=el('div',{class:'mwrap',style:'gap:10px'});const L=el('div',{class:'mleft2',style:'min-width:0;flex:1.25'});
+ const kb=el('div',{id:'bcKb'});L.append(kb);const mid=el('div',{class:'row',style:'gap:14px;flex-wrap:nowrap;align-items:center'});mid.append(el('div',{id:'bcCell'}),el('div',{style:'text-align:left;min-width:220px'},`<div class="mbig" id="bcBig" style="font-size:54px">?</div><div class="mres" id="bcSay" style="text-align:left;max-width:280px"></div>`));L.append(mid);
+ const R=el('div',{class:'mright bsteps',style:'max-width:300px'});R.innerHTML=`<div class="mtitle">HOW TO SIT FOR BRAILLE</div><ol>
+ <li>Hands on the keys like normal typing: left on A S D F, right on J K L ;. Feel the bumps on F and J.</li>
+ <li>Braille uses only <b>3 fingers on each hand</b>: <b style="color:${BCOL[1]}">pointer</b>, <b style="color:${BCOL[2]}">middle</b>, <b style="color:${BCOL[3]}">ring</b>. Pinkies rest.</li>
+ <li><b>Left hand = left side of the cell.</b> F is dot 1 (top), D is dot 2, S is dot 3 (bottom).</li>
+ <li><b>Right hand = right side.</b> J is dot 4 (top), K is dot 5, L is dot 6 (bottom).</li>
+ <li>Press every dot of a letter <b>at the same time</b>, like a chord, then lift. The letter goes in when your fingers come up.</li>
+ <li>Thumb on SPACE = a blank cell between words.</li></ol>`;
+ const r=el('div',{class:'row'});r.append(bt(BC.iv?'STOP DEMO':'SHOW ME A TO J',()=>{if(BC.iv){bcStop()}else{BC.demo=0;bcDemo();BC.iv=setInterval(bcDemo,2200)}sxDraw()},'gold'),bt('START CLASS',()=>{SXM.tab='class';sxTabs();bcOpen('class');sxDraw()}));R.append(r);
+ R.append(el('div',{class:'mtitle'},'Or just try it: press any of F D S J K L together and see what letter you made.'));W.append(L,R);B.append(W);bcLive()}
+function bcDemo(){const c='abcdefghij'[BC.demo%10];BC.demo++;BC.show=c;FX.key();bcLive()}
+function bcSayFor(c){const d=bDotsOf(c);return `${c.toUpperCase()} = dot${d.length>1?'s':''} ${d.join(' ')} = ${d.map(n=>`<b style="color:${BCOL[n]}">${BFIN[n]} (${BKEY[n]})</b>`).join(' + ')}`}
+function bcLive(){const t=SXM&&SXM.tab;if(t==='hands'){const live=[...BC.chord],c=BC.show,want=live.length?[]:(c?bDotsOf(c):[]);const kb=$('#bcKb');if(kb){kb.innerHTML=kbSVG({want,down:[...BC.keys,...live]});kbHook(kb)}
+  const cell=$('#bcCell');if(cell)cell.innerHTML=cellC(live.length?live:want,{size:84});const made=live.length?bLetterOf(live):c;const b=$('#bcBig');if(b)b.textContent=made?made.toUpperCase():live.length?'?':'?';const sy=$('#bcSay');if(sy)sy.innerHTML=live.length?(made?bcSayFor(made):'That shape is not a letter yet. Dots '+live.sort().join(' ')):c?bcSayFor(c):'Press SHOW ME, or put your fingers on the keys and try.'}
+ if(t==='class')bcClassLive()}
+/* ===== CLASS: a typing class line, each letter with its dots under it ===== */
+function bcLetters(lv){let s='';for(let i=0;i<=lv&&i<6;i++)s+=BCLS[i].L;return s||'abcdefghijklmnopqrstuvwxyz'}
+function bcNewLine(){const lv=BC.lv,C=BCLS[lv],all=bcLetters(lv),nw=C.L||'';const parts=[];
+ if(nw){parts.push(nw.split('').join(' '));const r=()=>nw[Math.random()*nw.length|0];parts.push(r()+r()+r(),r()+r())}
+ const words=C.W.filter(w=>[...w].every(ch=>all.includes(ch)));while(parts.join(' ').length<26&&words.length)parts.push(words.splice(Math.random()*words.length|0,1)[0]);
+ let line=parts.join(' ');if(line.length>30)line=line.slice(0,30).replace(/\s+\S*$/,'');BC.line=line;BC.i=0;BC.err=0;BC.bad={};BC.t0=0;BC.res='';BC.chord=new Set();BC.keys=new Set()}
+function bcClassUI(B){const x=S.sx.b,lv=BC.lv;
+ const top=el('div',{class:'row',style:'gap:4px;flex-wrap:nowrap'});BCLS.forEach((c,i)=>top.append(bt(String(i+1),()=>{BC.lv=i;bcNewLine();sxDraw()},(i===lv?'sel ':'')+(i<x.cls?'gold':''))));
+ top.append(el('span',{class:'mtitle',style:'margin-left:6px;white-space:nowrap'},`Lesson ${lv+1}: ${BCLS[lv].n} · ${BCLS[lv].sub}`));B.append(top);
+ const strip=el('div',{class:'bcstrip',id:'bcStrip'});B.append(strip);
+ const low=el('div',{class:'mwrap',style:'gap:10px;align-items:center'});const L=el('div',{style:'display:flex;flex-direction:column;align-items:center;gap:2px;min-width:150px'});L.append(el('div',{class:'mbig',id:'bcBig',style:'font-size:56px'}),el('div',{id:'bcCell'}));
+ const M=el('div',{style:'display:flex;flex-direction:column;align-items:center;gap:4px;flex:1'});M.append(el('div',{id:'bcKb'}),el('div',{class:'mres',id:'bcSay',style:'min-height:22px'}));low.append(L,M);B.append(low);
+ const r=el('div',{class:'row',style:'gap:5px'});r.append(bt('DOTS UNDER LETTERS: '+(x.cd?'ON':'OFF'),()=>{x.cd^=1;store();sxDraw()},x.cd?'sel':''),bt('KEY HINTS: '+(x.ck?'ON':'OFF'),()=>{x.ck^=1;store();sxDraw()},x.ck?'sel':''),bt('NEW LINE',()=>{bcNewLine();sxDraw()}),bt('SEND (ENTER)',()=>bcSend(),'gold'));B.append(r);
+ B.append(el('div',{class:'mtitle'},'Keys on, dots on to learn. Turn the hints off as you get it. Pros turn both off.'));bcClassLive()}
+function bcClassLive(){const x=S.sx.b,S2=$('#bcStrip');if(!S2)return;S2.innerHTML='';[...BC.line].forEach((ch,i)=>{const d=el('div',{class:'bcbox'+(i===BC.i&&!BC.res?' cur':'')+(i<BC.i?(BC.bad[i]?' bad':' ok'):'')});d.innerHTML=`<b>${ch===' '?'␣':ch.toUpperCase()}</b>`+(x.cd||i<BC.i?(ch===' '?'<i class="sp">space</i>':cellC(bDotsOf(ch),{size:24,nums:false})):'');S2.append(d)});
+ const c=BC.res?null:BC.line[BC.i],want=c?bDotsOf(c):[],live=[...BC.chord];const b=$('#bcBig');if(b)b.textContent=BC.res?'✓':c===' '?'␣':c?c.toUpperCase():'';
+ const cell=$('#bcCell');if(cell)cell.innerHTML=x.cd?cellC(live.length?live:want,{size:60,lit:live.length?want:[]}):cellC(live,{size:60});
+ const kb=$('#bcKb');if(kb){kb.innerHTML=kbSVG({want:x.ck?want:[],down:[...BC.keys,...live],hands:true,w:470});kbHook(kb)}
+ const sy=$('#bcSay');if(sy)sy.innerHTML=BC.res?BC.res:c===' '?'Thumb on SPACE: a blank cell.':c&&x.ck?bcSayFor(c):c?'Make the letter, then lift your fingers.':''}
+function bcKey(e){if(e.code==='Escape')return false;const n=SIXK[e.code];if(n){if(!e.repeat){BC.keys.add(n);BC.chord.add(n);FX.key();bcLive()}return true}
+ if(e.code==='Space'){if(SXM.tab==='class'&&!e.repeat)bcCommit([],true);return true}
+ if(e.code==='Enter'){if(SXM.tab==='class'){if(BC.res){bcNewLine();sxDraw()}else bcSend()}return true}if(e.code==='Backspace'){BC.chord.clear();bcLive();return true}return false}
+function bcUp(e){const n=SIXK[e.code];if(!n)return;BC.keys.delete(n);if(!BC.keys.size&&BC.chord.size){if(SXM.tab==='class')bcSend();else{bcLive();const made=bLetterOf([...BC.chord]);if(made)FX.ok();BC.show=null;setTimeout(()=>{if(!BC.keys.size){BC.chord.clear();BC.show=made||null;bcLive()}},700)}}else bcLive()}
+function bcSend(){if(SXM.tab!=='class'||BC.res)return;const d=[...BC.chord];if(!d.length)return;bcCommit(d,false)}
+function bcCommit(d,space){const c=BC.line[BC.i];if(c==null||BC.res)return;if(!BC.t0)BC.t0=performance.now();BC.chord.clear();BC.keys.clear();
+ const ok=space?c===' ':(c!==' '&&[...d].sort().join()===bDotsOf(c).slice().sort().join());
+ if(ok){FX.ok();BC.i++;if(BC.i>=BC.line.length)bcDone()}else{FX.bad();BC.err++;BC.bad[BC.i]=1;const got=space?'space':bLetterOf(d);const sy=$('#bcSay');bcClassLive();if(sy)sy.innerHTML=`That was ${got?(got==='space'?'a space':got.toUpperCase()+' (dots '+[...d].sort().join(' ')+')'):'dots '+[...d].sort().join(' ')}. `+(c===' '?'This one is SPACE.':bcSayFor(c));return}
+ bcClassLive()}
+function bcDone(){const x=S.sx.b,cells=BC.line.length,acc=Math.max(0,Math.round(100*cells/(cells+BC.err))),min=(performance.now()-BC.t0)/60000,cpm=Math.round(cells/Math.max(min,.05));const pass=acc>=90;
+ if(pass){FX.ding();if(BC.lv+1>x.cls){x.cls=BC.lv+1;bigMsg('LESSON '+(BC.lv+1)+' PASSED',BCLS[BC.lv].n,1.4)}x.six=(x.six||0)+cells;if(x.g1<26){const need='abcdefghijklmnopqrstuvwxyz'.indexOf((BCLS[Math.min(BC.lv,5)].L||'z').slice(-1))+1;if(need>x.g1)x.g1=Math.min(26,need)}store()}else FX.bad();
+ BC.res=`${acc}% · ${cpm} cells a minute · ${pass?'PASSED. ENTER for a new line.':'90% passes. ENTER to try a new line.'}`;bcClassLive()}
+/* ===== CHART: every letter, its dots and its keys ===== */
+function bcChartUI(B){const G=el('div',{class:'bchart'});'abcdefghijklmnopqrstuvwxyz'.split('').forEach(c=>{const d=bDotsOf(c);G.append(el('div',{class:'bcc'},`<b>${c.toUpperCase()}</b>${cellC(d,{size:34,nums:false})}<small>${d.join(' ')}</small><small class="k">${bKeysOf(d)}</small>`))});
+ [['#',[3,4,5,6],'number sign'],['Cap',[6],'capital sign']].forEach(([n,d,t])=>G.append(el('div',{class:'bcc'},`<b style="font-size:14px">${n}</b>${cellC(d,{size:34,nums:false})}<small>${t}</small><small class="k">${bKeysOf(d)}</small>`)));B.append(G);
+ B.append(el('div',{class:'mtitle'},'Colors: gold = pointer fingers (dots 1 and 4), blue = middle (2 and 5), green = ring (3 and 6). K to T are A to J plus dot 3; U V X Y Z add dot 6.'))}
+
 /* ---------- HAND LETTERS (ASL fingerspelling; pictures: public domain CC0 ASL alphabet, Wikimedia Commons) and ARMY HAND-AND-ARM SIGNALS (FM 21-60) ---------- */
 const HORD='ABCDEFGHIKLMNOPQRSTUVWXYJZ'.split('');// J and Z move, so they come last
-const HWORDS=['HI','OK','YES','NO','MOM','DAD','ARMY','NAVY','HOME','HELP','LOVE','FOOD','GO','STOP','DOG','CAT','NUT','TREE','RUCK','FORT','DRUM','RECON','SQUAD','HOOAH','CHOW'];
+const HWORDS=['BAD','CAB','BED','ACE','BEAD','DAB','ADD','ABBA','FACE','CAFE','BAG','HIDE','HI','OK','YES','NO','MOM','DAD','ARMY','NAVY','HOME','HELP','LOVE','FOOD','GO','STOP','DOG','CAT','NUT','TREE','RUCK','FORT','DRUM','RECON','SQUAD','HOOAH','CHOW'];
 const himg=c=>`<img class="asl${S.sx.h.mir?' mir':''}" src="asl/${c.toLowerCase()}.png" alt="Hand letter ${c}" draggable="false">`;
 const HX={};
 SXMODES.hand={title:'HAND LETTERS',tabs:[['learn','LEARN'],['read','READ IT'],['words','WORDS'],['name','YOUR NAME'],['camera','CAMERA']],
@@ -2291,7 +2404,7 @@ SXMODES.hand={title:'HAND LETTERS',tabs:[['learn','LEARN'],['read','READ IT'],['
  render(B){const t=this.tab;if(t==='camera')camUI(B);else if(t==='name')hNameUI(B);else hUI(B)},
  key(e){const t=this.tab;if(t==='name')return false;if(t==='camera')return camKey(e);return hKey(e)}};
 const hSet=()=>HORD.slice(0,Math.max(5,S.sx.h.n));
-function hNext(){const t=SXM.tab;HX.typed='';HX.fb='';HX.phase='wait';clearInterval(HX.iv);if(t==='words'){const s=hSet();const ok=HWORDS.filter(w=>[...w].every(c=>s.includes(c)));HX.word=ok.length?pick(ok):[pick(s),pick(s)].join('');HX.i=0;HX.iv=setInterval(()=>{HX.i=(HX.i+1)%(HX.word.length+2);hShowI()},900)}else{const s=hSet();let c;do c=Math.random()<.35?s[s.length-1]:pick(s);while(s.length>2&&c===HX.c);HX.c=c;if(t==='learn'&&(c==='J'||c==='Z'))sxSay('jz')}}
+function hNext(){const t=SXM.tab;HX.typed='';HX.fb='';HX.phase='wait';clearInterval(HX.iv);if(t==='words'){const s=hSet();let ok=HWORDS.filter(w=>[...w].every(c=>s.includes(c)));if(ok.length<6)ok=HWORDS.slice();HX.recent=HX.recent||[];const fresh=ok.filter(w=>!HX.recent.includes(w));HX.word=pick(fresh.length?fresh:ok);HX.recent.push(HX.word);if(HX.recent.length>Math.min(8,ok.length-1))HX.recent.shift();HX.i=0;HX.iv=setInterval(()=>{HX.i=(HX.i+1)%(HX.word.length+2);hShowI()},900)}else{const s=hSet();let c;do c=Math.random()<.35?s[s.length-1]:pick(s);while(s.length>2&&c===HX.c);HX.c=c;if(t==='learn'&&(c==='J'||c==='Z'))sxSay('jz')}}
 function hShowI(){const b=$('#hPic');if(!b)return;const c=HX.word[HX.i];b.innerHTML=c?himg(c):'<div class="mtitle" style="padding-top:60px">…</div>';const L=$('#hIdx');if(L)L.textContent=HX.i<HX.word.length?`letter ${HX.i+1} of ${HX.word.length}`:'again'}
 function hUI(B){const t=SXM.tab,x=S.sx.h;const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});const pic=el('div',{class:'hpic',id:'hPic'});L.append(pic);
  if(t==='words'){pic.innerHTML=himg(HX.word[0]);L.append(el('div',{class:'mvoice',id:'hIdx'},'letter 1 of '+HX.word.length))}else pic.innerHTML=himg(HX.c);

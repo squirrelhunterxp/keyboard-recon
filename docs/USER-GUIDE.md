@@ -139,7 +139,12 @@ The POW tap code: five rows, five letters in each, and C stands in for K. Tap th
 
 ### Braille
 
-Six dots, two columns, three rows. READ (see the cell, type the letter), SIX-KEY (S D F are dots 1 2 3, J K L are dots 4 5 6: press them together like one chord, let go to send it), GRADE 2 (one cell is a whole word: but, can, do … and, for, of, the, with). Grade 1 starts with A to E and adds a letter at 90%. On a touch screen, tap the dots and press SEND.
+Six dots, two columns, three rows.
+
+- **HANDS:** how to sit. Hands on the keys like normal typing, but only 3 fingers on each hand work: pointer, middle, ring. Left hand **F D S = dots 1 2 3**, right hand **J K L = dots 4 5 6** (the Perkins brailler layout). Thumb on SPACE = blank cell. A keyboard picture and a SHOW ME demo.
+- **CLASS:** a typing class. Each letter has its dots under it, the keys to press light up in finger colors, and you turn the hints off as you learn. Press the keys together like one chord, then lift. 7 lessons, A to Z then Army words.
+- **CHART:** every letter with its dots and keys.
+- **READ** (see the cell, type the letter) and **GRADE 2** (one cell is a whole word: but, can, do … and, for, of, the, with). Grade 1 starts with A to E and adds a letter at 90%. On a touch screen, tap the dots and press SEND.
 
 ### Slate Check (for the slate and stylus)
 

@@ -29,7 +29,7 @@ Same colors on both hands, all through the game.
 ## Special Typing in one line each
 - **Morse:** every letter at 20 WPM, only the gaps change. Hear it, type it. SPACE = say again.
 - **Tap code:** row, pause, column. C = K. Two knocks back: I hear you.
-- **Braille six-key:** S D F = dots 1 2 3, J K L = dots 4 5 6. Press together, let go.
+- **Braille six-key:** F D S = dots 1 2 3, J K L = dots 4 5 6 (three fingers each hand). Press together, let go. Braille → HANDS shows how.
 - **Slate Check:** type it, then FLIP: right to left, dots 1-2-3 on the right.
 - **Hand letters:** watch, make it, GOT IT. Camera check stays off until you turn it on.
 
