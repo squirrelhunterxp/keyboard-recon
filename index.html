@@ -196,7 +196,9 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
 /* Dec 17: braille class */
 .bcstrip{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:770px}
 .bcbox{width:38px;min-height:56px;border:2px solid var(--ink);border-radius:8px;background:var(--well);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:2px 0;color:var(--cardInk)}
-.bcbox b{font-family:var(--mono);font-size:17px;line-height:1.1}.bcbox .sp{font-size:9px;font-style:normal;margin-top:8px;opacity:.7}
+.bcbox b{font-family:var(--mono);font-size:17px;line-height:1.1}.dpick{display:flex;flex-direction:column;gap:3px;width:100%;align-items:center}.dpick .row{gap:4px;flex-wrap:nowrap}.dpick .btn{min-height:26px;font-size:10.5px;padding:1px 7px;min-width:0;white-space:nowrap}.dlab{font-family:var(--st);font-size:11px;width:52px;text-align:right}
+.bcbox i.mcode{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:-1px;margin-top:4px;white-space:nowrap}
+.bcbox .sp{font-size:9px;font-style:normal;margin-top:8px;opacity:.7}
 .bcbox.cur{outline:3px solid #ffbe2e;background:rgba(255,190,46,.22)}.bcbox.ok{opacity:.55}.bcbox.bad{border-color:#ff4a3d;background:rgba(255,74,61,.18);opacity:.8}
 .bcell.cc{color:var(--cardInk)}.kbs{color:var(--cardInk)}
 .bsteps ol{margin:4px 0;padding-left:20px;text-align:left;font-size:13.5px;line-height:1.35}.bsteps li{margin-bottom:4px}
@@ -233,7 +235,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
   <div class="top"><h2>NORMAL TYPING</h2><button class="btn gold" data-go="menu">BACK</button></div>
   <div class="dgrid">
    <button class="btn gold" id="bReg">REGULAR MODE<small>Just the lessons, nothing else</small></button><button class="btn" data-go="testpick">TYPING TEST<small>Timed, with a certificate</small></button><button class="btn" id="mEnd">ENDLESS<small>How long can you hold?</small></button><button class="btn" data-go="cadpick">CADENCE<small>Type to the beat</small></button>
-   <button class="btn" data-go="wacky">WACKADOODLES<small>Silly stories, your words</small></button><button class="btn" data-go="numpick">NUMPAD 10-KEY<small>Numbers and money</small></button><button class="btn" data-go="special">SPECIAL TRAINING<small>Weak keys and drills</small></button><button class="btn" data-go="atest">ANALYZER TEST<small>Find what trips you up</small></button>
+   <button class="btn" data-go="wacky">WACKADOODLES<small>Silly stories, your words</small></button><button class="btn" data-go="numpick">NUMPAD 10-KEY<small>Numbers and money</small></button><button class="btn" data-go="special">SPECIAL TRAINING<small>Weak keys and drills</small></button><button class="btn" data-go="atest">ANALYZER TEST<small>Find what trips you up</small></button><button class="btn" data-go="xtpick" style="grid-column:1/-1;min-height:46px">EXTRA TRAINING<small>Set the time and the mode: stories, lot numbers, wackadoodle. Type till the clock runs out.</small></button>
   </div></div></div>
 
  <div class="screen" id="more"><div class="card box" style="width:790px">
@@ -276,6 +278,16 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
   <div id="tCoach"><span id="tMsg"></span></div>
   <canvas id="kb" width="1560" height="440"></canvas>
  </div>
+
+ <div class="screen" id="xtpick"><div class="card box" style="width:700px;gap:7px">
+  <div class="top"><h2>EXTRA TRAINING</h2><button class="btn gold" data-go="normal">BACK</button></div>
+  <p style="margin:0">Corrective training. Set the time, pick the mode, and type until the clock runs out. Stories, lot numbers, the works. The clock starts on your first key.</p>
+  <div class="mtitle">HOW LONG</div><div class="row" id="xtTime"></div>
+  <div class="mtitle">WHAT TO TYPE</div><div class="row" id="xtMode" style="flex-wrap:wrap"></div>
+  <p class="sub" id="xtWhat" style="margin:0;min-height:22px"></p>
+  <button class="btn gold" id="xtGo" style="width:60%">START EXTRA TRAINING</button>
+  <p class="sub" id="xtTot" style="margin:0"></p>
+ </div></div>
 
  <div class="screen" id="testpick"><div class="card box" style="width:620px">
   <div class="top"><h2>TYPING TEST</h2><button class="btn gold" data-go="normal">BACK</button></div>
@@ -1263,7 +1275,7 @@ function tyBack(){if(!TY.on||TY.done)return;if(TY.mode==='flow'&&TY.pos>0){TY.po
 function lineDone(){const t=performance.now();if(TY.lineErr===0&&TY.story&&Math.random()<.25)vo(pick(['again','slow','eyesup']));
  TY.chars+=curLine().length;TY.li++;
  if(S.acc.breaks&&t-TY.brk>S.acc.breaks*60000){TY.brk=t;breakCard();}
- if(TY.li>=TY.lines.length){if(TY.kind==='test'){TY.lines.push(...testText());}else{finishType();return}}
+ if(TY.li>=TY.lines.length){if(TY.kind==='test'){TY.lines.push(...testText());}else if(TY.o.more){TY.lines.push(...TY.o.more())}else{finishType();return}}
  newLine();tyDraw();if(TY.o.read!==false&&!TY.num)setTimeout(sayWord,200)}
 function tyStats(){const t=performance.now(),min=Math.max(1/60,((TY.done?TY.tEnd:t)-(TY.t0||t))/60000);const typed=TY.ok+TY.bad;const wpm=TY.t0?Math.round((TY.ok/5)/min):0;const net=TY.t0?Math.max(0,Math.round(((TY.ok-TY.bad)/5)/min)):0;const acc=typed?Math.round(TY.ok/typed*100):100;return{wpm,net,acc,min,kph:TY.t0?Math.round(TY.typedKeys/min*60):0,secs:Math.round(min*60)}}
 function finishType(){if(TY.done)return;TY.done=1;TY.tEnd=performance.now();const s=tyStats();speakStop();const o=TY.o;
@@ -1635,7 +1647,7 @@ function show(id,opt={}){setTimeout(()=>{try{vbUI()}catch(_){}},0);const was=cur
  if(id==='brief')briefUI();if(id==='lessons')lessonsUI();if(id==='code'){$('#cOut').value=saveCode();$('#cIn').value='';$('#cMsg').textContent='';$('#cPick').innerHTML='';$('#qrBox').style.display='none';$('#cMain').style.display='flex';vo('save')}if(id==='radio'){$('#kIn').value='';$('#kMsg').textContent=''}
  if(id==='manual')manualUI();if(id==='story')read('story',1);if(id==='about'){read('about')}if(id==='credits')creditsStart();if(id==='reset')$('#rSnd').textContent=[SND.m,SND.mu,SND.v,SND.fx].join(' / ');
  if(id==='settings')setUI();if(id==='sound')sndUI();if(id==='controls')conUI();if(id==='access'){accUI();vo('access')}if(id==='handsetup'){hsUI();vo('handsetup')}if(id==='analyzer')anUI();if(id==='atest')atStart();if(id==='barracks')brUI();if(id==='keycheck'){if(!KC)KC={mode:'check',got:{},pick:null,dead:{}};kcUI()}if(id==='profile')apUI();if(id==='dvic')$('#dvMsg').textContent=S.acc.react?`On file: reaction ${S.acc.react} ms${S.acc.bounce?', bounce '+S.acc.bounce+' ms':''}.`:'';
- if(id==='testpick'){vo('test');$('#tpBest').textContent=S.best.test?`Your best: ${S.best.test} net WPM`:'';$('#certName').value=S.certName||''}if(id==='wacky'){wackUI();vo('wacky')}if(id==='numpick'){vo('numpad');numUI()}if(id==='cadpick')cadUI();if(id==='special'){spUI();vo('special')}if(id==='spdoor')spDoorUI();if(id==='menu')bakUI();
+ if(id==='testpick'){vo('test');$('#tpBest').textContent=S.best.test?`Your best: ${S.best.test} net WPM`:'';$('#certName').value=S.certName||''}if(id==='wacky'){wackUI();vo('wacky')}if(id==='xtpick')xtUI();if(id==='numpick'){vo('numpad');numUI()}if(id==='cadpick')cadUI();if(id==='special'){spUI();vo('special')}if(id==='spdoor')spDoorUI();if(id==='menu')bakUI();
  labels();layout()}
 function goBack(){if(listen){listen=null;conUI();return}FX.click();if(cur==='pause'){resume();return}if(cur==='type'){quitType();return}if(cur==='keycheck'){kcDone();return}if(cur==='handsetup'){hsSave();return}if(cur==='clip'){show('wacky');return}if(cur==='radio'){show('about');return}if(cur==='atest'){show('normal');return}if(cur==='sx'){sxBack();return}
  const b=backStack.pop();if(b&&b!==cur){if(b==='pause'&&(B||CD||TY.on)){show('pause',{back:1});return}show(b,{back:1});return}if(cur&&cur!=='menu')show(DOOR[cur]||'menu')}
@@ -1912,7 +1924,7 @@ $('#brkGo').onclick=()=>{FX.click();paused=false;show('type',{keep:1})};
 /* ---------- pause buttons ---------- */
 $('#bRes').onclick=resume;$('#bRestart').onclick=()=>{FX.click();paused=false;if(B){const l=B.lv,o={endless:B.endless,dream:B.dream};B=null;startBattle(l,o)}else if(TY.on){const o=TY.o;TY.on=0;if(o.kind==='lesson')startLesson(+o.title.match(/LESSON (\d+)/)[1]-1);else startType({...o})}else if(CD){CD=null;startCadence()}};
 $('#bPMap').onclick=()=>{FX.click();paused=false;TY.on=0;show(B?'brief':CD?'cadpick':'lessons')};$('#bPMenu').onclick=()=>{FX.click();paused=false;TY.on=0;show('menu')};
-$('#tQuit').onclick=()=>{FX.click();if(TY.kind==='test'&&TY.t0&&!TY.limit){finishType();return}quitType()};$('#tSay').onclick=()=>{FX.click();sayWord()};$('#tPauseB').onclick=()=>{FX.click();pause()};
+$('#tQuit').onclick=()=>{FX.click();if((TY.kind==='test'&&TY.t0&&!TY.limit)||(TY.kind==='xt'&&TY.t0)){finishType();return}quitType()};$('#tSay').onclick=()=>{FX.click();sayWord()};$('#tPauseB').onclick=()=>{FX.click();pause()};
 $('#bPause').onclick=()=>{FX.click();pause()};
 let fsFrom='menu';function fs(){const d=document,e=d.documentElement;fsFrom=cur;const bad=()=>{if(B||CD)paused=true;show('fsb')};if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}const r=e.requestFullscreen||e.webkitRequestFullscreen;if(!r){bad();return}try{const p=r.call(e);p&&p.then&&p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(_){}}).catch(bad)}catch(_){bad()}}
 $('#bFS').onclick=fs;$$('[data-fs]').forEach(b=>b.onclick=()=>{FX.click();fs()});
@@ -1929,6 +1941,27 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(voiceOn()){S.snd.chatWas=S.snd.chat===3?1:S.snd.chat;S.snd.readWas=S.snd.read;S.snd.read=0;S.snd.chat=3;hush()}
  else{S.snd.chat=S.snd.chatWas!=null?S.snd.chatWas:1;S.snd.read=1;}
  store();FX.tick();vbUI();try{sndUI()}catch(_){}b.blur()},true);
+
+/* ---------- EXTRA TRAINING (Dec 17, 2026): set the time and the mode, type till the clock runs out ---------- */
+const XTT=[[600,'10 MIN'],[900,'15 MIN'],[1800,'30 MIN'],[2700,'45 MIN'],[3600,'1 HOUR']];
+const XTM=[['easy','EASY','Short, plain sentences and Army words. Build the habit.'],['story','STORY','Fort Drum facts, trail rules and sayings, sentence after sentence.'],['lots','LOT NUMBERS','A supply story full of lot numbers, plus straight lot number lines. Every character counts.'],['wacky','WACKADOODLE','The story goes off the rails, and gets wackier the longer you go.'],['mix','MIX IT UP','All of the above, shuffled.']];
+const XT_LOTS=['Supply logged lot {L} for the 10th Mountain.','Sergeant Acorn signed for lot {L} at 0600.','Hazelnut counted lot {L} and lot {M}.','Check the label: lot {L} goes to Fort Drum.','Ammo lot {L} is cleared for the range.','The truck hauled lot {L} up Route 3.','Chestnut wrote lot {L} on the hand receipt.','Return lot {L} to the supply cage by noon.','Lot {L} was short two boxes. Recount it.','Inventory: lot {L}, lot {M}, all present.'];
+function xtLot(){return wackLine('lot',2,Math.random,0).split(/\s+/)[0]}
+function xtLine(m,t){if(m==='mix')m=pick(['easy','story','lots','wacky']);
+ if(m==='easy')return Math.random()<.6?pick(SENT.filter(s=>s.length<48).concat(SAFETY.filter(s=>s.length<48))):shuffle(ARMY.filter(w=>!w.includes(' '))).slice(0,6).join(' ');
+ if(m==='story')return pick([...FACTS,...SENT,...SAFETY]);
+ if(m==='lots')return Math.random()<.65?pick(XT_LOTS).replace('{L}',xtLot()).replace('{M}',xtLot()):wackLine('lot',Math.min(4,1+(t/6|0)),Math.random,0);
+ return wackLine('story',Math.min(5,2+(t/8|0)),Math.random,Math.min(5,t/4))}
+function xtUI(){const x=S.xt=S.xt||{sec:600,m:'story',mins:0};const T=$('#xtTime'),M=$('#xtMode');T.innerHTML='';M.innerHTML='';
+ XTT.forEach(([s,n])=>{const b=document.createElement('button');b.className='btn'+(x.sec===s?' sel':'');b.textContent=n;b.onclick=()=>{x.sec=s;store();FX.tick();xtUI()};T.append(b)});
+ XTM.forEach(([k,n])=>{const b=document.createElement('button');b.className='btn'+(x.m===k?' sel':'');b.textContent=n;b.onclick=()=>{x.m=k;store();FX.tick();xtUI()};M.append(b)});
+ const md=XTM.find(z=>z[0]===x.m)||XTM[1];$('#xtWhat').textContent=md[2]+' Example: '+xtLine(x.m,0);
+ $('#xtTot').textContent=x.mins?`Extra training on the books: ${x.mins>=60?Math.floor(x.mins/60)+' hr '+(x.mins%60)+' min':x.mins+' min'}${x.best?' · best '+x.best+' net WPM':''}`:''}
+$('#xtGo').onclick=()=>{FX.ok();const x=S.xt;if(needKb())return;buildPlan();let n=0;const more=()=>{const L=[];for(let i=0;i<6;i++)L.push(xtLine(x.m,n++));return L};
+ const md=XTM.find(z=>z[0]===x.m)||XTM[1];
+ startType({kind:'xt',title:`EXTRA TRAINING · ${XTT.find(z=>z[0]===x.sec)[1]} · ${md[1]}`,lines:more(),more,limit:x.sec,mode:'flow',music:'typing-test',voice:null,read:false,readEach:false,hint:'The clock starts on your first key. Esc or PAUSE to stop early.',
+  end:s=>{TY.on=0;vo('testend',{force:1});const m=Math.round(s.min);x.mins=(x.mins||0)+m;if(s.net>(x.best||0))x.best=s.net;store();
+   results({title:'EXTRA TRAINING COMPLETE',stars:-2,lines:[`<b style="font-size:30px;color:var(--acc)">${s.net} net WPM</b>`,`${s.wpm} gross WPM · ${s.acc}% accuracy · ${Math.round(s.min*10)/10} min`,`Total extra training: ${x.mins} min`],retry:()=>$('#xtGo').click(),next:()=>show('xtpick'),nextT:'CHANGE IT UP'})}})};
 
 /* ---------- SPECIAL TYPING (Dec 16, 2026): doors, the sx screen, save code extras, results file, QR, backup reminder ---------- */
 const DOOR={testpick:'normal',cadpick:'normal',wacky:'normal',numpick:'normal',special:'normal',lessons:'normal',atest:'normal',manual:'more',story:'more',about:'more',barracks:'more',credits:'more',code:'more',normal:'menu',more:'menu',spdoor:'menu',sx:'spdoor'};
@@ -2054,10 +2087,10 @@ const keyCh=e=>{if(e.ctrlKey||e.metaKey||e.altKey||!e.key||e.key.length!==1)retu
 const ML={};// live state of the Morse screen
 SXMODES.morse={title:'MORSE CODE',tabs:[['learn','SCHOOL'],['chart','CHART'],['lights','LIGHTS OUT'],['ladder','LADDER'],['copy','COPY BEHIND'],['send','SEND']],
  open(){Object.keys(ML).forEach(k=>delete ML[k]);ML.phase='idle';if(this.tab==='ladder'&&!S.sx.m.cbIntro){S.sx.m.cbIntro=1;store();sxSay('copybehind')}if(this.tab==='send'&&!S.sx.m.keyIntro){S.sx.m.keyIntro=1;store();sxSay('key')}if(this.tab==='lights')sxSay('lights')},
- stop(){mStop();clearTimeout(ML.tm);clearTimeout(ML.tm2);ML.phase='idle'},
- render(B){const t=this.tab;if(t==='chart')mChartUI(B);else if(t==='learn'||t==='lights')mLearnUI(B);else if(t==='ladder')mLadderUI(B);else if(t==='copy')mCopyUI(B);else mSendUI(B)},
- key(e){const t=this.tab;if(t==='chart')return false;if(t==='learn'||t==='lights')return mLearnKey(e);if(t==='ladder'||t==='copy')return mCopyKey(e);return mSendKey(e)},
- up(e){if(this.tab==='send')mSendUp(e)}};
+ stop(){mStop();clearTimeout(ML.tm);clearTimeout(ML.tm2);clearTimeout(ML.tm3);try{sidetoneOff()}catch(_){}ML.phase='idle'},
+ render(B){const t=this.tab;if(t==='chart')mChartUI(B);else if(t==='learn'||t==='lights')mLearnUI(B);else if(t==='ladder')mLadderUI(B);else if(t==='copy')mCopyUI(B);else mpUI(B)},
+ key(e){const t=this.tab;if(t==='chart')return false;if(t==='learn'||t==='lights')return mLearnKey(e);if(t==='ladder'||t==='copy')return mCopyKey(e);return mpKey(e)},
+ up(e){if(this.tab==='send')mpKeyUp(e)}};
 /* see-it-too switches */
 function mSeeRow(lightsOut){const x=S.sx.see,R=el('div',{class:'row msee',style:'gap:4px'});const tg=(k,n)=>{const b=bt(n+(x[k]?' ON':' OFF'),()=>{x[k]^=1;store();sxDraw()},x[k]?'sel':'');R.append(b)};if(!lightsOut){tg('snd','SOUND');tg('lt','LIGHT')}tg('dots','DOTS');tg('voice','CODE VOICE');const c=S.sx.see.chart!==0;R.append(bt('CHART '+(c?'ON':'OFF'),()=>{S.sx.see.chart=c?0:1;store();sxDraw()},c?'sel':''));return R}
 function mLampEl(){const L=el('div',{class:'mlamp'});MK.lamp=L;return L}
@@ -2221,13 +2254,13 @@ function toBraille(text,g){return text.split('\n').map(line=>{if(!line.trim())re
 function cellSVG(dots,{size=64,nums=false,mirror=false,lit=[],click=null,bad=[],miss=[]}={}){const w=size,h=size*1.45,r=size*.16;const pos=n=>{const c=n<=3?0:1,row=(n-1)%3;const cx=(mirror?1-c:c)?w*.7:w*.3;return[cx,h*(.2+row*.3)]};
  let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" class="bcell">`;for(let n=1;n<=6;n++){const[x,y]=pos(n),f=dots.includes(n),L=lit.includes(n),B=bad.includes(n),M=miss.includes(n);s+=`<circle cx="${x}" cy="${y}" r="${r}" class="d${f?' f':''}${L?' l':''}${B?' bad':''}${M?' miss':''}" data-n="${n}"/>`;if(nums)s+=`<text x="${x+(mirror?(n<=3?1:-1):(n<=3?-1:1))*r*1.75}" y="${y+r*.45}" class="dn">${n}</text>`}return s+'</svg>'}
 const BRX={};
-SXMODES.braille={title:'BRAILLE',tabs:[['hands','HANDS'],['class','CLASS'],['chart','CHART'],['read','READ'],['g2','GRADE 2'],['slate','SLATE']],
- open(){if(this.tab==='slate'){this.tab='class';sxOpen('slate');return}if(this.tab==='hands'||this.tab==='class'||this.tab==='chart'){bcOpen(this.tab);return}Object.keys(BRX).forEach(k=>delete BRX[k]);BRX.keys=new Set();BRX.chord=new Set();const x=S.sx.b;
+SXMODES.braille={title:'BRAILLE',tabs:[['hands','HANDS'],['class','CLASS'],['type','TYPE IT'],['chart','CHART'],['read','READ'],['g2','GRADE 2'],['slate','SLATE']],
+ open(){if(this.tab==='slate'){this.tab='class';sxOpen('slate');return}if(this.tab==='hands'||this.tab==='class'||this.tab==='chart'||this.tab==='type'){bcOpen(this.tab);return}Object.keys(BRX).forEach(k=>delete BRX[k]);BRX.keys=new Set();BRX.chord=new Set();const x=S.sx.b;
   if(this.tab==='read'){if(!x.intro){x.intro=1;store();sxSay('braille',{late:1,end:()=>sxSay('dots',{late:1,end:()=>sxSay('b-a')})})}else sxSay('feel')}
   if(this.tab==='g2')sxSay(x.g1>=26?'grade2':'grade1');bNext()},
  stop(){clearTimeout(BRX.tm);bcStop()},
- render(B){const t=this.tab;if(t==='hands')bcHandsUI(B);else if(t==='class')bcClassUI(B);else if(t==='chart')bcChartUI(B);else bReadUI(B)},
- key(e){const t=this.tab;if(t==='hands'||t==='class')return bcKey(e);if(t==='chart')return false;return bReadKey(e)},up(e){const t=this.tab;if(t==='hands'||t==='class')bcUp(e)}};
+ render(B){const t=this.tab;if(t==='hands')bcHandsUI(B);else if(t==='class'||t==='type')bcClassUI(B);else if(t==='chart')bcChartUI(B);else bReadUI(B)},
+ key(e){const t=this.tab;if(t==='hands'||t==='class'||t==='type')return bcKey(e);if(t==='chart')return false;return bReadKey(e)},up(e){const t=this.tab;if(t==='hands'||t==='class'||t==='type')bcUp(e)}};
 function bPool(){const t=SXM.tab,x=S.sx.b;if(t==='g2'){const n=Math.max(4,x.g2);return G2W.slice(0,n).map(w=>({ans:w[0],dots:g2dots(w),label:w[0]}))}const L='abcdefghijklmnopqrstuvwxyz'.slice(0,x.g1).split('');return L.map(c=>({ans:c,dots:BRL[c],label:c}))}
 function bNext(){const P=bPool();let q;do q=Math.random()<.35?P[P.length-1]:pick(P);while(P.length>2&&BRX.q&&q.ans===BRX.q.ans);BRX.q=q;BRX.typed='';BRX.fb='';BRX.phase='wait';BRX.chord=new Set();BRX.keys=new Set()}
 function bProg(){const t=SXM.tab,x=S.sx.b;return t==='g2'?`Grade 2 short forms: ${Math.max(4,x.g2)} of ${G2W.length}${x.g1<26?' · finish Grade 1 first for the full set':''}`:`Grade 1 letters: ${x.g1} of 26 · 90% over 15 adds a letter`}
@@ -2322,7 +2355,7 @@ const BCLS=[
  {n:'ARMY WORDS',sub:'real words, all letters',L:'',W:['army','squad','hooah','fort','drum','recon','nut','tree','radio','river','acorn','salute']},
 ];
 const BC={};
-const bDotsOf=ch=>ch===' '?[]:(BRL[ch]||[]);
+const bDotsOf=ch=>ch===' '?[]:ch==='#'?[3,4,5,6]:/[0-9]/.test(ch)?BRL['jabcdefghi'[+ch]]:(BRL[ch]||[]);
 const bKeysOf=d=>d.slice().sort((a,b)=>[3,2,1,4,5,6].indexOf(a)-[3,2,1,4,5,6].indexOf(b)).map(n=>BKEY[n]).join(' + ');
 const bLetterOf=d=>{const k=[...d].sort().join();for(const c in BRL)if(BRL[c].slice().sort().join()===k)return c;return null};
 /* the cell, with each dot in its finger's color */
@@ -2348,6 +2381,7 @@ function kbSVG({want=[],down=[],hands=true,w=560}={}){const K=['A','S','D','F','
 function kbHook(box){box.querySelectorAll('g[data-dot]').forEach(g=>{const d=+g.dataset.dot;if(!d)return;g.addEventListener('pointerdown',ev=>{ev.preventDefault();BC.chord.has(d)?BC.chord.delete(d):BC.chord.add(d);bcLive()})})}
 function bcOpen(tab){bcStop();BC.chord=new Set();BC.keys=new Set();BC.tab=tab;const x=S.sx.b;if(x.cd==null)x.cd=1;if(x.ck==null)x.ck=1;if(x.cls==null)x.cls=0;
  if(tab==='hands'){BC.demo=0;if(!x.handsIntro){x.handsIntro=1;store();sxSay('chord')}}
+ if(tab==='type'){if(!x.dr)btLevel('easy');btNewLine()}
  if(tab==='class'){BC.lv=BC.lv!=null?BC.lv:Math.min(x.cls,BCLS.length-1);bcNewLine()}}
 function bcStop(){clearInterval(BC.iv);BC.iv=0}
 /* ===== HANDS: how to sit, which finger is which dot, and a demo ===== */
@@ -2363,7 +2397,7 @@ function bcHandsUI(B){const W=el('div',{class:'mwrap',style:'gap:10px'});const L
  const r=el('div',{class:'row'});r.append(bt(BC.iv?'STOP DEMO':'SHOW ME A TO J',()=>{if(BC.iv){bcStop()}else{BC.demo=0;bcDemo();BC.iv=setInterval(bcDemo,2200)}sxDraw()},'gold'),bt('START CLASS',()=>{SXM.tab='class';sxTabs();bcOpen('class');sxDraw()}));R.append(r);
  R.append(el('div',{class:'mtitle'},'Or just try it: press any of F D S J K L together and see what letter you made.'));W.append(L,R);B.append(W);bcLive()}
 function bcDemo(){const c='abcdefghij'[BC.demo%10];BC.demo++;BC.show=c;FX.key();bcLive()}
-function bcSayFor(c){const d=bDotsOf(c);return `${c.toUpperCase()} = dot${d.length>1?'s':''} ${d.join(' ')} = ${d.map(n=>`<b style="color:${BCOL[n]}">${BFIN[n]} (${BKEY[n]})</b>`).join(' + ')}`}
+function bcSayFor(c){const d=bDotsOf(c);return `${c==='#'?'NUMBER SIGN (numbers next)':/[0-9]/.test(c)?c+' (same as '+'jabcdefghi'[+c].toUpperCase()+')':c.toUpperCase()} = dot${d.length>1?'s':''} ${d.join(' ')} = ${d.map(n=>`<b style="color:${BCOL[n]}">${BFIN[n]} (${BKEY[n]})</b>`).join(' + ')}`}
 function bcLive(){const t=SXM&&SXM.tab;if(t==='hands'){const live=[...BC.chord],c=BC.show,want=live.length?[]:(c?bDotsOf(c):[]);const kb=$('#bcKb');if(kb){kb.innerHTML=kbSVG({want,down:[...BC.keys,...live]});kbHook(kb)}
   const cell=$('#bcCell');if(cell)cell.innerHTML=cellC(live.length?live:want,{size:84});const made=live.length?bLetterOf(live):c;const b=$('#bcBig');if(b)b.textContent=made?made.toUpperCase():live.length?'?':'?';const sy=$('#bcSay');if(sy)sy.innerHTML=live.length?(made?bcSayFor(made):'That shape is not a letter yet. Dots '+live.sort().join(' ')):c?bcSayFor(c):'Press SHOW ME, or put your fingers on the keys and try.'}
  if(t==='class')bcClassLive()}
@@ -2374,28 +2408,31 @@ function bcNewLine(){const lv=BC.lv,C=BCLS[lv],all=bcLetters(lv),nw=C.L||'';cons
  const words=C.W.filter(w=>[...w].every(ch=>all.includes(ch)));while(parts.join(' ').length<26&&words.length)parts.push(words.splice(Math.random()*words.length|0,1)[0]);
  let line=parts.join(' ');if(line.length>30)line=line.slice(0,30).replace(/\s+\S*$/,'');BC.line=line;BC.i=0;BC.err=0;BC.bad={};BC.t0=0;BC.res='';BC.chord=new Set();BC.keys=new Set()}
 function bcClassUI(B){const x=S.sx.b,lv=BC.lv;
+ if(BC.tab==='type'){btTop(B)}else{
  const top=el('div',{class:'row',style:'gap:4px;flex-wrap:nowrap'});BCLS.forEach((c,i)=>top.append(bt(String(i+1),()=>{BC.lv=i;bcNewLine();sxDraw()},(i===lv?'sel ':'')+(i<x.cls?'gold':''))));
- top.append(el('span',{class:'mtitle',style:'margin-left:6px;white-space:nowrap'},`Lesson ${lv+1}: ${BCLS[lv].n} · ${BCLS[lv].sub}`));B.append(top);
+ top.append(el('span',{class:'mtitle',style:'margin-left:6px;white-space:nowrap'},`Lesson ${lv+1}: ${BCLS[lv].n} · ${BCLS[lv].sub}`));B.append(top)}
  const strip=el('div',{class:'bcstrip',id:'bcStrip'});B.append(strip);
  const low=el('div',{class:'mwrap',style:'gap:10px;align-items:center'});const L=el('div',{style:'display:flex;flex-direction:column;align-items:center;gap:2px;min-width:150px'});L.append(el('div',{class:'mbig',id:'bcBig',style:'font-size:56px'}),el('div',{id:'bcCell'}));
  const M=el('div',{style:'display:flex;flex-direction:column;align-items:center;gap:4px;flex:1'});M.append(el('div',{id:'bcKb'}),el('div',{class:'mres',id:'bcSay',style:'min-height:22px'}));low.append(L,M);B.append(low);
- const r=el('div',{class:'row',style:'gap:5px'});r.append(bt('DOTS UNDER LETTERS: '+(x.cd?'ON':'OFF'),()=>{x.cd^=1;store();sxDraw()},x.cd?'sel':''),bt('KEY HINTS: '+(x.ck?'ON':'OFF'),()=>{x.ck^=1;store();sxDraw()},x.ck?'sel':''),bt('NEW LINE',()=>{bcNewLine();sxDraw()}),bt('SEND (ENTER)',()=>bcSend(),'gold'));B.append(r);
+ if(BC.tab==='type'){bcClassLive();return}
+ const r=el('div',{class:'row',style:'gap:5px'});r.append(bt('DOTS UNDER LETTERS: '+(x.cd?'ON':'OFF'),()=>{x.cd^=1;store();sxDraw()},x.cd?'sel':''),bt('KEY HINTS: '+(x.ck?'ON':'OFF'),()=>{x.ck^=1;store();sxDraw()},x.ck?'sel':''),bt('NEW LINE',()=>{BC.tab==='type'?btNewLine():bcNewLine();sxDraw()}),bt('SEND (ENTER)',()=>bcSend(),'gold'));B.append(r);
  B.append(el('div',{class:'mtitle'},'Keys on, dots on to learn. Turn the hints off as you get it. Pros turn both off.'));bcClassLive()}
-function bcClassLive(){const x=S.sx.b,S2=$('#bcStrip');if(!S2)return;S2.innerHTML='';[...BC.line].forEach((ch,i)=>{const d=el('div',{class:'bcbox'+(i===BC.i&&!BC.res?' cur':'')+(i<BC.i?(BC.bad[i]?' bad':' ok'):'')});d.innerHTML=`<b>${ch===' '?'␣':ch.toUpperCase()}</b>`+(x.cd||i<BC.i?(ch===' '?'<i class="sp">space</i>':cellC(bDotsOf(ch),{size:24,nums:false})):'');S2.append(d)});
- const c=BC.res?null:BC.line[BC.i],want=c?bDotsOf(c):[],live=[...BC.chord];const b=$('#bcBig');if(b)b.textContent=BC.res?'✓':c===' '?'␣':c?c.toUpperCase():'';
+function bcClassLive(){const x=S.sx.b,S2=$('#bcStrip');if(!S2)return;S2.innerHTML='';[...BC.line].forEach((ch,i)=>{const d=el('div',{class:'bcbox'+(i===BC.i&&!BC.res?' cur':'')+(i<BC.i?(BC.bad[i]?' bad':' ok'):'')});d.innerHTML=`<b>${ch===' '?'␣':ch==='#'?'#':ch.toUpperCase()}</b>`+(x.cd||i<BC.i?(ch===' '?'<i class="sp">space</i>':cellC(bDotsOf(ch),{size:24,nums:false})):'');S2.append(d)});
+ const c=BC.res?null:BC.line[BC.i],want=c?bDotsOf(c):[],live=[...BC.chord];const b=$('#bcBig');if(b)b.textContent=BC.res?'✓':c===' '?'␣':c==='#'?'#':c?c.toUpperCase():'';
  const cell=$('#bcCell');if(cell)cell.innerHTML=x.cd?cellC(live.length?live:want,{size:60,lit:live.length?want:[]}):cellC(live,{size:60});
  const kb=$('#bcKb');if(kb){kb.innerHTML=kbSVG({want:x.ck?want:[],down:[...BC.keys,...live],hands:true,w:470});kbHook(kb)}
  const sy=$('#bcSay');if(sy)sy.innerHTML=BC.res?BC.res:c===' '?'Thumb on SPACE: a blank cell.':c&&x.ck?bcSayFor(c):c?'Make the letter, then lift your fingers.':''}
 function bcKey(e){if(e.code==='Escape')return false;const n=SIXK[e.code];if(n){if(!e.repeat){BC.keys.add(n);BC.chord.add(n);FX.key();bcLive()}return true}
- if(e.code==='Space'){if(SXM.tab==='class'&&!e.repeat)bcCommit([],true);return true}
- if(e.code==='Enter'){if(SXM.tab==='class'){if(BC.res){bcNewLine();sxDraw()}else bcSend()}return true}if(e.code==='Backspace'){BC.chord.clear();bcLive();return true}return false}
-function bcUp(e){const n=SIXK[e.code];if(!n)return;BC.keys.delete(n);if(!BC.keys.size&&BC.chord.size){if(SXM.tab==='class')bcSend();else{bcLive();const made=bLetterOf([...BC.chord]);if(made)FX.ok();BC.show=null;setTimeout(()=>{if(!BC.keys.size){BC.chord.clear();BC.show=made||null;bcLive()}},700)}}else bcLive()}
-function bcSend(){if(SXM.tab!=='class'||BC.res)return;const d=[...BC.chord];if(!d.length)return;bcCommit(d,false)}
+ if(e.code==='Space'){if(bTyping()&&!e.repeat)bcCommit([],true);return true}
+ if(e.code==='Enter'){if(bTyping()){if(BC.res){BC.tab==='type'?btNewLine():bcNewLine();sxDraw()}else bcSend()}return true}if(e.code==='Backspace'){BC.chord.clear();bcLive();return true}return false}
+function bcUp(e){const n=SIXK[e.code];if(!n)return;BC.keys.delete(n);if(!BC.keys.size&&BC.chord.size){if(bTyping())bcSend();else{bcLive();const made=bLetterOf([...BC.chord]);if(made)FX.ok();BC.show=null;setTimeout(()=>{if(!BC.keys.size){BC.chord.clear();BC.show=made||null;bcLive()}},700)}}else bcLive()}
+function bcSend(){if(!bTyping()||BC.res)return;const d=[...BC.chord];if(!d.length)return;bcCommit(d,false)}
 function bcCommit(d,space){const c=BC.line[BC.i];if(c==null||BC.res)return;if(!BC.t0)BC.t0=performance.now();BC.chord.clear();BC.keys.clear();
  const ok=space?c===' ':(c!==' '&&[...d].sort().join()===bDotsOf(c).slice().sort().join());
  if(ok){FX.ok();BC.i++;if(BC.i>=BC.line.length)bcDone()}else{FX.bad();BC.err++;BC.bad[BC.i]=1;const got=space?'space':bLetterOf(d);const sy=$('#bcSay');bcClassLive();if(sy)sy.innerHTML=`That was ${got?(got==='space'?'a space':got.toUpperCase()+' (dots '+[...d].sort().join(' ')+')'):'dots '+[...d].sort().join(' ')}. `+(c===' '?'This one is SPACE.':bcSayFor(c));return}
  bcClassLive()}
-function bcDone(){const x=S.sx.b,cells=BC.line.length,acc=Math.max(0,Math.round(100*cells/(cells+BC.err))),min=(performance.now()-BC.t0)/60000,cpm=Math.round(cells/Math.max(min,.05));const pass=acc>=90;
+function bcDone(){const x=S.sx.b,cells=BC.line.length,acc=Math.max(0,Math.round(100*cells/(cells+BC.err))),min=(performance.now()-BC.t0)/60000,cpm=Math.round(cells/Math.max(min,.05));
+ if(BC.tab==='type'){const good=acc>=90;if(good){FX.ding();if(cpm>(x.tBest||0))x.tBest=cpm;x.six=(x.six||0)+cells;store();sxSay('goodcopy')}else FX.bad();BC.res=`${good?'GOOD':'Keep at it'} · ${acc}% · ${cpm} cells a minute${x.tBest?' · best '+x.tBest:''} · ENTER for the next line`;bcClassLive();return}const pass=acc>=90;
  if(pass){FX.ding();if(BC.lv+1>x.cls){x.cls=BC.lv+1;bigMsg('LESSON '+(BC.lv+1)+' PASSED',BCLS[BC.lv].n,1.4)}x.six=(x.six||0)+cells;if(x.g1<26){const need='abcdefghijklmnopqrstuvwxyz'.indexOf((BCLS[Math.min(BC.lv,5)].L||'z').slice(-1))+1;if(need>x.g1)x.g1=Math.min(26,need)}store()}else FX.bad();
  BC.res=`${acc}% · ${cpm} cells a minute · ${pass?'PASSED. ENTER for a new line.':'90% passes. ENTER to try a new line.'}`;bcClassLive()}
 /* ===== CHART: every letter, its dots and its keys ===== */
@@ -2414,18 +2451,18 @@ SXMODES.hand={title:'HAND LETTERS',tabs:[['learn','LEARN'],['read','READ IT'],['
  render(B){const t=this.tab;if(t==='camera')camUI(B);else if(t==='name')hNameUI(B);else hUI(B)},
  key(e){const t=this.tab;if(t==='name')return false;if(t==='camera')return camKey(e);return hKey(e)}};
 const hSet=()=>HORD.slice(0,Math.max(5,S.sx.h.n));
-function hNext(){const t=SXM.tab;HX.typed='';HX.fb='';HX.phase='wait';clearInterval(HX.iv);if(t==='words'){const s=hSet();let ok=HWORDS.filter(w=>[...w].every(c=>s.includes(c)));if(ok.length<6)ok=HWORDS.slice();HX.recent=HX.recent||[];const fresh=ok.filter(w=>!HX.recent.includes(w));HX.word=pick(fresh.length?fresh:ok);HX.recent.push(HX.word);if(HX.recent.length>Math.min(8,ok.length-1))HX.recent.shift();HX.i=0;HX.iv=setInterval(()=>{HX.i=(HX.i+1)%(HX.word.length+2);hShowI()},900)}else{const s=hSet();let c;do c=Math.random()<.35?s[s.length-1]:pick(s);while(s.length>2&&c===HX.c);HX.c=c;if(t==='learn'&&(c==='J'||c==='Z'))sxSay('jz')}}
+function hNext(){const t=SXM.tab;HX.typed='';HX.fb='';HX.phase='wait';clearInterval(HX.iv);if(t==='words'){hwNext()}else{const s=hSet();let c;do c=Math.random()<.35?s[s.length-1]:pick(s);while(s.length>2&&c===HX.c);HX.c=c;if(t==='learn'&&(c==='J'||c==='Z'))sxSay('jz')}}
 function hShowI(){const b=$('#hPic');if(!b)return;const c=HX.word[HX.i];b.innerHTML=c?himg(c):'<div class="mtitle" style="padding-top:60px">…</div>';const L=$('#hIdx');if(L)L.textContent=HX.i<HX.word.length?`letter ${HX.i+1} of ${HX.word.length}`:'again'}
-function hUI(B){const t=SXM.tab,x=S.sx.h;const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});const pic=el('div',{class:'hpic',id:'hPic'});L.append(pic);
+function hUI(B){const t=SXM.tab,x=S.sx.h;if(t==='words')B.append(dPicker('hand',x,()=>{clearInterval(HX.iv);HX.q=[];hNext();sxDraw()},{noNums:1,extra:[bt('REPLAY (SPACE)',()=>hwReplay())]}));const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});const pic=el('div',{class:'hpic',id:'hPic'});L.append(pic);
  if(t==='words'){pic.innerHTML=himg(HX.word[0]);L.append(el('div',{class:'mvoice',id:'hIdx'},'letter 1 of '+HX.word.length))}else pic.innerHTML=himg(HX.c);
  const R=el('div',{class:'mright'});
  if(t==='learn'){R.append(el('div',{class:'mtitle'},'Watch the hand, then make the letter with yours.'),el('div',{class:'mbig'},HX.c),el('div',{class:'mvoice'},HX.c==='J'||HX.c==='Z'?'J and Z move. Draw them in the air.':'Make it, hold it, then press GOT IT (ENTER).'));const r=el('div',{class:'row'});r.append(bt('GOT IT (ENTER)',()=>hGot(1),'gold'),bt('TRY AGAIN',()=>hGot(0)));R.append(r)}
- else{R.append(el('div',{class:'mtitle'},t==='words'?'Read the fingerspelled word. Type it, then ENTER.':'What letter is this hand making? Type it.'),el('div',{class:'mbig',id:'hTyped',style:'font-size:40px'},hesc(HX.typed)||'?'),el('div',{class:'mres',id:'hFb'},HX.fb||''))}
+ else{R.append(el('div',{class:'mtitle'},t==='words'?(HX.line&&HX.line.includes(' ')&&dPrefs(x).src!=='words'&&dPrefs(x).src!=='letters'?`Word ${HX.wi} of ${HX.line.split(' ').length}: `:'')+'Read the fingerspelled word. Type it. SPACE shows it again.':'What letter is this hand making? Type it.'),el('div',{class:'mbig',id:'hTyped',style:'font-size:40px'},hesc(HX.typed)||'?'),el('div',{class:'mres',id:'hFb'},HX.fb||''))}
  R.append(el('div',{class:'mtitle'},`${Math.max(5,x.n)} of 26 letters · ${x.w} words read`));const ch=el('div',{class:'chips'});HORD.forEach((c,i)=>ch.append(el('span',{class:'chip'+(i<Math.max(5,x.n)?' have':'')},c)));R.append(ch);
  R.append(bt('LEFT HAND: '+(x.mir?'ON':'OFF'),()=>{x.mir^=1;store();if(x.mir)sxSay('yourway');sxDraw()}));W.append(L,R);B.append(W)}
 function hGot(ok){const x=S.sx.h;if(ok){FX.ok();x.hist=x.hist||[];sxLog(x.hist,1,8);if(x.hist.length>=8&&Math.max(5,x.n)<26){x.n=Math.max(5,x.n)+1;x.hist=[];FX.ding();bigMsg('NEW LETTER',HORD[x.n-1],1.2)}if(Math.random()<.3)sxSay('gotit')}else{FX.click();sxSay('again2')}store();hNext();sxDraw()}
 function hKey(e){if(e.code==='Escape')return false;const t=SXM.tab;if(t==='learn'){if(e.code==='Enter'){hGot(1);return true}return false}if(HX.phase!=='wait')return true;
- if(t==='words'){if(e.code==='Backspace')HX.typed=HX.typed.slice(0,-1);else if(e.code==='Enter'){hCheck(HX.typed===HX.word,HX.word);return true}else{const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;HX.typed+=k;FX.key()}const T=$('#hTyped');if(T)T.textContent=HX.typed||'?';return true}
+ if(t==='words'){if(e.code==='Space'){hwReplay();return true}if(e.code==='Backspace')HX.typed=HX.typed.slice(0,-1);else if(e.code==='Enter'){hCheck(HX.typed===HX.word,HX.word);return true}else{const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;HX.typed+=k;FX.key();if(HX.typed===HX.word){hCheck(true,HX.word);return true}}const T=$('#hTyped');if(T)T.textContent=HX.typed||'?';return true}
  const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;HX.typed=k;hCheck(k===HX.c,HX.c);return true}
 function hCheck(ok,ans){const x=S.sx.h;HX.phase='fb';clearInterval(HX.iv);x.hist=x.hist||[];const a=sxLog(x.hist,ok,12);if(ok){FX.ok();HX.fb='Got it. '+ans;if(SXM.tab==='words'){x.w++;sxSay('gotit')}}else{FX.bad();HX.fb='That was '+ans+'.';sxSay('again2')}
  if(SXM.tab!=='words'&&x.hist.length>=12&&a>=.9&&Math.max(5,x.n)<26){x.n=Math.max(5,x.n)+1;x.hist=[];FX.ding();bigMsg('NEW LETTER',HORD[x.n-1],1.2)}store();sxDraw();HX.tm=setTimeout(()=>{hNext();sxDraw()},ok?900:1800)}
@@ -2482,6 +2519,88 @@ function sgDraw(c,s,t){const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.
  const arm=(side,A,front)=>{const sx=front?cx+side*50:cx,sy=sh+4,a1=A.s*Math.PI/180,a2=(A.s+A.e)*Math.PI/180,k=front?side:1;const ex=sx+k*Math.sin(a1)*72,ey=sy+Math.cos(a1)*72,hx=ex+k*Math.sin(a2)*64,hy=ey+Math.cos(a2)*64;
   x.strokeStyle=uni;x.lineWidth=26;x.beginPath();x.moveTo(sx,sy);x.lineTo(ex,ey);x.lineTo(hx,hy);x.stroke();x.fillStyle=sk;x.beginPath();x.arc(hx,hy,P.fist?15:17,0,TAU);x.fill();if(P.palm&&!P.fist){x.strokeStyle=sk;x.lineWidth=7;const ang=Math.atan2(hy-ey,hx-ex);for(let q=-2;q<=2;q++){const g=ang+q*.18;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx+Math.cos(g)*26,hy+Math.sin(g)*26);x.stroke()}}};
  if(s.side){arm(1,{s:10,e:10},false);arm(1,P.R,false);x.fillStyle=ol;x.font='bold 24px Nunito,sans-serif';x.textAlign='left';x.fillText('side view · facing →',14,30)}else{arm(-1,P.Lf||{s:12,e:8},true);arm(1,P.R,true);x.fillStyle=ol;x.font='bold 24px Nunito,sans-serif';x.textAlign='left';x.fillText('facing you',14,30)}}
+
+/* ---------- SPECIAL TYPING PRACTICE (Dec 17, 2026): type real text in Morse, braille and hand letters.
+   WHAT: letters, words, sentences, story, wacky story, numbers.  SPEED: easy, slow, normal, fast.
+   Capital signs come later; numbers use the number sign in braille. ---------- */
+const DSRC=[['letters','LETTERS'],['words','WORDS'],['sent','SENTENCES'],['story','STORY'],['wacky','WACKY STORY'],['nums','NUMBERS']];
+const DLV=[['easy','EASY'],['slow','SLOW'],['normal','NORMAL'],['fast','FAST']];
+const dClean=s=>String(s).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+let DWORDS=null;
+function dWords(){if(!DWORDS){const set=new Set();[...MWORDS,...ARMY,...HWORDS].forEach(w=>{w=dClean(w);if(/^[a-z]{2,9}$/.test(w))set.add(w)});DWORDS=[...set]}return DWORDS}
+const DNUMS=['route 3','hill 409','squad 2','10th mountain','pine camp 1908','camp drum 1951','fort drum 1974','0600 formation','911','24 7','1 2 3 4','5 by 5','grid 1234 5678','2 klicks','100 meters','3 rounds'];
+function dPrefs(x){if(!x.dr||typeof x.dr!=='object')x.dr={src:'words',lv:'easy',sp:0,wt:0};return x.dr}
+const DQ={};
+function dReset(mode){DQ[mode]=[]}
+function dFill(mode,x,letters){const d=dPrefs(x),q=DQ[mode]=DQ[mode]||[],R=Math.random,ri=(a,b)=>a+(R()*(b-a+1)|0);
+ const L=(letters||'abcdefghijklmnopqrstuvwxyz').toLowerCase();
+ if(d.src==='letters'){for(let g=0;g<8;g++){let s='';const n=mode==='hand'?ri(1,3):ri(2,5);for(let i=0;i<n;i++)s+=L[R()*L.length|0];q.push(s)}}
+ else if(d.src==='words'){const W=dWords();for(let i=0;i<10;i++)q.push(W[R()*W.length|0])}
+ else if(d.src==='sent'){const P=SENT.concat(SAFETY);q.push(...dClean(P[R()*P.length|0]).split(' '))}
+ else if(d.src==='story'){const P=FACTS.concat(SAFETY);d.sp=(d.sp||0)%P.length;q.push(...dClean(P[d.sp]).split(' '));d.sp++;store()}
+ else if(d.src==='wacky'){d.wt=Math.min(5,(d.wt||0)+1);q.push(...dClean(wackLine('story',3,R,d.wt)).split(' '))}
+ else if(d.src==='nums'){for(let i=0;i<6;i++){if(R()<.55){let s='';const n=ri(1,4);for(let k=0;k<n;k++)s+=ri(0,9);q.push(s)}else q.push(...dClean(DNUMS[R()*DNUMS.length|0]).split(' '))}}
+ if(!q.length)q.push('hooah')}
+/* next line of practice text, up to cap letters, whole words, story keeps going line to line */
+function dLine(mode,x,cap,letters){const q=DQ[mode]=DQ[mode]||[];if(!q.length)dFill(mode,x,letters);const out=[];let len=0;
+ while(true){if(!q.length){if(out.length)break;dFill(mode,x,letters)}const w=q[0];const add=(out.length?1:0)+w.length;if(out.length&&len+add>cap)break;out.push(w.slice(0,cap));len+=add;q.shift();if(len>=cap)break}
+ return out.join(' ')}
+/* the two picker rows: WHAT and SPEED */
+function dPicker(mode,x,onChange,opt={}){const d=dPrefs(x),box=el('div',{class:'dpick'});
+ const r1=el('div',{class:'row'});r1.append(el('span',{class:'dlab'},'TYPE:'));DSRC.forEach(([k,n])=>{if(opt.noNums&&k==='nums')return;r1.append(bt(n,()=>{d.src=k;dReset(mode);store();onChange('src')},d.src===k?'sel':''))});
+ const r2=el('div',{class:'row'});r2.append(el('span',{class:'dlab'},'SPEED:'));DLV.forEach(([k,n])=>r2.append(bt(n,()=>{d.lv=k;dReset(mode);store();onChange('lv')},d.lv===k?'sel':'')));
+ if(opt.extra)opt.extra.forEach(b=>r2.append(b));box.append(r1,r2);return box}
+
+/* ===== MORSE: SEND real text with the key ===== */
+const MPU={easy:.24,slow:.15,normal:.092,fast:.06};// dit length (s) for about 5, 8, 13 and 20 WPM
+const MPW={easy:5,slow:8,normal:13,fast:20};
+function mpHints(){const d=dPrefs(S.sx.m);if(d.hint==null)d.hint=d.lv==='easy'||d.lv==='slow';return d.hint}
+function mpNew(){const x=S.sx.m,d=dPrefs(x);clearTimeout(ML.tm3);const letters=mSet().join('');
+ ML.line=dLine('morse',x,d.lv==='fast'?30:d.lv==='normal'?26:20,letters);ML.i=0;ML.cur='';ML.bad={};ML.err=0;ML.t0=0;ML.res='';ML.msg='';ML.down=0;ML.u=MPU[d.lv]||.15;ML.els='';mpSkip()}
+function mpSkip(){while(ML.line[ML.i]===' ')ML.i++}
+function mpUI(B){const x=S.sx.m,d=dPrefs(x);if(ML.line==null)mpNew();const H=mpHints();
+ B.append(dPicker('morse',x,k=>{if(k==='lv'){d.hint=null}mpNew();sxDraw()},{extra:[bt('HINTS: '+(H?'ON':'OFF'),()=>{d.hint=!H;store();sxDraw()},H?'sel':''),bt('NEW LINE',()=>{mpNew();sxDraw()})]}));
+ const strip=el('div',{class:'bcstrip',id:'mpStrip'});B.append(strip);
+ const W=el('div',{class:'mwrap',style:'align-items:center'});const left=el('div',{class:'mleft2',style:'min-width:250px'});
+ left.append(el('div',{class:'mbig',id:'mpBig',style:'font-size:54px;line-height:1'}),el('div',{class:'mvoice',id:'mpVoice',style:'min-height:22px'}));
+ const key=el('button',{class:'mkey',id:'mKey',style:'height:70px'},'KEY');const dn=ev=>{ev.preventDefault();mpDown()},up=ev=>{ev.preventDefault();mpUp()};key.addEventListener('pointerdown',dn);key.addEventListener('pointerup',up);key.addEventListener('pointerleave',up);key.addEventListener('pointercancel',up);left.append(key);
+ const right=el('div',{class:'mright'});right.append(el('div',{class:'mtitle'},'YOUR KEY'),el('div',{class:'mlive',id:'mEls',style:'min-height:28px;font-size:26px'}),el('div',{class:'mres',id:'mpMsg',style:'min-height:44px'}),
+  el('div',{class:'mtitle'},`Hold SPACE for each dit and dah. ${MPW[d.lv]} WPM timing. Spaces between words are free.${x.mpBest?' Best: '+x.mpBest+' WPM.':''}`));
+ W.append(left,right);B.append(W);mpLive()}
+function mpLive(){const S2=$('#mpStrip');if(!S2)return;const H=mpHints();S2.innerHTML='';[...ML.line].forEach((ch,i)=>{const C=ch.toUpperCase();const d=el('div',{class:'bcbox'+(i===ML.i&&!ML.res?' cur':'')+(i<ML.i&&ch!==' '?(ML.bad[i]?' bad':' ok'):'')});
+  d.innerHTML=`<b>${ch===' '?'␣':C}</b>`+(ch===' '?'<i class="sp">space</i>':(H||i<ML.i?`<i class="mcode">${MC[C]?MC[C].replace(/\./g,'·').replace(/-/g,'−'):''}</i>`:''));S2.append(d)});
+ const c=ML.res?'':(ML.line[ML.i]||'').toUpperCase();const b=$('#mpBig');if(b)b.textContent=ML.res?'✓':c;const v=$('#mpVoice');if(v)v.textContent=ML.res?'':c&&H?mVoice(MC[c])+'   '+mDots(MC[c]):c?'':'';
+ const m=$('#mpMsg');if(m)m.innerHTML=ML.res||ML.msg||'';const E=$('#mEls');if(E)E.textContent=ML.cur?ML.cur.replace(/\./g,'·').replace(/-/g,'−'):''}
+function mpKey(e){if(e.code==='Escape')return false;if(e.code==='Space'){if(!e.repeat)mpDown();return true}if(e.code==='Enter'){if(ML.res){mpNew();sxDraw()}return true}if(e.code==='Backspace'){ML.cur='';mpLive();return true}return false}
+function mpKeyUp(e){if(e.code==='Space')mpUp()}
+function mpDown(){if(ML.down||ML.res)return;audioInit();clearTimeout(ML.tm3);ML.down=performance.now();if(!ML.t0)ML.t0=ML.down;sidetoneOn();const k=$('#mKey');k&&k.classList.add('dn')}
+function mpUp(){if(!ML.down)return;const n=performance.now(),dur=(n-ML.down)/1000;ML.down=0;sidetoneOff();const k=$('#mKey');k&&k.classList.remove('dn');
+ const d=dPrefs(S.sx.m),base=MPU[d.lv]||.15,dah=dur>2*ML.u;ML.u=clamp(ML.u*.75+(dah?dur/3:dur)*.25,base*.5,base*2);ML.cur+=dah?'-':'.';
+ const C=(ML.line[ML.i]||'').toUpperCase(),code=MC[C]||'';const gap=Math.max(ML.u*(d.lv==='easy'?5:d.lv==='slow'?4:3),d.lv==='easy'?.9:d.lv==='slow'?.6:.25);
+ if(!code.startsWith(ML.cur)){mpMiss(`You sent ${mDots(ML.cur)}${MREV[ML.cur]?' ('+MREV[ML.cur]+')':''}. ${C} is ${mVoice(code)}.`);return}
+ if(ML.cur===code)ML.tm3=setTimeout(mpOk,gap*1000);else ML.tm3=setTimeout(()=>{if(ML.cur&&ML.cur!==code)mpMiss(`Not done yet. ${C} is ${mVoice(code)}.`)},Math.max(gap*1.8,1.2)*1000);
+ mpLive()}
+function mpMiss(t){FX.bad();ML.err++;ML.bad[ML.i]=1;ML.cur='';ML.msg='<b style="color:#ff6a5a">'+t+'</b> Try that letter again.';mpLive()}
+function mpOk(){FX.key();ML.cur='';ML.msg='';ML.i++;mpSkip();if(ML.i>=ML.line.length)mpDone();else mpLive()}
+function mpDone(){const x=S.sx.m,n=ML.line.replace(/ /g,'').length,acc=Math.max(0,Math.round(100*n/(n+ML.err))),min=Math.max((performance.now()-ML.t0)/60000,.05),wpm=Math.round(ML.line.length/5/min);
+ const good=acc>=90;if(good){FX.ding();if(wpm>(x.mpBest||0)){x.mpBest=wpm;if(wpm>x.keyBest)x.keyBest=wpm}x.mpSent=(x.mpSent||0)+n;store();sxSay('goodcopy')}else{FX.bad();sxSay('sayagain')}
+ ML.res=`${good?'GOOD COPY':'Keep at it'} · ${acc}% · about ${wpm} WPM · ENTER for the next line`;mpLive()}
+
+/* ===== BRAILLE: TYPE IT (uses the class strip and keys) ===== */
+const bTyping=()=>SXM&&SXM===SXMODES.braille&&(SXM.tab==='class'||SXM.tab==='type');
+function btLevel(lv){const x=S.sx.b;x.cd=lv==='easy'||lv==='slow'?1:0;x.ck=lv==='easy'?1:0}
+function btNewLine(){const x=S.sx.b,d=dPrefs(x);BC.line=dLine('braille',x,18).replace(/\d+/g,m=>'#'+m);BC.i=0;BC.err=0;BC.bad={};BC.t0=0;BC.res='';BC.chord=new Set();BC.keys=new Set()}
+function btTop(B){const x=S.sx.b;B.append(dPicker('braille',x,k=>{if(k==='lv')btLevel(dPrefs(x).lv);btNewLine();sxDraw()},{extra:[bt('DOTS: '+(x.cd?'ON':'OFF'),()=>{x.cd^=1;store();sxDraw()},x.cd?'sel':''),bt('KEYS: '+(x.ck?'ON':'OFF'),()=>{x.ck^=1;store();sxDraw()},x.ck?'sel':''),bt('NEW LINE',()=>{btNewLine();sxDraw()})]}))}
+
+/* ===== HAND LETTERS: WORDS with speeds, sentences and stories ===== */
+const HSPD={easy:1400,slow:1000,normal:650,fast:400};
+function hwNext(){const x=S.sx.h,d=dPrefs(x);if(d.src==='nums'){d.src='words';dReset('hand')}
+ if(!HX.q||!HX.q.length){const letters=hSet().join('');HX.line=dLine('hand',x,d.src==='sent'||d.src==='story'||d.src==='wacky'?60:30,letters).replace(/[^a-z ]/g,'').trim()||'hooah';HX.q=HX.line.split(' ');HX.wi=0}
+ HX.word=HX.q.shift().toUpperCase().replace(/[^A-Z]/g,'')||'GO';HX.wi=(HX.wi||0)+1;HX.i=0;HX.loops=0;
+ const ms=HSPD[d.lv]||1000,once=d.lv==='normal'||d.lv==='fast';
+ HX.iv=setInterval(()=>{if(HX.i===HX.word.length+1&&once){HX.loops++;if(HX.loops>=1){HX.i=HX.word.length;hShowI();return}}HX.i=(HX.i+1)%(HX.word.length+2);hShowI()},ms)}
+function hwReplay(){const d=dPrefs(S.sx.h);clearInterval(HX.iv);HX.i=0;HX.loops=0;hShowI();const ms=HSPD[d.lv]||1000,once=d.lv==='normal'||d.lv==='fast';
+ HX.iv=setInterval(()=>{if(once&&HX.i>=HX.word.length){HX.i=HX.word.length;hShowI();clearInterval(HX.iv);return}HX.i=(HX.i+1)%(HX.word.length+2);hShowI()},ms)}
 
 
 /* ---------- keyboard routing ---------- */

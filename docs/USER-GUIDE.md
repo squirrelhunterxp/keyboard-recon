@@ -238,3 +238,24 @@ In Chrome or Edge, use **Install** in the address bar (Edge may call it "Add to 
 Created by · Lead & Creative Designer: **Squirrel Hunter XP** ([YouTube @SquirrelHunterXP](https://www.youtube.com/@SquirrelHunterXP)) · Built with **Claude AI** (Anthropic).
 The Sackets Harbor footprint, found by Snail Hunter OG. Music and voices made by Squirrel Hunter XP with Suno.
 In honor of the 10th Mountain Division (Light Infantry) and Fort Drum. Climb to Glory.
+
+## New in v1.3 (Dec 17, 2026)
+
+### Extra Training (Normal Typing)
+Corrective training. Pick **how long** (10, 15, 30, 45 minutes or 1 hour) and **what to type**:
+- **EASY**: short plain sentences and Army words.
+- **STORY**: Fort Drum facts, trail rules and sayings, one after another.
+- **LOT NUMBERS**: a supply story full of lot numbers, plus straight lot number lines.
+- **WACKADOODLE**: the story goes off the rails, and gets wackier the longer you go.
+- **MIX IT UP**: all of the above, shuffled.
+
+The text never runs out. The clock starts on your first key. Esc or QUIT stops early and still counts your time. Your total extra training time is kept on the Extra Training screen.
+
+### Type real text in Morse, braille and hand letters
+Each one now has a **TYPE** row (LETTERS, WORDS, SENTENCES, STORY, WACKY STORY, NUMBERS) and a **SPEED** row (EASY, SLOW, NORMAL, FAST).
+- **Morse → SEND**: send the line with the key (hold SPACE). EASY is about 5 WPM with the code under every letter; FAST is about 20 WPM. HINTS turns the code on or off. A wrong letter tells you what you sent and what it should be.
+- **Braille → TYPE IT**: type the line on F D S / J K L. Numbers get the number sign (dots 3 4 5 6) in front, then A to J. EASY shows dots and keys, SLOW shows dots, NORMAL and FAST show nothing.
+- **Hand letters → WORDS**: read fingerspelled words, sentences and stories one word at a time. EASY flips slowly and keeps repeating; NORMAL and FAST show the word once. SPACE shows it again. Numbers are not in hand letters yet.
+
+### VOICE ON/OFF button
+On the typing screen, Wackadoodles, the pause screen and every Special Typing screen. Turns off the computer voice and talking; music and sound effects stay on. Wackadoodles reads words exactly as written on purpose.
