@@ -196,7 +196,15 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
 /* Dec 17: braille class */
 .bcstrip{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:770px}
 .bcbox{width:38px;min-height:56px;border:2px solid var(--ink);border-radius:8px;background:var(--well);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:2px 0;color:var(--cardInk)}
-.bcbox b{font-family:var(--mono);font-size:17px;line-height:1.1}.dpick{display:flex;flex-direction:column;gap:3px;width:100%;align-items:center}.dpick .row{gap:4px;flex-wrap:nowrap}.dpick .btn{min-height:26px;font-size:10.5px;padding:1px 7px;min-width:0;white-space:nowrap}.dlab{font-family:var(--st);font-size:11px;width:52px;text-align:right}
+.bcbox b{font-family:var(--mono);font-size:17px;line-height:1.1}.brbox{border:6px solid transparent;border-radius:16px;padding:6px 10px;transition:border-color .15s}.brbox.ok{border-color:#2fb52f;background:rgba(47,181,47,.13);box-shadow:0 0 0 5px rgba(47,181,47,.3)}.brbox.bad{border-color:#e0281c;background:rgba(224,40,28,.1);box-shadow:0 0 0 5px rgba(224,40,28,.28)}
+.brtyped{display:flex;flex-direction:column;align-items:center;min-width:150px;border-color:#9a9078;border-style:dashed}.brtyped.ok,.brtyped.bad{border-style:solid}
+.brverdict{font-family:var(--st);font-size:30px;padding:2px 14px;border-radius:10px;color:#fff}.brverdict.ok{background:#2fb52f}.brverdict.bad{background:#e0281c}
+.brline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:1000px;margin:8px 0}.brc{display:flex;flex-direction:column;align-items:center;border:5px solid #b9ae92;border-radius:12px;padding:6px 4px 2px;min-width:62px;background:#fbf6e6}.brc b{font-family:var(--st);font-size:22px;min-height:28px}.brc.cur{border-color:#ffbe2e;box-shadow:0 0 0 5px rgba(255,190,46,.45)}.brc.ok{border-color:#2fb52f;background:rgba(47,181,47,.13)}.brc.bad{border-color:#e0281c;background:rgba(224,40,28,.1)}.brc.sp{min-width:44px}.brsp{height:60px;display:flex;align-items:center;font-size:11px;color:#8a8170}
+.brnext{display:flex;gap:4px;align-items:center;opacity:.45;flex-wrap:wrap;justify-content:center}.brnext span{font-family:var(--st);font-size:11px;margin-right:8px}.brnext i.gap{width:14px}
+.mrline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:1100px;margin:6px 0}.mrc{display:flex;flex-direction:column;align-items:center;justify-content:space-between;border:5px solid #b9ae92;border-radius:12px;padding:6px 6px 2px;min-width:58px;min-height:96px;background:#fbf6e6}.mrc .code{font-family:var(--mono);font-size:30px;font-weight:900;letter-spacing:-1px;line-height:1.1;white-space:nowrap}.mrc b{font-family:var(--st);font-size:22px;min-height:28px}.mrc.cur{border-color:#ffbe2e;box-shadow:0 0 0 5px rgba(255,190,46,.45)}.mrc.ok{border-color:#2fb52f;background:rgba(47,181,47,.13)}.mrc.bad{border-color:#e0281c;background:rgba(224,40,28,.1)}.mrc.sp{min-width:30px;border-style:dashed}
+.mrnext{opacity:.45;font-family:var(--mono);font-size:15px;font-weight:900;text-align:center}.mrnext span{font-family:var(--st);font-size:11px;margin-right:6px}
+#sxT{font-size:18px !important}
+.dpick{display:flex;flex-direction:column;gap:3px;width:100%;align-items:center}.dpick .row{gap:4px;flex-wrap:nowrap}.dpick .btn{min-height:26px;font-size:10.5px;padding:1px 7px;min-width:0;white-space:nowrap}.dlab{font-family:var(--st);font-size:11px;width:52px;text-align:right}
 .bcbox i.mcode{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:-1px;margin-top:4px;white-space:nowrap}
 .bcbox .sp{font-size:9px;font-style:normal;margin-top:8px;opacity:.7}
 .bcbox.cur{outline:3px solid #ffbe2e;background:rgba(255,190,46,.22)}.bcbox.ok{opacity:.55}.bcbox.bad{border-color:#ff4a3d;background:rgba(255,74,61,.18);opacity:.8}
@@ -2085,11 +2093,11 @@ function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let 
 const keyCh=e=>{if(e.ctrlKey||e.metaKey||e.altKey||!e.key||e.key.length!==1)return'';return e.key.toUpperCase()};
 /* ---------- the mode ---------- */
 const ML={};// live state of the Morse screen
-SXMODES.morse={title:'MORSE CODE',tabs:[['learn','SCHOOL'],['chart','CHART'],['lights','LIGHTS OUT'],['ladder','LADDER'],['copy','COPY BEHIND'],['send','SEND']],
+SXMODES.morse={title:'MORSE CODE',tabs:[['learn','SCHOOL'],['chart','CHART'],['lights','LIGHTS OUT'],['ladder','LADDER'],['copy','COPY BEHIND'],['read','READ'],['send','SEND']],
  open(){Object.keys(ML).forEach(k=>delete ML[k]);ML.phase='idle';if(this.tab==='ladder'&&!S.sx.m.cbIntro){S.sx.m.cbIntro=1;store();sxSay('copybehind')}if(this.tab==='send'&&!S.sx.m.keyIntro){S.sx.m.keyIntro=1;store();sxSay('key')}if(this.tab==='lights')sxSay('lights')},
  stop(){mStop();clearTimeout(ML.tm);clearTimeout(ML.tm2);clearTimeout(ML.tm3);try{sidetoneOff()}catch(_){}ML.phase='idle'},
- render(B){const t=this.tab;if(t==='chart')mChartUI(B);else if(t==='learn'||t==='lights')mLearnUI(B);else if(t==='ladder')mLadderUI(B);else if(t==='copy')mCopyUI(B);else mpUI(B)},
- key(e){const t=this.tab;if(t==='chart')return false;if(t==='learn'||t==='lights')return mLearnKey(e);if(t==='ladder'||t==='copy')return mCopyKey(e);return mpKey(e)},
+ render(B){const t=this.tab;if(t==='chart')mChartUI(B);else if(t==='learn'||t==='lights')mLearnUI(B);else if(t==='ladder')mLadderUI(B);else if(t==='copy')mCopyUI(B);else if(t==='read')mrUI(B);else mpUI(B)},
+ key(e){const t=this.tab;if(t==='chart')return false;if(t==='learn'||t==='lights')return mLearnKey(e);if(t==='ladder'||t==='copy')return mCopyKey(e);if(t==='read')return mrKey(e);return mpKey(e)},
  up(e){if(this.tab==='send')mpKeyUp(e)}};
 /* see-it-too switches */
 function mSeeRow(lightsOut){const x=S.sx.see,R=el('div',{class:'row msee',style:'gap:4px'});const tg=(k,n)=>{const b=bt(n+(x[k]?' ON':' OFF'),()=>{x[k]^=1;store();sxDraw()},x[k]?'sel':'');R.append(b)};if(!lightsOut){tg('snd','SOUND');tg('lt','LIGHT')}tg('dots','DOTS');tg('voice','CODE VOICE');const c=S.sx.see.chart!==0;R.append(bt('CHART '+(c?'ON':'OFF'),()=>{S.sx.see.chart=c?0:1;store();sxDraw()},c?'sel':''));return R}
@@ -2256,26 +2264,32 @@ function cellSVG(dots,{size=64,nums=false,mirror=false,lit=[],click=null,bad=[],
 const BRX={};
 SXMODES.braille={title:'BRAILLE',tabs:[['hands','HANDS'],['class','CLASS'],['type','TYPE IT'],['chart','CHART'],['read','READ'],['g2','GRADE 2'],['slate','SLATE']],
  open(){if(this.tab==='slate'){this.tab='class';sxOpen('slate');return}if(this.tab==='hands'||this.tab==='class'||this.tab==='chart'||this.tab==='type'){bcOpen(this.tab);return}Object.keys(BRX).forEach(k=>delete BRX[k]);BRX.keys=new Set();BRX.chord=new Set();const x=S.sx.b;
-  if(this.tab==='read'){if(!x.intro){x.intro=1;store();sxSay('braille',{late:1,end:()=>sxSay('dots',{late:1,end:()=>sxSay('b-a')})})}else sxSay('feel')}
+  if(this.tab==='read'){if(!x.intro){x.intro=1;store();sxSay('braille',{late:1,end:()=>sxSay('dots',{late:1,end:()=>sxSay('b-a')})})}}
   if(this.tab==='g2')sxSay(x.g1>=26?'grade2':'grade1');bNext()},
  stop(){clearTimeout(BRX.tm);bcStop()},
- render(B){const t=this.tab;if(t==='hands')bcHandsUI(B);else if(t==='class'||t==='type')bcClassUI(B);else if(t==='chart')bcChartUI(B);else bReadUI(B)},
- key(e){const t=this.tab;if(t==='hands'||t==='class'||t==='type')return bcKey(e);if(t==='chart')return false;return bReadKey(e)},up(e){const t=this.tab;if(t==='hands'||t==='class'||t==='type')bcUp(e)}};
+ render(B){const t=this.tab;if(t==='hands')bcHandsUI(B);else if(t==='class'||t==='type')bcClassUI(B);else if(t==='chart')bcChartUI(B);else if(t==='read'&&S.sx.b.rMode==='line')brLineUI(B);else bReadUI(B)},
+ key(e){const t=this.tab;if(t==='hands'||t==='class'||t==='type')return bcKey(e);if(t==='chart')return false;if(t==='read'&&S.sx.b.rMode==='line')return brLineKey(e);return bReadKey(e)},up(e){const t=this.tab;if(t==='hands'||t==='class'||t==='type')bcUp(e)}};
 function bPool(){const t=SXM.tab,x=S.sx.b;if(t==='g2'){const n=Math.max(4,x.g2);return G2W.slice(0,n).map(w=>({ans:w[0],dots:g2dots(w),label:w[0]}))}const L='abcdefghijklmnopqrstuvwxyz'.slice(0,x.g1).split('');return L.map(c=>({ans:c,dots:BRL[c],label:c}))}
 function bNext(){const P=bPool();let q;do q=Math.random()<.35?P[P.length-1]:pick(P);while(P.length>2&&BRX.q&&q.ans===BRX.q.ans);BRX.q=q;BRX.typed='';BRX.fb='';BRX.phase='wait';BRX.chord=new Set();BRX.keys=new Set()}
 function bProg(){const t=SXM.tab,x=S.sx.b;return t==='g2'?`Grade 2 short forms: ${Math.max(4,x.g2)} of ${G2W.length}${x.g1<26?' · finish Grade 1 first for the full set':''}`:`Grade 1 letters: ${x.g1} of 26 · 90% over 15 adds a letter`}
-function bReadUI(B){const q=BRX.q,t=SXM.tab;const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});L.innerHTML=cellSVG(q.dots,{size:110,nums:S.sx.sl.nums});L.append(el('div',{class:'mvoice'},'dots '+q.dots.join('-')));
- const R=el('div',{class:'mright'});R.append(el('div',{class:'mtitle'},t==='g2'?'This cell alone is a whole word. Type the word, then ENTER.':'Feel each cell. Type the letter.'),el('div',{class:'mbig',id:'bTyped',style:'font-size:40px'},hesc(BRX.typed||'')||'?'),el('div',{class:'mres',id:'bFb'},BRX.fb||''),el('div',{class:'mtitle'},bProg()));
+function bReadUI(B){const q=BRX.q,t=SXM.tab;if(t==='read')B.append(brModeRow());const st=BRX.phase==='fb'?(BRX.ok?' ok':' bad'):'';const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2 brbox'+st});L.innerHTML=cellSVG(q.dots,{size:110,nums:S.sx.sl.nums});L.append(el('div',{class:'mvoice'},'dots '+q.dots.join('-')));
+ const R=el('div',{class:'mright'});if(BRX.phase!=='fb')R.append(el('div',{class:'mtitle'},t==='g2'?'This cell alone is a whole word. Type the word, then ENTER.':'Look at the cell. Type the letter. Take your time.'));
+ if(BRX.phase==='fb'){R.append(el('div',{class:'brverdict'+st},BRX.ok?'✓ RIGHT':'✗ NOT QUITE'))}
+ const tb=el('div',{class:'brbox brtyped'+st});tb.append(el('div',{class:'mtitle'},'YOU TYPED'),el('div',{class:'mbig',id:'bTyped',style:'font-size:44px;line-height:1'},hesc((BRX.typed||'').toUpperCase())||'?'));
+ if(BRX.phase==='fb'&&!BRX.ok&&t!=='g2'&&BRL[BRX.typed]){const m=el('div',{style:'margin-top:4px'});m.innerHTML=cellSVG(BRL[BRX.typed],{size:26});tb.append(m,el('div',{class:'mtitle'},'that one is dots '+BRL[BRX.typed].join('-')))}
+ R.append(tb,el('div',{class:'mres',id:'bFb'},BRX.fb||''));
+ if(BRX.phase==='fb')R.append(bt('NEXT ▶ (ENTER or SPACE)',()=>{clearTimeout(BRX.tm);bNext();sxDraw()},'gold'));
+ R.append(el('div',{class:'mtitle'},bProg()));
  const ch=el('div',{class:'chips'});bPool().forEach(p=>ch.append(el('span',{class:'chip have',title:p.label},p.label.length>3?p.label.slice(0,4):p.label)));R.append(ch);
- const r=el('div',{class:'row'});r.append(bt('DOT NUMBERS '+(S.sx.sl.nums?'ON':'OFF'),()=>{S.sx.sl.nums^=1;store();sxDraw()}),bt('SLATE CHECK',()=>sxOpen('slate'),'gold'));R.append(r);W.append(L,R);B.append(W)}
-function bReadKey(e){if(e.code==='Escape')return false;if(BRX.phase!=='wait')return true;const g2=SXM.tab==='g2';
+ const r=el('div',{class:'row'});r.append(bt('AUTO NEXT: '+(S.sx.b.rAuto?'ON':'OFF'),()=>{S.sx.b.rAuto^=1;store();sxDraw()},S.sx.b.rAuto?'sel':''),bt('DOT NUMBERS '+(S.sx.sl.nums?'ON':'OFF'),()=>{S.sx.sl.nums^=1;store();sxDraw()}),bt('SLATE CHECK',()=>sxOpen('slate'),'gold'));r.style.flexWrap='wrap';r.style.justifyContent='center';r.style.marginTop='10px';const LW=el('div',{style:'display:flex;flex-direction:column;align-items:center'});LW.append(L,r);W.append(LW,R);B.append(W)}
+function bReadKey(e){if(e.code==='Escape')return false;if(BRX.phase==='fb'){if(e.code==='Enter'||e.code==='Space'){clearTimeout(BRX.tm);bNext();sxDraw()}return true}if(BRX.phase!=='wait')return true;const g2=SXM.tab==='g2';
  if(g2){if(e.code==='Backspace'){BRX.typed=BRX.typed.slice(0,-1)}else if(e.code==='Enter'){bCheck(BRX.typed.trim().toLowerCase()===BRX.q.ans);return true}else{const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;BRX.typed+=k.toLowerCase();FX.key()}const T=$('#bTyped');if(T)T.textContent=BRX.typed||'?';return true}
  const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;BRX.typed=k.toLowerCase();bCheck(BRX.typed===BRX.q.ans);return true}
 function bCheck(ok){const x=S.sx.b,g2=SXM.tab==='g2'||(SXM.tab==='write'&&BRX.g2);x.hist=x.hist||[];const a=sxLog(x.hist,ok,15);BRX.phase='fb';
- if(ok){FX.ok();BRX.fb='That’s the one. '+BRX.q.label.toUpperCase()+' = dots '+BRX.q.dots.join('-');if(Math.random()<.25)vo(SXV('goodread'))}else{FX.bad();BRX.fb='Not that one. '+BRX.q.label.toUpperCase()+' is dots '+BRX.q.dots.join('-')+'.';vo(SXV('feelagain'))}
+ BRX.ok=ok;if(ok){FX.ok();BRX.fb=BRX.q.label.toUpperCase()+' = dots '+BRX.q.dots.join('-')+'. Nice.'}else{FX.bad();BRX.fb='This cell is '+BRX.q.label.toUpperCase()+' = dots '+BRX.q.dots.join('-')+'.'}
  if(SXM.tab==='write'&&ok)x.six=(x.six||0)+1;
  if(x.hist.length>=15&&a>=.9){if(SXM.tab==='g2'){if(Math.max(4,x.g2)<G2W.length){x.g2=Math.max(4,x.g2)+1;x.hist=[];FX.ding();bigMsg('NEW SHORT FORM',G2W[x.g2-1][0].toUpperCase(),1.3)}}else if(x.g1<26){x.g1++;x.hist=[];FX.ding();bigMsg('NEW LETTER',String.fromCharCode(96+x.g1).toUpperCase(),1.3);if(x.g1===26)setTimeout(()=>sxSay('grade2'),1400)}}
- store();sxDraw();BRX.tm=setTimeout(()=>{bNext();sxDraw()},ok?900:2000)}
+ store();sxDraw();if(x.rAuto)BRX.tm=setTimeout(()=>{bNext();sxDraw()},ok?2500:5000)}
 /* SIX-KEY, Perkins style (the standard): F D S = dots 1 2 3 (left pointer, middle, ring), J K L = dots 4 5 6 (right pointer, middle, ring). Press together, let go to send the cell. Fixed Dec 17: was S D F. */
 const SIXK={KeyF:1,KeyD:2,KeyS:3,KeyJ:4,KeyK:5,KeyL:6};
 function bWriteUI(B){const q=BRX.q;const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});L.append(el('div',{class:'mtitle'},'BRAILLE THIS'),el('div',{class:'mbig'},q.label.toUpperCase()));const cell=el('div',{id:'bLive'});cell.innerHTML=cellSVG([...BRX.chord],{size:96,nums:true,lit:[...BRX.keys]});L.append(cell);
@@ -2330,7 +2344,7 @@ function slWin(x,cx,y,cw,ch,print){// the cell window with the wavy guides, like
 /* CHECK MY SLATE: click (or chord) the dots you punched; CHECK IT marks every wrong dot */
 function slCheckBtn(){const x=S.sx.sl;if(!SC.check){if(x.side!=='slate'){x.side='slate';store()}SC.check={m:{},res:null,sel:SC.view+':0'};sxDraw();return}
  const{lines}=slLayout();let bad=0,good=0;SC.check.res={};const per=SC.geo.per;for(let L=SC.view;L<SC.view+per;L++){const line=lines[L]||'';for(let j=0;j<SLATES[x.size].cells;j++){const k=L+':'+j,want=line[j]&&line[j]!==' '?uToDots(line[j]):[],have=SC.check.m[k]||[];if(!want.length&&!have.length)continue;const ok=want.length===have.length&&want.every(n=>have.includes(n));SC.check.res[k]=ok?1:0;ok?good++:bad++}}
- if(bad){FX.bad();toast(`${good} cells right, ${bad} to fix. Gold ring = missed dot, red ring = extra dot.`,3);vo(SXV('feelagain'))}else{FX.ding();toast('Every cell matches. Flip it and read it.',2.5);vo(SXV('goodread'))}slRedraw()}
+ if(bad){FX.bad();toast(`${good} cells right, ${bad} to fix. Gold ring = missed dot, red ring = extra dot.`,3);}else{FX.ding();toast('Every cell matches. Flip it and read it.',2.5);vo(SXV('goodread'))}slRedraw()}
 function slHit(ev){const c=$('#slC'),R=c.getBoundingClientRect(),k=c.width/R.width,mx=(ev.clientX-R.left)*k,my=(ev.clientY-R.top)*k;const x=S.sx.sl,sz=SLATES[x.size],W=sz.cells,{pad,pitch,cw,ch,lh,lab}=SC.g2;const li=Math.floor((my-pad)/lh),L=SC.view+li,y=pad+li*lh+lab-4;const col=Math.floor((mx-pad)/pitch),j=x.side==='slate'?W-1-col:col;if(li<0||li>=SC.geo.per||col<0||col>=W)return null;const cx=pad+col*pitch+(pitch-cw)/2;const right=mx>cx+cw/2,row=clamp(Math.floor((my-y)/(ch/3)),0,2);const c0=(x.side==='slate'?!right:right)?1:0;return{L,j,n:c0*3+row+1}}
 function slClick(ev){if(!SC.check)return;const h=slHit(ev);if(!h)return;const k=h.L+':'+h.j,m=SC.check.m[k]=SC.check.m[k]||[];const i=m.indexOf(h.n);i>=0?m.splice(i,1):m.push(h.n);SC.check.sel=k;SC.check.res=null;FX.key();slRedraw()}
 const SLK=new Set();function slKey(e){if(e.code==='Escape')return false;if(!SC.check)return false;const n=SIXK[e.code];if(n){if(!e.repeat){SLK.add(n);SC.chord=SC.chord||new Set();SC.chord.add(n)}return true}if(e.code==='Enter'){slCheckBtn();return true}if(e.code==='Backspace'||e.code==='Space'){slStep(e.code==='Space'?1:-1,e.code==='Backspace');return true}return false}
@@ -2339,6 +2353,30 @@ function slStep(d,clear){const[L,j]=SC.check.sel.split(':').map(Number);const W=
 function slPrint(){const x=S.sx.sl,{lines,sz}=slLayout();const mk=slate=>{const c=document.createElement('canvas');c.width=1600;c.height=400;slPaint(c,lines,sz,{slate,from:0,count:Math.min(sz.lines,Math.max(lines.length,1)),nums:x.nums,order:x.order,print:1});return c.toDataURL('image/png')};
  const a=mk(false),b=mk(true),t=hesc(x.text||'');const html=`<!DOCTYPE html><html><head><title>Slate Check</title><style>body{font-family:Arial,sans-serif;margin:18px}h2{margin:6px 0}img{width:100%;border:1px solid #999}p{margin:4px 0 10px}</style></head><body><h2>Keyboard Recon · Slate Check · ${SLATES[x.size].n} · Grade ${x.g}</h2><p>${t}</p><h2>READING SIDE (read left to right; dots 1-2-3 on the left)</h2><img src="${a}"><h2>SLATE SIDE (punch right to left, start top right; dots 1-2-3 on the right)</h2><img src="${b}"><script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`;
  const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();FX.ok()}else{const l=el('a',{href:b,download:'Slate Check - slate side.png'});document.body.append(l);l.click();l.remove();toast('Pop-ups are blocked, so the slate side was saved as a picture.',3)}}
+
+/* READ: ONE CELL or SENTENCE (read a line of cells and type it like regular typing). Dec 17, 2026 */
+function brModeRow(){const x=S.sx.b,m=x.rMode||'one',r=el('div',{class:'row dpick',style:'gap:6px;margin-bottom:2px;flex-direction:row;width:auto'});
+ r.append(el('span',{class:'dlab',style:'width:auto'},'READ:'),bt('ONE CELL',()=>{x.rMode='one';store();bNext();sxDraw()},m==='one'?'sel':''),bt('SENTENCE',()=>{x.rMode='line';store();brNew();sxDraw()},m==='line'?'sel':''));return r}
+const BRL2={};
+function brNew(){const x=S.sx.b,d=dPrefs(x.rd=x.rd||{});const L='abcdefghijklmnopqrstuvwxyz'.slice(0,Math.max(5,x.g1||5));
+ const gen=()=>dLine('bread',x.rd,11,L).replace(/[^a-z ]/g,'').trim()||'abc';BRL2.line=BRL2.next&&!BRL2.fresh?BRL2.next:gen();BRL2.next=gen();BRL2.fresh=0;BRL2.i=0;BRL2.bad={};BRL2.err=0;BRL2.t0=0;BRL2.res='';BRL2.msg='';BRL2.typed={}}
+function brLineUI(B){const x=S.sx.b;x.rd=x.rd||{};if(BRL2.line==null)brNew();B.append(brModeRow());
+ B.append(dPicker('bread',x.rd,()=>{BRL2.fresh=1;brNew();sxDraw()},{noNums:1,noSpeed:1,extra:[bt('NEW LINE',()=>{brNew();sxDraw()})]}));
+ const S2=el('div',{class:'brline',id:'brStrip'});B.append(S2);B.append(el('div',{class:'brnext',id:'brNext'}));
+ B.append(el('div',{class:'mres',id:'brMsg',style:'min-height:52px;font-size:20px;text-align:center'}));
+ B.append(el('div',{class:'mtitle'},'Read each cell left to right. Type the letter, SPACE for the blank cells. Green = right. Red = missed (type it again).'));brLineLive()}
+function brLineLive(){const S2=$('#brStrip');if(!S2)return;S2.innerHTML='';[...BRL2.line].forEach((c,i)=>{const done=i<BRL2.i,cur=i===BRL2.i&&!BRL2.res;
+  const d=el('div',{class:'brc'+(cur?' cur':'')+(done?(BRL2.bad[i]?' bad':' ok'):'')+(c===' '?' sp':'')});
+  d.innerHTML=(c===' '?'<div class="brsp">space</div>':cellSVG(BRL[c],{size:40}))+`<b>${done?(c===' '?'␣':c.toUpperCase()):cur&&BRL2.wrong?'<span style="color:#e0281c">'+BRL2.wrong.toUpperCase()+'</span>':'&nbsp;'}</b>`;S2.append(d)});
+ const m=$('#brMsg');if(m)m.innerHTML=BRL2.res||BRL2.msg||'';const N=$('#brNext');if(N){N.innerHTML='<span>NEXT LINE</span>'+[...(BRL2.next||'')].map(c=>c===' '?'<i class="gap"></i>':cellSVG(BRL[c],{size:26})).join('')}}
+function brLineKey(e){if(e.code==='Escape')return false;if(BRL2.res){if(e.code==='Enter'||e.code==='Space'){brNew();sxDraw()}return true}
+ const c=BRL2.line[BRL2.i];let k=e.code==='Space'?' ':keyCh(e);if(!k)return false;k=k.toLowerCase();if(!/^[a-z ]$/.test(k))return false;if(!BRL2.t0)BRL2.t0=performance.now();
+ if(k===c){FX.key();BRL2.i++;BRL2.wrong='';BRL2.msg=c===' '?'':'<span style="color:#2fb52f;font-weight:900">✓ '+c.toUpperCase()+'</span> = dots '+BRL[c].join('-');
+  if(BRL2.i>=BRL2.line.length){const n=BRL2.line.length,acc=Math.max(0,Math.round(100*n/(n+BRL2.err))),cpm=Math.round(n/Math.max((performance.now()-BRL2.t0)/60000,.05));const x=S.sx.b;
+   if(acc>=90){FX.ding();if(cpm>(x.rBest||0))x.rBest=cpm;store()}else FX.bad();
+   BRL2.res=`<span style="color:${acc>=90?'#2fb52f':'#e0281c'};font-weight:900">${acc>=90?'✓ GOOD READING':'Keep at it'}</span> · ${acc}% · ${cpm} letters a minute${x.rBest?' · best '+x.rBest:''} · ENTER for the next line`}}
+ else{FX.bad();BRL2.err++;BRL2.bad[BRL2.i]=1;BRL2.wrong=k===' '?'␣':k;BRL2.msg='<span style="color:#e0281c;font-weight:900">✗ NOT '+(k===' '?'SPACE':k.toUpperCase())+'.</span> '+(c===' '?'This one is a blank cell: press SPACE.':'Look again: dots '+BRL[c].join('-')+'. Try again.')}
+ brLineLive();return true}
 
 /* ---------- BRAILLE TYPING CLASS (Dec 17, 2026): hand placement, a typing class with dots under each letter, and an alphabet chart ---------- */
 // Perkins style: left hand F D S = dots 1 2 3, right hand J K L = dots 4 5 6. Pointer = dots 1 and 4, middle = 2 and 5, ring = 3 and 6.
@@ -2554,7 +2592,7 @@ function dLine(mode,x,cap,letters){const q=DQ[mode]=DQ[mode]||[];if(!q.length)dF
 function dPicker(mode,x,onChange,opt={}){const d=dPrefs(x),box=el('div',{class:'dpick'});
  const r1=el('div',{class:'row'});r1.append(el('span',{class:'dlab'},'TYPE:'));DSRC.forEach(([k,n])=>{if(opt.noNums&&k==='nums')return;r1.append(bt(n,()=>{d.src=k;dReset(mode);store();onChange('src')},d.src===k?'sel':''))});
  const r2=el('div',{class:'row'});r2.append(el('span',{class:'dlab'},'SPEED:'));DLV.forEach(([k,n])=>r2.append(bt(n,()=>{d.lv=k;dReset(mode);store();onChange('lv')},d.lv===k?'sel':'')));
- if(opt.extra)opt.extra.forEach(b=>r2.append(b));box.append(r1,r2);return box}
+ if(opt.extra)opt.extra.forEach(b=>r2.append(b));if(opt.noSpeed){r2.querySelectorAll('.btn').forEach(b=>{if(DLV.some(z=>z[1]===b.textContent))b.remove()});r2.firstChild.textContent=''}box.append(r1,r2);return box}
 
 /* ===== MORSE: SEND real text with the key ===== */
 const MPU={easy:.24,slow:.15,normal:.092,fast:.06};// dit length (s) for about 5, 8, 13 and 20 WPM
@@ -2606,6 +2644,32 @@ function hwNext(){const x=S.sx.h,d=dPrefs(x);if(d.src==='nums'){d.src='words';dR
  HX.iv=setInterval(()=>{if(HX.i===HX.word.length+1&&once){HX.loops++;if(HX.loops>=1){HX.i=HX.word.length;hShowI();return}}HX.i=(HX.i+1)%(HX.word.length+2);hShowI()},ms)}
 function hwReplay(){const d=dPrefs(S.sx.h);clearInterval(HX.iv);HX.i=0;HX.loops=0;hShowI();const ms=HSPD[d.lv]||1000,once=d.lv==='normal'||d.lv==='fast';
  HX.iv=setInterval(()=>{if(once&&HX.i>=HX.word.length){HX.i=HX.word.length;hShowI();clearInterval(HX.iv);return}HX.i=(HX.i+1)%(HX.word.length+2);hShowI()},ms)}
+
+/* ===== MORSE: READ a line of code like the typing screen. The current letter beeps and flashes; type it. ===== */
+const MR={};
+function mrGen(){const x=S.sx.m;x.rd=x.rd||{};return dLine('mread',x.rd,11,mSet().join('')).replace(/[^a-z0-9 ]/g,'').trim()||'sos'}
+function mrNew(fresh){MR.line=MR.next&&!fresh?MR.next:mrGen();MR.next=mrGen();MR.i=0;MR.bad={};MR.err=0;MR.t0=0;MR.res='';MR.msg='';MR.wrong=''}
+const mrCode=c=>MC[c.toUpperCase()]?MC[c.toUpperCase()].replace(/\./g,'·').replace(/-/g,'−'):'';
+function mrUI(B){const x=S.sx.m;x.rd=x.rd||{};const d=dPrefs(x.rd);if(MR.line==null)mrNew();
+ B.append(dPicker('mread',x.rd,k=>{mrNew(1);sxDraw();mrBeep()},{extra:[bt('SOUND: '+(x.rSnd!==0?'ON':'OFF'),()=>{x.rSnd=x.rSnd===0?1:0;store();sxDraw()},x.rSnd!==0?'sel':''),bt('PLAY IT (SPACE)',()=>mrBeep(1)),bt('NEW LINE',()=>{mrNew(1);sxDraw();mrBeep()})]}));
+ const lamp=el('div',{class:'mlamp',style:'width:30px;height:30px;min-height:30px;flex:none;border-radius:50%;margin:2px auto'});MK.lamp=lamp;B.append(lamp);
+ B.append(el('div',{class:'mrline',id:'mrStrip'}),el('div',{class:'mrnext',id:'mrNext'}),el('div',{class:'mres',id:'mrMsg',style:'min-height:48px;font-size:20px;text-align:center'}),
+  el('div',{class:'mtitle'},`Read the code left to right and type the letter. Blank boxes are spaces (press SPACE). The yellow one beeps at ${MPW[d.lv]} WPM. SPACE on a letter plays it again.`));mrLive();setTimeout(()=>mrBeep(),250)}
+function mrLive(){const S2=$('#mrStrip');if(!S2)return;S2.innerHTML='';[...MR.line].forEach((c,i)=>{const done=i<MR.i,cur=i===MR.i&&!MR.res;
+  const b=el('div',{class:'mrc'+(cur?' cur':'')+(done?(MR.bad[i]?' bad':' ok'):'')+(c===' '?' sp':'')});
+  b.innerHTML=`<div class="code">${c===' '?'':mrCode(c)}</div><b>${done?(c===' '?'␣':c.toUpperCase()):cur&&MR.wrong?'<span style="color:#e0281c">'+MR.wrong+'</span>':'&nbsp;'}</b>`;S2.append(b)});
+ const N=$('#mrNext');if(N)N.innerHTML='<span>NEXT LINE</span> '+[...(MR.next||'')].map(c=>c===' '?'&nbsp;&nbsp;&nbsp;':mrCode(c)).join(' ');
+ const m=$('#mrMsg');if(m)m.innerHTML=MR.res||MR.msg||''}
+function mrBeep(force){const x=S.sx.m,d=dPrefs(x.rd||{});if(SXM!==SXMODES.morse||SXM.tab!=='read'||MR.res)return;const c=MR.line[MR.i];if(!c||c===' ')return;if(x.rSnd===0&&!force)return;const w=MPW[d.lv]||8;mPlay(c.toUpperCase(),{c:Math.max(w,12),e:w})}
+function mrKey(e){if(e.code==='Escape')return false;if(MR.res){if(e.code==='Enter'||e.code==='Space'){mrNew();sxDraw()}return true}
+ const c=MR.line[MR.i];if(e.code==='Space'&&c!==' '){mrBeep(1);return true}let k=e.code==='Space'?' ':keyCh(e);if(!k)return false;k=k.toLowerCase();if(!/^[a-z0-9 ]$/.test(k))return false;if(!MR.t0)MR.t0=performance.now();
+ if(k===c){FX.key();MR.i++;MR.wrong='';MR.msg=c===' '?'':'<span style="color:#2fb52f;font-weight:900">✓ '+c.toUpperCase()+'</span> = '+mVoice(MC[c.toUpperCase()]);while(MR.line[MR.i]===' '&&false)MR.i++;
+  if(MR.i>=MR.line.length){const n=MR.line.length,acc=Math.max(0,Math.round(100*n/(n+MR.err))),wpm=Math.round(n/5/Math.max((performance.now()-MR.t0)/60000,.05));const x=S.sx.m;
+   if(acc>=90){FX.ding();if(wpm>(x.rBest||0))x.rBest=wpm;store()}else FX.bad();
+   MR.res=`<span style="color:${acc>=90?'#2fb52f':'#e0281c'};font-weight:900">${acc>=90?'✓ GOOD COPY':'Keep at it'}</span> · ${acc}% · about ${wpm} WPM${x.rBest?' · best '+x.rBest:''} · ENTER for the next line`}
+  else setTimeout(mrBeep,150)}
+ else{FX.bad();MR.err++;MR.bad[MR.i]=1;MR.wrong=k===' '?'␣':k.toUpperCase();MR.msg='<span style="color:#e0281c;font-weight:900">✗ NOT '+(k===' '?'SPACE':k.toUpperCase())+'.</span> '+(c===' '?'That box is a space: press SPACE.':mrCode(c)+' is '+mVoice(MC[c.toUpperCase()])+'. Try again.')}
+ mrLive();return true}
 
 
 /* ---------- keyboard routing ---------- */

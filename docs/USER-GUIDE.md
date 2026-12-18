@@ -259,3 +259,13 @@ Each one now has a **TYPE** row (LETTERS, WORDS, SENTENCES, STORY, WACKY STORY, 
 
 ### VOICE ON/OFF button
 On the typing screen, Wackadoodles, the pause screen and every Special Typing screen. Turns off the computer voice and talking; music and sound effects stay on. Wackadoodles reads words exactly as written on purpose.
+
+## New in v1.4 (Dec 17, 2026)
+
+### Braille READ
+- **ONE CELL**: look at the cell and type the letter. It now **waits for you**: the cell and your answer turn **green** (right) or **red** (wrong), and a wrong answer shows what you typed and its dots next to the right one. Press **ENTER or SPACE** (or NEXT) for the next cell. **AUTO NEXT** is there if you want it to move on by itself.
+- **SENTENCE**: a line of braille cells, read left to right and type each letter like regular typing (SPACE for blank cells). Each cell turns green or red; the next line waits underneath. Letters, words, sentences, story or wacky story.
+- No more talking on every answer: right and wrong are just a sound and the colors. The "feel" wording is gone (that's for a braille display, which comes later).
+
+### Morse READ (new tab)
+A line of Morse code like the typing screen. The yellow letter beeps and flashes; type what it is. SPACE plays it again. Green or red under each one, next line waiting underneath. Letters, words, sentences, story, wacky story or numbers, at EASY (5 WPM) to FAST (20 WPM). SOUND turns the beeps off if you want to read by sight only.
