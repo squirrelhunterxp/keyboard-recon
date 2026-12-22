@@ -292,3 +292,9 @@ Also in v1.5:
 - Braille CLASS lesson buttons show their letters and have back and next arrows.
 - Fixed: a new player who only played Special Typing lost that progress when the page was reloaded.
 - Screens that ran off the bottom now shrink to fit.
+
+## New in v1.5.1 (Dec 22, 2026): go back a lesson
+
+- **BACK A LESSON**, a lesson list, and **NEXT LESSON** are now right on the lesson screens: Morse SCHOOL and LIGHTS OUT, Braille READ (ONE CELL) and GRADE 2, Hand Letters LEARN and READ IT, Tap Code LISTEN and KNOCK. Going back never lowers what you have earned, and answers in an old lesson don't count against you.
+- **EXPLAIN IT** plays the spoken explanation any time. It also plays the first time you open a lesson screen each visit.
+- Fixed: no voice and no music when the game was opened from a folder on the computer instead of the website.

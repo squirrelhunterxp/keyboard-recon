@@ -200,6 +200,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
 .brtyped{display:flex;flex-direction:column;align-items:center;min-width:150px;border-color:#9a9078;border-style:dashed}.brtyped.ok,.brtyped.bad{border-style:solid}
 .brverdict{font-family:var(--st);font-size:30px;padding:2px 14px;border-radius:10px;color:#fff}.brverdict.ok{background:#2fb52f}.brverdict.bad{background:#e0281c}
 #sx .vbtn{flex:none;min-width:42px;padding-left:4px;padding-right:4px}
+.lsbar{display:flex;gap:8px;align-items:center;justify-content:center;width:100%}.lsbar .btn{min-height:34px;font-size:13px;padding:2px 12px;white-space:nowrap}#lsSel{font-family:var(--st);font-size:13px;min-height:34px;padding:2px 8px;border:3px solid var(--ink);border-radius:10px;background:#fbf6e6;color:#23291c;max-width:275px}
 #sxTabs .btn{padding-left:4px!important;padding-right:4px!important}#sx .top{gap:5px}#sxTabs{gap:3px}
 .mchart:not(.big){grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}.mchart .mcc{height:auto;overflow:visible}.mchart .mcc small{white-space:normal!important;overflow-wrap:anywhere;line-height:1.1;font-size:7.4px}
 .pk{gap:6px}.pkbody{display:flex;gap:8px;align-items:center;justify-content:center;min-height:84px;width:100%}.pkles{display:grid;grid-template-columns:repeat(4,auto);gap:7px}.dpick .pkles .btn{font-size:12px;padding:4px 10px;min-height:36px}.pkles small{display:block;font-size:9px;opacity:.75}.pkabc{display:grid;grid-template-columns:repeat(13,32px);gap:5px}.dpick .pkabc .btn{width:32px;padding:0;min-height:28px;font-size:14px}.pkabc .btn:not(.have):not(.sel){opacity:.62}.pkside{display:flex;flex-direction:column;gap:6px}.btn.dim{opacity:.4}.pktrb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-weight:800}.pktrb span{display:flex;flex-direction:column;align-items:center;font-size:10px;border:2px solid #e0281c;border-radius:9px;padding:3px 9px}.pktrb b{font-family:var(--st);font-size:22px}
@@ -990,14 +991,14 @@ const rankI=()=>{const t=total();let i=0;RK.forEach((r,k)=>{if(t>=r[0])i=k});ret
 /* ---------- audio ---------- */
 const AU={ctx:null,buf:{},wait:{},music:null,voice:null,mtok:0,vtok:0,mname:'',ab:{}};
 const GA={m:v=>v/80*.75,mu:v=>v/25*.135,v:v=>v/75*.623,fx:v=>v/80*.54};// default slider spots 80/25/75/80 = his picked mix (Dec 15)
-function vol(){if(!AU.ctx)return;const s=S.snd;AU.M.gain.value=s.mute?0:GA.m(s.m);AU.U.gain.value=s.mus?GA.mu(s.mu):0;AU.V.gain.value=GA.v(s.v);AU.F.gain.value=GA.fx(s.fx);AU.W.gain.value=GA.fx(s.fx)*.55;if(AU.el){if(s.mute||document.hidden)AU.el.pause();else{const p=AU.el.play();p&&p.catch&&p.catch(()=>{})}}}
+function vol(){if(!AU.ctx)return;const s=S.snd;AU.M.gain.value=s.mute?0:GA.m(s.m);AU.U.gain.value=s.mus?GA.mu(s.mu):0;AU.V.gain.value=GA.v(s.v);AU.F.gain.value=GA.fx(s.fx);AU.W.gain.value=GA.fx(s.fx)*.55;FEL.forEach(fvol);if(AU.el){if(s.mute||document.hidden)AU.el.pause();else{const p=AU.el.play();p&&p.catch&&p.catch(()=>{})}}}
 function audioInit(){try{if(!AU.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=AU.ctx=new C();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   AU.M=c.createGain();AU.M.connect(c.destination);for(const k of['U','V','F','W']){AU[k]=c.createGain();AU[k].connect(AU.M)}
   const nb=c.createBuffer(1,c.sampleRate,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.noise=nb;
   const n=4000,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);
   AU.el=document.createElement('audio');AU.el.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));AU.el.loop=true;AU.el.setAttribute('playsinline','');
   try{const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start()}catch(e){}
-  vol();setTimeout(()=>{for(const k in VO)load('vo/'+k)},600);musicFor(cur)}
+  vol();if(!ONDISK)setTimeout(()=>{for(const k in VO)load('vo/'+k)},600);musicFor(cur)}
  if(AU.ctx.state!=='running')AU.ctx.resume();if(!AU.hi){AU.hi=1;if(cur==='menu')setTimeout(()=>{if(cur==='menu'&&!AU.voice)vo('title',{late:1})},250)}}catch(e){}}
 for(const ev of['touchstart','touchend','click','pointerup','keydown'])addEventListener(ev,audioInit,{passive:true,capture:true});
 // voice lines: key -> which voice (radio portrait) ; files in audio/vo/<key>.mp3
@@ -1008,10 +1009,18 @@ const VO={};
 'brief-trail safety brief-poors brief-downtown brief-sackets footprint brief-park brief-vortex codeword inbound feeds holdfire hazelnut airstrike slowmo short sandbags wave breaking held lost'.split(' ').forEach(k=>VO[k]='field');
 'st1 st2 st3 st4 st5 st6'.split(' ').forEach(k=>VO[k]='story');
 const VOICE={calm:['DRILL SGT CHESTNUT','School voice'],field:['DRILL SGT CHESTNUT','Field radio'],story:['THE STORYTELLER','By the campfire'],typos:['THE TYPOS','???']};
-function load(f){if(AU.buf[f])return Promise.resolve(AU.buf[f]);if(AU.wait[f])return AU.wait[f];if(!AU.ctx)return Promise.resolve(null);return AU.wait[f]=fetch('audio/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((y,n)=>AU.ctx.decodeAudioData(a,y,n))).then(b=>AU.buf[f]=b).catch(()=>{delete AU.wait[f];return null})}
+/* opened from a folder (file://): browsers block fetch() of the sounds, so play them with plain <audio> elements instead */
+const ONDISK=location.protocol==='file:',FEL=new Set();
+function fvol(e){const s=S.snd,b=e.bus===AU.U?(s.mus?GA.mu(s.mu):0):e.bus===AU.V?GA.v(s.v):GA.fx(s.fx)*(e.bus===AU.W?.55:1);e.a.volume=clamp((s.mute?0:GA.m(s.m))*b*e.v,0,1)}
+function fload(f){return AU.wait[f]=new Promise(y=>{const a=new Audio('audio/'+f+'.mp3');a.preload='metadata';a.onloadedmetadata=()=>y(AU.buf[f]={file:a.src,duration:a.duration});a.onerror=()=>{delete AU.wait[f];y(null)}})}
+function fplay(b,bus,loop,when){const a=new Audio(b.file),e={a,bus,v:1,tm:0};a.loop=!!loop;FEL.add(e);const ramp=(to,at,f)=>{const go=()=>{clearInterval(e.tm);let n=0;const from=e.v,steps=Math.max(1,Math.round(f*3000/40));e.tm=setInterval(()=>{n++;e.v=from+(to-from)*Math.min(1,n/steps);fvol(e);if(n>=steps)clearInterval(e.tm)},40)};go()};
+ const g={gain:{get value(){return e.v},set value(v){e.v=v;fvol(e)},setTargetAtTime:ramp}},s={onended:null,stop(t){setTimeout(()=>{clearInterval(e.tm);clearTimeout(e.w);a.pause();FEL.delete(e)},Math.max(0,((t||0)-AU.ctx.currentTime)*1000))}};
+ a.onended=()=>{FEL.delete(e);s.onended&&s.onended()};fvol(e);const st=()=>{const p=a.play();p&&p.catch&&p.catch(()=>{FEL.delete(e);s.onended&&s.onended()})};const d=when?when-AU.ctx.currentTime:0;if(d>.02)e.w=setTimeout(st,d*1000);else st();return{s,g}}
+if(ONDISK)document.addEventListener('visibilitychange',()=>FEL.forEach(e=>{if(document.hidden)e.a.pause();else e.a.play().catch(()=>{})}));
+function load(f){if(AU.buf[f])return Promise.resolve(AU.buf[f]);if(AU.wait[f])return AU.wait[f];if(!AU.ctx)return Promise.resolve(null);if(ONDISK)return fload(f);return AU.wait[f]=fetch('audio/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((y,n)=>AU.ctx.decodeAudioData(a,y,n))).then(b=>AU.buf[f]=b).catch(()=>{delete AU.wait[f];return null})}
 const on=()=>AU.ctx&&!S.snd.mute;
 function kill(o,f=.03){if(!o)return;try{o.g.gain.setTargetAtTime(0,AU.ctx.currentTime,f);o.s.onended=null;o.s.stop(AU.ctx.currentTime+f*4+.02)}catch(e){}}
-function play(b,bus,loop,when){const s=AU.ctx.createBufferSource(),g=AU.ctx.createGain();s.buffer=b;s.loop=!!loop;s.connect(g);g.connect(bus);s.start(when||0);return{s,g}}
+function play(b,bus,loop,when){if(b.file)return fplay(b,bus,loop,when);const s=AU.ctx.createBufferSource(),g=AU.ctx.createGain();s.buffer=b;s.loop=!!loop;s.connect(g);g.connect(bus);s.start(when||0);return{s,g}}
 function musicStop(){AU.mtok++;kill(AU.music);AU.music=null;AU.mname=''}
 // alternate A, B, A, B per track, remembered between visits
 function music(name){if(AU.mname===name)return;musicStop();if(!AU.ctx||!name)return;AU.mname=name;const t=AU.mtok;let f=name;if(!/-(a|b)$/.test(name)&&!name.startsWith('cad-')){const k=name;AU.ab[k]=AU.ab[k]===undefined?(S.ab&&S.ab[k]||0):AU.ab[k]^1;S.ab=S.ab||{};S.ab[k]=AU.ab[k];f=name+(AU.ab[k]?'-b':'-a')}load('music/'+f).then(b=>{if(b&&t===AU.mtok){AU.music=play(b,AU.U,true);AU.music.g.gain.value=0;AU.music.g.gain.setTargetAtTime(1,AU.ctx.currentTime,.25);duck()}})}
@@ -2112,7 +2121,7 @@ SXMODES.morse={title:'MORSE',tabs:[['learn','SCHOOL'],['chart','CHART'],['lights
 function mSeeRow(lightsOut){const x=S.sx.see,R=el('div',{class:'row msee',style:'gap:4px'});const tg=(k,n)=>{const b=bt(n+(x[k]?' ON':' OFF'),()=>{x[k]^=1;store();sxDraw()},x[k]?'sel':'');R.append(b)};if(!lightsOut){tg('snd','SOUND');tg('lt','LIGHT')}tg('dots','DOTS');tg('voice','CODE VOICE');const c=S.sx.see.chart!==0;R.append(bt('CHART '+(c?'ON':'OFF'),()=>{S.sx.see.chart=c?0:1;store();sxDraw()},c?'sel':''));return R}
 function mLampEl(){const L=el('div',{class:'mlamp'});MK.lamp=L;return L}
 /* ===== CODE SCHOOL (and LIGHTS OUT): hear it, type it ===== */
-function mSet(){return MORSE_ORDER.slice(0,S.sx.m.n)}
+function mSet(){return MORSE_ORDER.slice(0,lsKey()==='m'?lsN('m'):S.sx.m.n)}
 function mLearnUI(B){const x=S.sx.m,lo=SXM.tab==='lights',set=mSet(),acc=x.hist.length?Math.round(x.hist.reduce((a,b)=>a+b,0)/x.hist.length*100):0;
  const W=el('div',{class:'mwrap'});
  const left=el('div',{class:'mleft2'});left.append(mLampEl());const live=el('div',{class:'mlive'},'');MK.live=live;left.append(live);
@@ -2120,15 +2129,15 @@ function mLearnUI(B){const x=S.sx.m,lo=SXM.tab==='lights',set=mSet(),acc=x.hist.
  const right=el('div',{class:'mright'});
  right.append(el('div',{class:'mtitle'},lo?'LIGHTS OUT: no sound, read the light':'Characters at 20 WPM · spacing at '+x.eff+' WPM'));
  if(ML.phase==='idle')right.append(el('div',{class:'coach',style:'font-size:12.5px'},'<b>How it works:</b> 1. Press START and listen to the beep. 2. Type the letter it was. 3. Not sure? <b>SPACE</b> plays it again. Press SPACE twice and it <b>shows you</b>. Your letters are in the chart: click one to hear it.'));
- if(S.sx.see.chart!==0){const G=el('div',{class:'mchart'});mSet().forEach((c,i)=>{const b=el('button',{class:'mcc'+(i===x.n-1?' new':''),title:'Hear '+c},`<b>${c}</b><span>${mDots(MC[c])}</span><small>${mVoice(MC[c])}</small>`);b.onclick=()=>{if(ML.phase==='play')return;FX.click();mPlay(c,{c:20,e:x.eff,lights:lo})};G.append(b)});right.append(G)}
+ if(S.sx.see.chart!==0){const G=el('div',{class:'mchart'});mSet().forEach((c,i)=>{const b=el('button',{class:'mcc'+(i===lsN('m')-1?' new':''),title:'Hear '+c},`<b>${c}</b><span>${mDots(MC[c])}</span><small>${mVoice(MC[c])}</small>`);b.onclick=()=>{if(ML.phase==='play')return;FX.click();mPlay(c,{c:20,e:x.eff,lights:lo})};G.append(b)});right.append(G)}
  else{const chips=el('div',{class:'chips'});MORSE_ORDER.forEach((c,i)=>chips.append(el('span',{class:'chip'+(i<x.n?' have':'')+(i===x.n-1?' new':'')},c)));right.append(chips)}
- right.append(el('div',{class:'mtitle'},`${x.n} of ${MORSE_ORDER.length} letters · last ${x.hist.length} answers: ${acc}% · 90% over 20 earns the next one`));
+ right.append(el('div',{class:'mtitle'},lsRev('m')?`Going back over ${lsN('m')} letters. You have earned ${x.n}, and that stays.`:`${x.n} of ${MORSE_ORDER.length} letters · last ${x.hist.length} answers: ${acc}% · 90% over 20 earns the next one`));
  const bar=el('div',{class:'bar'});bar.append(el('i',{style:`width:${acc}%`}));right.append(bar);
  const sp=el('div',{class:'row',style:'gap:5px'});sp.append(el('span',{class:'mtitle'},'Spacing'),bt('−',()=>{x.eff=Math.max(5,x.eff-1);store();sxDraw()}),el('b',{class:'mtitle'},x.eff+' WPM'),bt('+',()=>{x.eff=Math.min(20,x.eff+1);store();if(!x.sped){x.sped=1;sxSay('speedup')}sxDraw()}));if(ML.phase==='idle')sp.append(pkBtn());right.append(sp);
  const go=mSeeRow(lo);go.append(bt(ML.phase==='idle'?'START (ENTER)':'SAY AGAIN (SPACE)',()=>ML.phase==='idle'?mLearnStart():mLearnReplay(),'gold'));if(ML.phase!=='idle')go.append(bt('STOP',()=>{SXM.stop();sxDraw()}));right.append(go);
- if(x.plat===x.n&&x.at>=150)right.append(el('div',{class:'coach'},'Stuck on a speed? Every operator hits that wall. One to three weeks. Keep plugging.'));
+ if(x.plat===x.n&&x.at>=150&&!lsRev('m'))right.append(el('div',{class:'coach'},'Stuck on a speed? Every operator hits that wall. One to three weeks. Keep plugging.'));
  W.append(left,right);B.append(W)}
-function mLearnStart(){const x=S.sx.m;ML.phase='intro';sxDraw();const go=()=>{ML.phase='wait';mNext()};if(!x.intro){x.intro=1;store();sxSay('morse',{late:1,end:()=>sxSay('hear',{late:1,end:()=>sxSay('twenty',{late:1,end:()=>sxSay('sayit',{late:1,end:go})})})})}else sxSay('listen',{late:1,end:go})}
+function mLearnStart(){const x=S.sx.m;ML.phase='intro';sxDraw();const go=()=>{ML.phase='wait';mNext()};hush();if(!x.intro&&!LSAID.m){x.intro=1;store();sxSay('morse',{late:1,end:()=>sxSay('hear',{late:1,end:()=>sxSay('twenty',{late:1,end:()=>sxSay('sayit',{late:1,end:go})})})})}else sxSay('listen',{late:1,end:go})}
 function mPickCh(){const s=mSet(),x=S.sx.m;let c;do{c=Math.random()<.35?s[s.length-1]:(ML.miss&&ML.miss.length&&Math.random()<.3?pick(ML.miss):pick(s))}while(s.length>2&&c===ML.ch&&c===ML.prev);ML.prev=ML.ch;return c}
 function mNext(){if(SXM!==SXMODES.morse)return;ML.ch=mPickCh();ML.got=0;ML.rep=0;ML.big='?';ML.sub='What letter was that? Type it. SPACE = again.';mRefresh();mPlayCh()}
 function mPlayCh(){const x=S.sx.m,lo=SXM.tab==='lights';ML.phase='play';mPlay(ML.ch,{c:20,e:x.eff,lights:lo,onChar:()=>{if(S.sx.see.dots&&MK.live)MK.live.textContent=mDots(MC[ML.ch])},done:()=>{if(ML.phase==='play')ML.phase='wait';if(MK.live&&!ML.got)setTimeout(()=>{if(MK.live&&!ML.got)MK.live.textContent=''},400)}})}
@@ -2136,15 +2145,15 @@ function mLearnReplay(){if(ML.phase==='idle'||!ML.ch)return;ML.rep=(ML.rep||0)+1
 function mRefresh(){const b=$('#mBig'),s=$('#mSub');if(b)b.textContent=ML.big;if(s)s.textContent=ML.sub}
 function mLearnKey(e){if(e.code==='Escape')return false;if(e.code==='Enter'&&ML.phase==='idle'){mLearnStart();return true}if(ML.phase==='idle'||ML.phase==='intro'||ML.phase==='fb')return false;
  if(e.code==='Space'){mLearnReplay();return true}const k=keyCh(e);if(!k||!MC[k])return false;
- const x=S.sx.m,ok=k===ML.ch,p=MC[ML.ch];ML.got=1;x.at++;trk('morse',ML.ch,ok);sxLog(x.hist,ok,20);ML.miss=ML.miss||[];
+ const x=S.sx.m,ok=k===ML.ch,p=MC[ML.ch];ML.got=1;trk('morse',ML.ch,ok);if(!lsReview('m',ok)){x.at++;sxLog(x.hist,ok,20)}ML.miss=ML.miss||[];
  if(ok){FX.ok();ML.big=ML.ch;ML.sub=mVoice(p);if(MK.live)MK.live.textContent=mDots(p);mRefresh();store();ML.phase='fb';ML.tm=setTimeout(()=>{if(!mUnlock())mNext()},520)}
  else{FX.bad();ML.miss.push(ML.ch);ML.big=ML.ch;ML.sub='Not '+k+'. '+mVoice(p);if(MK.live)MK.live.textContent=mDots(p);mRefresh();store();ML.phase='fb';mStop();
   const again=()=>{mPlay(ML.ch,{c:20,e:x.eff,lights:SXM.tab==='lights',done:()=>{ML.tm=setTimeout(()=>{if(!mUnlock())mNext()},700)}})};
   const say=()=>{if(S.sx.see.voice&&S.snd.read&&!S.snd.mute){try{speechSynthesis.cancel()}catch(_){}speak(mVoice(p).replace(/-/g,' '),1,1)}};
   sxSay('l-'+ML.ch.toLowerCase(),{late:1,end:()=>{say();again()}})}
- const bar=$('#sxB .bar i');if(bar){const a=Math.round(x.hist.reduce((q,w)=>q+w,0)/x.hist.length*100);bar.style.width=a+'%'}
+ const bar=$('#sxB .bar i');if(bar){const a=x.hist.length?Math.round(x.hist.reduce((q,w)=>q+w,0)/x.hist.length*100):0;bar.style.width=a+'%'}
  if(x.at>=150&&x.plat!==x.n){x.plat=x.n;store();setTimeout(()=>sxSay('plateau'),900)}return true}
-function mUnlock(){const x=S.sx.m;if(x.hist.length<20)return false;const a=x.hist.reduce((q,w)=>q+w,0)/x.hist.length;if(a<.9||x.n>=MORSE_ORDER.length)return false;
+function mUnlock(){const x=S.sx.m;if(lsRev('m')||x.hist.length<20)return false;const a=x.hist.reduce((q,w)=>q+w,0)/x.hist.length;if(a<.9||x.n>=MORSE_ORDER.length)return false;
  x.n++;x.hist=[];x.at=0;store();const c=MORSE_ORDER[x.n-1];ML.phase='fb';ML.big=c;ML.sub='NEW: '+c+'  '+mVoice(MC[c]);sxDraw();FX.ding();bigMsg('NEW LETTER: '+c,mVoice(MC[c]),1.6);
  let k=0;const rep=()=>{if(SXM!==SXMODES.morse)return;if(k++<3)mPlay(c,{c:20,e:S.sx.m.eff,lights:SXM.tab==='lights',done:()=>{ML.tm=setTimeout(rep,600)}});else{ML.phase='wait';mNext()}};
  sxSay('earned',{late:1,end:()=>sxSay('newletter',{late:1,end:rep})});return true}
@@ -2210,7 +2219,7 @@ function tPlay(word,{onKnock,done}={}){tStop();const tok=TK.tok;let t=200;const 
 function twoBack(){knock(0,.8);knock(.2,.8)}
 const TL={};
 SXMODES.tap={title:'TAP CODE',tabs:[['learn','LISTEN'],['send','KNOCK'],['wall','WALL TALK'],['grid','THE GRID']],
- open(){Object.keys(TL).forEach(k=>delete TL[k]);TL.phase='idle';if(!S.sx.t.intro){S.sx.t.intro=1;store();sxSay('tapcode',{late:1,end:()=>sxSay('rowcol')})}},
+ open(){Object.keys(TL).forEach(k=>delete TL[k]);TL.phase='idle';S.sx.t.intro=1;},
  stop(){tStop();clearTimeout(TL.tm)},
  render(B){const t=this.tab;if(t==='grid')tGridUI(B,true);else if(t==='send')tSendUI(B);else tLearnUI(B)},
  key(e){const t=this.tab;if(t==='send')return tSendKey(e);if(t==='learn'||t==='wall')return tLearnKey(e);return false},
@@ -2218,11 +2227,11 @@ SXMODES.tap={title:'TAP CODE',tabs:[['learn','LISTEN'],['send','KNOCK'],['wall',
 function tGridUI(B,info){const G=el('div',{class:'tgrid'});G.append(el('b',{},''));for(let c=1;c<=5;c++)G.append(el('b',{},String(c)));TAPG.forEach((row,r)=>{G.append(el('b',{},String(r+1)));[...row].forEach(ch=>G.append(el('span',{id:'tg'+ch},ch==='C'?'C/K':ch)))});
  if(!info){B.append(G);return G}const W=el('div',{class:'mwrap'});const R=el('div',{class:'mright'});R.append(el('div',{class:'mtitle'},'HOW IT WORKS'),el('p',{style:'margin:0;text-align:left;font-size:14px'},'Five rows, five letters in each. Tap the row, pause, tap the column. B is 1 then 2. There is no K: use C. Two knocks back means: I hear you.'),el('p',{style:'margin:0;text-align:left;font-size:14px'},'In June 1965, American POWs in the Hanoi Hilton passed this code wall to wall, and camp to camp.'));
  R.append(bt("RADIO'S DOWN: THE STORY",()=>sxOpen('radiodown'),'gold'));W.append(G,R);B.append(W);return G}
-const tN=()=>Math.max(4,S.sx.t.n);function tSet(){return TAPORDER.slice(0,tN())}
+const tN=()=>Math.max(4,S.sx.t.n);function tSet(){return TAPORDER.slice(0,lsKey()==='t'?lsN('t'):tN())}
 function tLearnUI(B){const x=S.sx.t,wall=SXM.tab==='wall';const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});L.append(tGridUI(L,false));
  const R=el('div',{class:'mright'});R.append(el('div',{class:'mtitle'},wall?'WALL TALK: listen to the whole message, then type it':'Listen to the knocks. Type the letter.'));
  R.append(el('div',{class:'mbig',id:'tBig'},TL.big||'?'),el('div',{class:'mvoice',id:'tSub'},TL.sub||''),el('div',{class:'cptype',id:'tType'},hesc(TL.typed||'')));
- R.append(el('div',{class:'mtitle'},`${tN()} of 25 letters · ${x.wall||0} messages read`));const row=el('div',{class:'row'});row.append(bt(TL.phase==='idle'?'START (ENTER)':'AGAIN (SPACE)',()=>TL.phase==='idle'?tNext():tAgain(),'gold'));R.append(row);W.append(L,R);B.append(W)}
+ R.append(el('div',{class:'mtitle'},!wall&&lsRev('t')?`Going back over ${lsN('t')} letters. You have earned ${tN()}, and that stays.`:`${tN()} of 25 letters · ${x.wall||0} messages read`));const row=el('div',{class:'row'});row.append(bt(TL.phase==='idle'?'START (ENTER)':'AGAIN (SPACE)',()=>TL.phase==='idle'?tNext():tAgain(),'gold'));R.append(row);W.append(L,R);B.append(W)}
 function tLit(ch,r,c){$$('.tgrid span').forEach(s=>s.classList.remove('hit','row'));const rc=tapRC(ch);if(!rc)return;if(r)TAPG[rc[0]-1].split('').forEach(q=>{const s=$('#tg'+q);s&&s.classList.add('row')});if(c){const s=$('#tg'+(ch==='K'?'C':ch));s&&s.classList.add('hit')}}
 function tNext(){const wall=SXM.tab==='wall';TL.ans=wall?pick(TAPWORDS):pick(tSet());TL.typed='';TL.big='?';TL.sub='';sxDraw();tAgain()}
 function tAgain(){TL.phase='play';$$('.tgrid span').forEach(s=>s.classList.remove('hit','row'));tPlay(TL.ans,{done:()=>{if(TL.phase==='play')TL.phase='wait'}})}
@@ -2231,7 +2240,7 @@ function tLearnKey(e){if(e.code==='Escape')return false;if(TL.phase==='idle'){if
  if(wall){if(e.code==='Backspace'){TL.typed=TL.typed.slice(0,-1)}else if(e.code==='Space'){TL.typed+=' '}else if(e.code==='Enter'){tWallCheck();return true}else{const k=keyCh(e);if(!k)return false;TL.typed+=k;FX.key()}const T=$('#tType');if(T)T.textContent=TL.typed;return true}
  const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;const ans=TL.ans,ok=k===ans||(ans==='C'&&k==='K');const rc=tapRC(ans);
  TL.big=ans;TL.sub=`row ${rc[0]}, column ${rc[1]}`;tLit(ans,1,1);
- if(ok){FX.ok();twoBack();x.lh=x.lh||[];sxLog(x.lh,1,10);if(x.lh.length>=10&&x.lh.reduce((a,b)=>a+b,0)>=9&&tN()<25){x.n=tN()+1;x.lh=[];FX.ding();bigMsg('NEW LETTER',TAPORDER[x.n-1],1.2)}store()}else{FX.bad();x.lh=x.lh||[];sxLog(x.lh,0,10);TL.sub='Not '+k+'. '+TL.sub;store()}
+ if(ok){FX.ok();twoBack();x.lh=x.lh||[];const rv=lsReview('t',1);if(!rv)sxLog(x.lh,1,10);if(!rv&&x.lh.length>=10&&x.lh.reduce((a,b)=>a+b,0)>=9&&tN()<25){x.n=tN()+1;x.lh=[];FX.ding();bigMsg('NEW LETTER',TAPORDER[x.n-1],1.2)}store()}else{FX.bad();x.lh=x.lh||[];if(!lsReview('t',0))sxLog(x.lh,0,10);TL.sub='Not '+k+'. '+TL.sub;store()}
  TL.phase='fb';tStop();const B=$('#tBig'),Sb=$('#tSub');if(B)B.textContent=TL.big;if(Sb)Sb.textContent=TL.sub;TL.tm=setTimeout(()=>{TL.phase='wait';tNext()},ok?1100:1900);return true}
 function tWallCheck(){const a=TL.ans.replace(/\s/g,''),b=TL.typed.replace(/\s/g,'').replace(/K/g,'C'),x=S.sx.t;const ok=a.replace(/K/g,'C')===b;TL.big=TL.ans;TL.sub=ok?'Message received.':'You typed '+(TL.typed||'nothing')+'.';if(ok){FX.ding();twoBack();x.wall=(x.wall||0)+1;if(tN()<25&&x.wall%3===0)x.n=tN()+1;store()}else FX.bad();TL.phase='fb';tStop();sxDraw();TL.tm=setTimeout(()=>{TL.phase='wait';tNext()},2200)}
 /* KNOCK: you send. SPACE (or the wall) is one knock. Short pause between row and column, long pause ends the letter. */
@@ -2273,14 +2282,14 @@ function cellSVG(dots,{size=64,nums=false,mirror=false,lit=[],click=null,bad=[],
 const BRX={};
 SXMODES.braille={title:'BRAILLE',tabs:[['hands','HANDS'],['class','CLASS'],['type','TYPE IT'],['chart','CHART'],['read','READ'],['g2','GRADE 2'],['slate','SLATE']],
  open(){if(this.tab==='slate'){this.tab='class';sxOpen('slate');return}if(this.tab==='hands'||this.tab==='class'||this.tab==='chart'||this.tab==='type'){bcOpen(this.tab);return}Object.keys(BRX).forEach(k=>delete BRX[k]);BRX.keys=new Set();BRX.chord=new Set();const x=S.sx.b;
-  if(this.tab==='read'){if(!x.intro){x.intro=1;store();sxSay('braille',{late:1,end:()=>sxSay('dots',{late:1,end:()=>sxSay('b-a')})})}}
-  if(this.tab==='g2')sxSay(x.g1>=26?'grade2':'grade1');bNext()},
+  if(this.tab==='read'){x.intro=1;}
+  bNext()},
  stop(){clearTimeout(BRX.tm);bcStop()},
  render(B){const t=this.tab;if(t==='hands')bcHandsUI(B);else if(t==='class'||t==='type')bcClassUI(B);else if(t==='chart')bcChartUI(B);else if(t==='read'&&S.sx.b.rMode==='line')brLineUI(B);else bReadUI(B)},
  key(e){const t=this.tab;if(t==='hands'||t==='class'||t==='type')return bcKey(e);if(t==='chart')return false;if(t==='read'&&S.sx.b.rMode==='line')return brLineKey(e);return bReadKey(e)},up(e){const t=this.tab;if(t==='hands'||t==='class'||t==='type')bcUp(e)}};
-function bPool(){const t=SXM.tab,x=S.sx.b;if(t==='g2'){const n=Math.max(4,x.g2);return G2W.slice(0,n).map(w=>({ans:w[0],dots:g2dots(w),label:w[0]}))}const L='abcdefghijklmnopqrstuvwxyz'.slice(0,x.g1).split('');return L.map(c=>({ans:c,dots:BRL[c],label:c}))}
+function bPool(){const t=SXM.tab,x=S.sx.b;if(t==='g2'){const n=lsN('g');return G2W.slice(0,n).map(w=>({ans:w[0],dots:g2dots(w),label:w[0]}))}const L='abcdefghijklmnopqrstuvwxyz'.slice(0,lsN('b')).split('');return L.map(c=>({ans:c,dots:BRL[c],label:c}))}
 function bNext(){const P=bPool();let q;do q=Math.random()<.35?P[P.length-1]:pick(P);while(P.length>2&&BRX.q&&q.ans===BRX.q.ans);BRX.q=q;BRX.typed='';BRX.fb='';BRX.phase='wait';BRX.chord=new Set();BRX.keys=new Set()}
-function bProg(){const t=SXM.tab,x=S.sx.b;return t==='g2'?`Grade 2 short forms: ${Math.max(4,x.g2)} of ${G2W.length}${x.g1<26?' · finish Grade 1 first for the full set':''}`:`Grade 1 letters: ${x.g1} of 26 · 90% over 15 adds a letter`}
+function bProg(){const t=SXM.tab,x=S.sx.b,k=t==='g2'?'g':'b';return lsRev(k)?`Going back over ${lsN(k)}. You have earned ${lsMax(k)}, and that stays.`:t==='g2'?`Grade 2 short forms: ${Math.max(4,x.g2)} of ${G2W.length}${x.g1<26?' · finish Grade 1 first for the full set':''}`:`Grade 1 letters: ${x.g1} of 26 · 90% over 15 adds a letter`}
 function bReadUI(B){const q=BRX.q,t=SXM.tab;if(t==='read')B.append(brModeRow());const st=BRX.phase==='fb'?(BRX.ok?' ok':' bad'):'';const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2 brbox'+st});L.innerHTML=cellSVG(q.dots,{size:110,nums:S.sx.sl.nums});L.append(el('div',{class:'mvoice'},'dots '+q.dots.join('-')));
  const R=el('div',{class:'mright'});if(BRX.phase!=='fb')R.append(el('div',{class:'mtitle'},t==='g2'?'This cell alone is a whole word. Type the word, then ENTER.':'Look at the cell. Type the letter. Take your time.'));
  if(BRX.phase==='fb'){R.append(el('div',{class:'brverdict'+st},BRX.ok?'✓ RIGHT':'✗ NOT QUITE'))}
@@ -2294,10 +2303,10 @@ function bReadUI(B){const q=BRX.q,t=SXM.tab;if(t==='read')B.append(brModeRow());
 function bReadKey(e){if(e.code==='Escape')return false;if(BRX.phase==='fb'){if(e.code==='Enter'||e.code==='Space'){clearTimeout(BRX.tm);bNext();sxDraw()}return true}if(BRX.phase!=='wait')return true;const g2=SXM.tab==='g2';
  if(g2){if(e.code==='Backspace'){BRX.typed=BRX.typed.slice(0,-1)}else if(e.code==='Enter'){bCheck(BRX.typed.trim().toLowerCase()===BRX.q.ans);return true}else{const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;BRX.typed+=k.toLowerCase();FX.key()}const T=$('#bTyped');if(T)T.textContent=BRX.typed||'?';return true}
  const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;BRX.typed=k.toLowerCase();bCheck(BRX.typed===BRX.q.ans);return true}
-function bCheck(ok){const x=S.sx.b,g2=SXM.tab==='g2'||(SXM.tab==='write'&&BRX.g2);x.hist=x.hist||[];const a=sxLog(x.hist,ok,15);BRX.phase='fb';if(SXM.tab==='read')trk('braille',BRX.q.ans,ok);
+function bCheck(ok){const x=S.sx.b,g2=SXM.tab==='g2'||(SXM.tab==='write'&&BRX.g2);x.hist=x.hist||[];const rv=lsReview(g2?'g':'b',ok),a=rv?0:sxLog(x.hist,ok,15);BRX.phase='fb';if(SXM.tab==='read')trk('braille',BRX.q.ans,ok);
  BRX.ok=ok;if(ok){FX.ok();BRX.fb=BRX.q.label.toUpperCase()+' = dots '+BRX.q.dots.join('-')+'. Nice.'}else{FX.bad();BRX.fb='This cell is '+BRX.q.label.toUpperCase()+' = dots '+BRX.q.dots.join('-')+'.'}
  if(SXM.tab==='write'&&ok)x.six=(x.six||0)+1;
- if(x.hist.length>=15&&a>=.9){if(SXM.tab==='g2'){if(Math.max(4,x.g2)<G2W.length){x.g2=Math.max(4,x.g2)+1;x.hist=[];FX.ding();bigMsg('NEW SHORT FORM',G2W[x.g2-1][0].toUpperCase(),1.3)}}else if(x.g1<26){x.g1++;x.hist=[];FX.ding();bigMsg('NEW LETTER',String.fromCharCode(96+x.g1).toUpperCase(),1.3);if(x.g1===26)setTimeout(()=>sxSay('grade2'),1400)}}
+ if(!rv&&x.hist.length>=15&&a>=.9){if(SXM.tab==='g2'){if(Math.max(4,x.g2)<G2W.length){x.g2=Math.max(4,x.g2)+1;x.hist=[];FX.ding();bigMsg('NEW SHORT FORM',G2W[x.g2-1][0].toUpperCase(),1.3)}}else if(x.g1<26){x.g1++;x.hist=[];FX.ding();bigMsg('NEW LETTER',String.fromCharCode(96+x.g1).toUpperCase(),1.3);if(x.g1===26)setTimeout(()=>sxSay('grade2'),1400)}}
  store();sxDraw();if(x.rAuto)BRX.tm=setTimeout(()=>{bNext();sxDraw()},ok?2500:5000)}
 /* SIX-KEY, Perkins style (the standard): F D S = dots 1 2 3 (left pointer, middle, ring), J K L = dots 4 5 6 (right pointer, middle, ring). Press together, let go to send the cell. Fixed Dec 17: was S D F. */
 const SIXK={KeyF:1,KeyD:2,KeyS:3,KeyJ:4,KeyK:5,KeyL:6};
@@ -2498,11 +2507,11 @@ const HWORDS=['BAD','CAB','BED','ACE','BEAD','DAB','ADD','ABBA','FACE','CAFE','B
 const himg=c=>`<img class="asl${S.sx.h.mir?' mir':''}" src="asl/${c.toLowerCase()}.png" alt="Hand letter ${c}" draggable="false">`;
 const HX={};
 SXMODES.hand={title:'HAND LETTERS',tabs:[['learn','LEARN'],['read','READ IT'],['words','WORDS'],['name','YOUR NAME'],['camera','CAMERA']],
- open(){Object.keys(HX).forEach(k=>delete HX[k]);const x=S.sx.h,t=this.tab;if(t==='learn'){if(!x.intro){x.intro=1;store();sxSay('hands',{late:1,end:()=>sxSay('watch')})}else sxSay('watch')}if(t==='words')sxSay('words');if(t==='name')sxSay('name');hNext()},
+ open(){Object.keys(HX).forEach(k=>delete HX[k]);const x=S.sx.h,t=this.tab;if(t==='learn'){x.intro=1;if(LSAID.h)sxSay('watch')}if(t==='words')sxSay('words');if(t==='name')sxSay('name');hNext()},
  stop(){clearTimeout(HX.tm);clearInterval(HX.iv);camStop()},
  render(B){const t=this.tab;if(t==='camera')camUI(B);else if(t==='name')hNameUI(B);else hUI(B)},
  key(e){const t=this.tab;if(t==='name')return false;if(t==='camera')return camKey(e);return hKey(e)}};
-const hSet=()=>HORD.slice(0,Math.max(5,S.sx.h.n));
+const hSet=()=>HORD.slice(0,lsKey()==='h'?lsN('h'):Math.max(5,S.sx.h.n));
 function hNext(){const t=SXM.tab;HX.typed='';HX.fb='';HX.phase='wait';clearInterval(HX.iv);if(t==='words'){hwNext()}else{const s=hSet();let c;do c=Math.random()<.35?s[s.length-1]:pick(s);while(s.length>2&&c===HX.c);HX.c=c;if(t==='learn'&&(c==='J'||c==='Z'))sxSay('jz')}}
 function hShowI(){const b=$('#hPic');if(!b)return;const c=HX.word[HX.i];b.innerHTML=c?himg(c):'<div class="mtitle" style="padding-top:60px">…</div>';const L=$('#hIdx');if(L)L.textContent=HX.i<HX.word.length?`letter ${HX.i+1} of ${HX.word.length}`:'again'}
 function hUI(B){const t=SXM.tab,x=S.sx.h;if(t==='words')B.append(dPicker('hand',x,()=>{clearInterval(HX.iv);HX.q=[];hNext();sxDraw()},{noNums:1,extra:[bt('REPLAY (SPACE)',()=>hwReplay())]}));const W=el('div',{class:'mwrap'});const L=el('div',{class:'mleft2'});const pic=el('div',{class:'hpic',id:'hPic'});L.append(pic);
@@ -2510,14 +2519,14 @@ function hUI(B){const t=SXM.tab,x=S.sx.h;if(t==='words')B.append(dPicker('hand',
  const R=el('div',{class:'mright'});
  if(t==='learn'){R.append(el('div',{class:'mtitle'},'Watch the hand, then make the letter with yours.'),el('div',{class:'mbig'},HX.c),el('div',{class:'mvoice'},HX.c==='J'||HX.c==='Z'?'J and Z move. Draw them in the air.':'Make it, hold it, then press GOT IT (ENTER).'));const r=el('div',{class:'row'});r.append(bt('GOT IT (ENTER)',()=>hGot(1),'gold'),bt('TRY AGAIN',()=>hGot(0)));R.append(r)}
  else{R.append(el('div',{class:'mtitle'},t==='words'?(HX.line&&HX.line.includes(' ')&&dPrefs(x).src!=='words'&&dPrefs(x).src!=='letters'?`Word ${HX.wi} of ${HX.line.split(' ').length}: `:'')+'Read the fingerspelled word. Type it. SPACE shows it again.':'What letter is this hand making? Type it.'),el('div',{class:'mbig',id:'hTyped',style:'font-size:40px'},hesc(HX.typed)||'?'),el('div',{class:'mres',id:'hFb'},HX.fb||''))}
- R.append(el('div',{class:'mtitle'},`${Math.max(5,x.n)} of 26 letters · ${x.w} words read`));const ch=el('div',{class:'chips'});HORD.forEach((c,i)=>ch.append(el('span',{class:'chip'+(i<Math.max(5,x.n)?' have':'')},c)));R.append(ch);
+ R.append(el('div',{class:'mtitle'},lsKey()==='h'&&lsRev('h')?`Going back over ${lsN('h')} letters. You have earned ${lsMax('h')}, and that stays.`:`${Math.max(5,x.n)} of 26 letters · ${x.w} words read`));const ch=el('div',{class:'chips'});HORD.forEach((c,i)=>ch.append(el('span',{class:'chip'+(i<hSet().length?' have':'')},c)));R.append(ch);
  R.append(bt('LEFT HAND: '+(x.mir?'ON':'OFF'),()=>{x.mir^=1;store();if(x.mir)sxSay('yourway');sxDraw()}));if(t!=='words')R.append(pkBtn());W.append(L,R);B.append(W)}
-function hGot(ok){const x=S.sx.h;if(ok){FX.ok();x.hist=x.hist||[];sxLog(x.hist,1,8);if(x.hist.length>=8&&Math.max(5,x.n)<26){x.n=Math.max(5,x.n)+1;x.hist=[];FX.ding();bigMsg('NEW LETTER',HORD[x.n-1],1.2)}if(Math.random()<.3)sxSay('gotit')}else{FX.click();sxSay('again2')}store();hNext();sxDraw()}
+function hGot(ok){const x=S.sx.h;if(ok){FX.ok();x.hist=x.hist||[];if(!lsReview('h',1))sxLog(x.hist,1,8);if(!lsRev('h')&&x.hist.length>=8&&Math.max(5,x.n)<26){x.n=Math.max(5,x.n)+1;x.hist=[];FX.ding();bigMsg('NEW LETTER',HORD[x.n-1],1.2)}if(Math.random()<.3)sxSay('gotit')}else{FX.click();sxSay('again2')}store();hNext();sxDraw()}
 function hKey(e){if(e.code==='Escape')return false;const t=SXM.tab;if(t==='learn'){if(e.code==='Enter'){hGot(1);return true}return false}if(HX.phase!=='wait')return true;
  if(t==='words'){if(e.code==='Space'){hwReplay();return true}if(e.code==='Backspace')HX.typed=HX.typed.slice(0,-1);else if(e.code==='Enter'){hCheck(HX.typed===HX.word,HX.word);return true}else{const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;HX.typed+=k;FX.key();if(HX.typed===HX.word){hCheck(true,HX.word);return true}}const T=$('#hTyped');if(T)T.textContent=HX.typed||'?';return true}
  const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;HX.typed=k;hCheck(k===HX.c,HX.c);return true}
-function hCheck(ok,ans){const x=S.sx.h;HX.phase='fb';clearInterval(HX.iv);x.hist=x.hist||[];const a=sxLog(x.hist,ok,12);if(SXM.tab==='read')trk('hand',HX.c,ok);if(ok){FX.ok();HX.fb='Got it. '+ans;if(SXM.tab==='words'){x.w++;sxSay('gotit')}}else{FX.bad();HX.fb='That was '+ans+'.';sxSay('again2')}
- if(SXM.tab!=='words'&&x.hist.length>=12&&a>=.9&&Math.max(5,x.n)<26){x.n=Math.max(5,x.n)+1;x.hist=[];FX.ding();bigMsg('NEW LETTER',HORD[x.n-1],1.2)}store();sxDraw();HX.tm=setTimeout(()=>{hNext();sxDraw()},ok?900:1800)}
+function hCheck(ok,ans){const x=S.sx.h;HX.phase='fb';clearInterval(HX.iv);x.hist=x.hist||[];const rv=lsKey()==='h'&&lsReview('h',ok),a=rv?0:sxLog(x.hist,ok,12);if(SXM.tab==='read')trk('hand',HX.c,ok);if(ok){FX.ok();HX.fb='Got it. '+ans;if(SXM.tab==='words'){x.w++;sxSay('gotit')}}else{FX.bad();HX.fb='That was '+ans+'.';sxSay('again2')}
+ if(!rv&&SXM.tab!=='words'&&x.hist.length>=12&&a>=.9&&Math.max(5,x.n)<26){x.n=Math.max(5,x.n)+1;x.hist=[];FX.ding();bigMsg('NEW LETTER',HORD[x.n-1],1.2)}store();sxDraw();HX.tm=setTimeout(()=>{hNext();sxDraw()},ok?900:1800)}
 function hNameUI(B){const x=S.sx.h;B.append(el('p',{class:'sub',style:'margin:0'},'Type your name. Watch it spelled, then spell it with your hand.'));const r=el('div',{class:'row',style:'flex-wrap:nowrap'});const inp=el('input',{type:'text',id:'hName',maxlength:'20',autocomplete:'off','aria-label':'Your name'});inp.value=HX.name||S.certName||'';inp.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.code==='Enter')go();else if(ev.code==='Escape'){inp.blur();sxBack()}});r.append(inp);const go=()=>{HX.name=inp.value.toUpperCase().replace(/[^A-Z]/g,'');HX.ni=0;clearInterval(HX.iv);if(!HX.name)return;FX.ok();HX.iv=setInterval(()=>{HX.ni=(HX.ni+1)%(HX.name.length+2);hNameShow()},1000);hNameShow()};r.append(bt('SPELL IT',go,'gold'),bt('LEFT HAND: '+(x.mir?'ON':'OFF'),()=>{x.mir^=1;store();if(x.mir)sxSay('yourway');hNameShow();sxDraw()}));B.append(r);
  const strip=el('div',{class:'hstrip',id:'hStrip'});B.append(strip);if(HX.name)setTimeout(hNameShow,0)}
 function hNameShow(){const s=$('#hStrip');if(!s||!HX.name)return;s.innerHTML='';[...HX.name].forEach((c,i)=>{const d=el('div',{class:'hcell'+(i===HX.ni?' on':'')},himg(c)+`<b>${c}</b>`);s.append(d)})}
@@ -2772,6 +2781,32 @@ for(const id of['morse','braille','hand']){const M=SXMODES[id],o={open:M.open,st
  M.key=function(e){return this.tab==='pick'?pkKey(e):o.key.call(this,e)};
  M.up=function(e){return this.tab==='pick'?pkKeyUp(e):o.up&&o.up.call(this,e)}}
 const pkBtn=()=>bt('PICK LETTERS',()=>sxOpen(SXM.id,'pick'));
+
+/* ---------- LESSON BAR (Dec 22, 2026): BACK A LESSON / NEXT LESSON / EXPLAIN IT, right on the lesson screens.
+   Going back only changes what you practice. The earned lesson (m.n, b.g1, b.g2, h.n, t.n) is never lowered and review answers don't count against it. ---------- */
+const LSN={
+ m:{x:()=>S.sx.m,f:'n',min:2,L:()=>MORSE_ORDER,first:'E and T',say:['morse','hear','twenty','sayit']},
+ b:{x:()=>S.sx.b,f:'g1',min:5,L:()=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),first:'A to E',say:['braille','dots','b-a']},
+ g:{x:()=>S.sx.b,f:'g2',min:4,L:()=>G2W.map(w=>w[0].toUpperCase()),first:'the first 4',say:['grade2']},
+ h:{x:()=>S.sx.h,f:'n',min:5,L:()=>HORD,first:'A to E',say:['hands','watch']},
+ t:{x:()=>S.sx.t,f:'n',min:4,L:()=>TAPORDER,first:'E T A I',say:['tapcode','rowcol']}};
+const lsMax=k=>Math.max(LSN[k].min,LSN[k].x()[LSN[k].f]||0);
+const lsN=k=>{const v=(LSN[k].x().vw||{})[k],m=lsMax(k);return v>=LSN[k].min&&v<m?v:m};// the lesson on screen, counted in letters
+const lsRev=k=>lsN(k)<lsMax(k);
+const lsKey=()=>{if(!SXM)return'';const t=SXM.tab;return SXM.id==='morse'&&(t==='learn'||t==='lights')?'m':SXM.id==='braille'&&t==='read'&&S.sx.b.rMode!=='line'?'b':SXM.id==='braille'&&t==='g2'?'g':SXM.id==='hand'&&(t==='learn'||t==='read')?'h':SXM.id==='tap'&&(t==='learn'||t==='send')?'t':''};
+const LSR={k:'',h:[]};
+/* review answers: kept apart from the real score. 90% of 10 tells you you're ready to move up again */
+function lsReview(k,ok){if(!lsRev(k))return false;if(LSR.k!==k){LSR.k=k;LSR.h=[]}const a=sxLog(LSR.h,ok,10);if(LSR.h.length>=10&&a>=.9){LSR.h=[];FX.ding();bigMsg('YOU HAVE IT','NEXT LESSON when you are ready',1.5)}return true}
+function lsGo(k,n){const x=LSN[k].x();x.vw=x.vw&&typeof x.vw==='object'?x.vw:{};x.vw[k]=n;LSR.h=[];store();const was=SXM.tab;hush();if(SXM.stop)SXM.stop();if(k==='m'){ML.ch=ML.prev=null;ML.miss=[];ML.big='';ML.sub='';ML.phase='idle'}else if(k==='t'){TL.phase='idle';TL.big='';TL.sub='';TL.typed='';TL.target=null}else if(k==='h'){HX.c=null;hNext()}else{BRX.q=null;bNext()}SXM.tab=was;sxDraw()}
+function lsMove(k,d){const n=lsN(k)+d,m=lsMax(k),C=LSN[k];if(n<C.min){toast('This is lesson 1, the first one.');return}if(n>m){toast(m>=C.L().length?'This is the last lesson.':'Earn the next one here, or use PICK for any letter.',2.6);return}lsGo(k,n)}
+function lsExplain(k){hush();audioInit();const L=LSN[k].say.slice(),id=SXM.id,t=SXM.tab;const nx=()=>{const s=L.shift();if(!s||!SXM||SXM.id!==id||SXM.tab!==t)return;sxSay(s,{late:1,end:ok=>{if(ok)nx()}})};if(S.snd.mute||S.snd.chat===3||!S.snd.voices.calm){toast('The voice is off. Tap the speaker button up top to turn it on.',3);return}nx()}
+function lsBar(B){const k=lsKey();if(!k)return;const C=LSN[k],n=lsN(k),m=lsMax(k),R=el('div',{class:'lsbar'});
+ const b=bt('◀ BACK A LESSON',()=>lsMove(k,-1),n>C.min?'':'dim'),f=bt('NEXT LESSON ▶',()=>lsMove(k,1),n<m?'':'dim');b.id='lsBack';f.id='lsNext';
+ const s=el('select',{id:'lsSel','aria-label':'Pick a lesson'});for(let i=C.min;i<=m;i++){const o=el('option',{value:i},`Lesson ${i-C.min+1}: `+(i===C.min?C.first:'adds '+hesc(C.L()[i-1]))+(i===m?' (newest)':''));if(i===n)o.setAttribute('selected','');s.append(o)}
+ s.addEventListener('change',()=>{FX.click();const v=+s.value;s.blur();lsGo(k,v)});s.addEventListener('keydown',e=>e.stopPropagation());const e=bt('EXPLAIN IT',()=>lsExplain(k));e.id='lsTell';R.append(b,s,f,e);B.append(R)}
+/* the sergeant explains the screen the first time you open it each visit */
+const LSAID={};function lsHello(){const k=lsKey();if(!k||LSAID[k]||!AU.ctx)return;LSAID[k]=1;setTimeout(()=>{if(lsKey()===k)lsExplain(k)},120)}
+for(const id of['morse','braille','hand','tap']){const M=SXMODES[id],r=M.render,o=M.open;M.render=function(B){lsBar(B);return r.call(this,B)};M.open=function(){const v=o.call(this);lsHello();return v}}
 
 
 /* ---------- keyboard routing ---------- */
