@@ -269,3 +269,26 @@ On the typing screen, Wackadoodles, the pause screen and every Special Typing sc
 
 ### Morse READ (new tab)
 A line of Morse code like the typing screen. The yellow letter beeps and flashes; type what it is. SPACE plays it again. Green or red under each one, next line waiting underneath. Letters, words, sentences, story, wacky story or numbers, at EASY (5 WPM) to FAST (20 WPM). SOUND turns the beeps off if you want to read by sight only.
+
+## New in v1.5 (Dec 22, 2026): PICK what you want to work on
+
+Morse, Braille and Hand Letters each have a new **PICK** tab.
+
+**Pick by**
+- **LESSONS**: every lesson shows its letters. Tap any lesson, or use **BACK** and **NEXT**.
+- **TAP LETTERS**: tap exactly the letters you want. ALL I KNOW picks everything you have learned.
+- **ONE NEW LETTER**: one letter, mixed with three you already know. Half the questions are the new one.
+- **TROUBLE LETTERS**: the ones you missed most in your last 10 answers for each letter.
+
+**Train on** LETTERS, TINY WORDS (2 and 3 letters) or ARMY WORDS (4 and 5 letters). **ONLY MY LETTERS: ON** uses only words made from your picked letters. If too few words fit, it mixes in letter groups and tells you.
+
+**Time**: no clock, 5, 10 or 30 minutes. The clock starts on your first answer and stops while you are paused.
+
+**How**: Morse HEAR IT or SEND IT. Braille READ IT or TYPE IT (six keys). Hand letters READ IT. For hearing and reading you can type the answer or tap it, so it works on a phone with no keyboard.
+
+It is practice only. Your lessons never go down, and never move up from here. At the end it lists the letters you missed, with a button to drill just those.
+
+Also in v1.5:
+- Braille CLASS lesson buttons show their letters and have back and next arrows.
+- Fixed: a new player who only played Special Typing lost that progress when the page was reloaded.
+- Screens that ran off the bottom now shrink to fit.

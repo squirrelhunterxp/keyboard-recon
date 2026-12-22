@@ -199,6 +199,12 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
 .bcbox b{font-family:var(--mono);font-size:17px;line-height:1.1}.brbox{border:6px solid transparent;border-radius:16px;padding:6px 10px;transition:border-color .15s}.brbox.ok{border-color:#2fb52f;background:rgba(47,181,47,.13);box-shadow:0 0 0 5px rgba(47,181,47,.3)}.brbox.bad{border-color:#e0281c;background:rgba(224,40,28,.1);box-shadow:0 0 0 5px rgba(224,40,28,.28)}
 .brtyped{display:flex;flex-direction:column;align-items:center;min-width:150px;border-color:#9a9078;border-style:dashed}.brtyped.ok,.brtyped.bad{border-style:solid}
 .brverdict{font-family:var(--st);font-size:30px;padding:2px 14px;border-radius:10px;color:#fff}.brverdict.ok{background:#2fb52f}.brverdict.bad{background:#e0281c}
+#sx .vbtn{flex:none;min-width:42px;padding-left:4px;padding-right:4px}
+#sxTabs .btn{padding-left:4px!important;padding-right:4px!important}#sx .top{gap:5px}#sxTabs{gap:3px}
+.mchart:not(.big){grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}.mchart .mcc{height:auto;overflow:visible}.mchart .mcc small{white-space:normal!important;overflow-wrap:anywhere;line-height:1.1;font-size:7.4px}
+.pk{gap:6px}.pkbody{display:flex;gap:8px;align-items:center;justify-content:center;min-height:84px;width:100%}.pkles{display:grid;grid-template-columns:repeat(4,auto);gap:7px}.dpick .pkles .btn{font-size:12px;padding:4px 10px;min-height:36px}.pkles small{display:block;font-size:9px;opacity:.75}.pkabc{display:grid;grid-template-columns:repeat(13,32px);gap:5px}.dpick .pkabc .btn{width:32px;padding:0;min-height:28px;font-size:14px}.pkabc .btn:not(.have):not(.sel){opacity:.62}.pkside{display:flex;flex-direction:column;gap:6px}.btn.dim{opacity:.4}.pktrb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-weight:800}.pktrb span{display:flex;flex-direction:column;align-items:center;font-size:10px;border:2px solid #e0281c;border-radius:9px;padding:3px 9px}.pktrb b{font-family:var(--st);font-size:22px}
+.pkpv{display:flex;gap:5px;justify-content:center;align-items:center;min-height:66px}.pkc{display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:50px;height:64px;border:2px solid #b9ae92;border-radius:9px;background:#fbf6e6;color:#23291c;padding:2px 5px;cursor:pointer}.pkc.nw{border-color:#ffbe2e;box-shadow:0 0 0 3px rgba(255,190,46,.5)}.pkc b{font-family:var(--st);font-size:15px}.pkcode{font-family:var(--mono);font-weight:900;font-size:17px;white-space:nowrap}.pkhand img{height:38px;width:auto;display:block}.pkhand.big img{height:92px}
+.pkb{color:#23291c}.pks{min-height:64px;display:flex;align-items:center;justify-content:center}.pkb .pkcode{font-size:24px}.pkq{font-family:var(--st);font-size:34px;opacity:.4}.brc.cur.bad{border-color:#e0281c;box-shadow:0 0 0 5px rgba(224,40,28,.35)}.pkok{color:#2fb52f;font-weight:900}.pkno{color:#e0281c;font-weight:900}.pkans{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:720px}.pkans .btn{min-width:38px;min-height:34px;padding:2px 8px;font-size:15px}
 .brline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:1000px;margin:8px 0}.brc{display:flex;flex-direction:column;align-items:center;border:5px solid #b9ae92;border-radius:12px;padding:6px 4px 2px;min-width:62px;background:#fbf6e6}.brc b{font-family:var(--st);font-size:22px;min-height:28px}.brc.cur{border-color:#ffbe2e;box-shadow:0 0 0 5px rgba(255,190,46,.45)}.brc.ok{border-color:#2fb52f;background:rgba(47,181,47,.13)}.brc.bad{border-color:#e0281c;background:rgba(224,40,28,.1)}.brc.sp{min-width:44px}.brsp{height:60px;display:flex;align-items:center;font-size:11px;color:#8a8170}
 .brnext{display:flex;gap:4px;align-items:center;opacity:.45;flex-wrap:wrap;justify-content:center}.brnext span{font-family:var(--st);font-size:11px;margin-right:8px}.brnext i.gap{width:14px}
 .mrline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:1100px;margin:6px 0}.mrc{display:flex;flex-direction:column;align-items:center;justify-content:space-between;border:5px solid #b9ae92;border-radius:12px;padding:6px 6px 2px;min-width:58px;min-height:96px;background:#fbf6e6}.mrc .code{font-family:var(--mono);font-size:30px;font-weight:900;letter-spacing:-1px;line-height:1.1;white-space:nowrap}.mrc b{font-family:var(--st);font-size:22px;min-height:28px}.mrc.cur{border-color:#ffbe2e;box-shadow:0 0 0 5px rgba(255,190,46,.45)}.mrc.ok{border-color:#2fb52f;background:rgba(47,181,47,.13)}.mrc.bad{border-color:#e0281c;background:rgba(224,40,28,.1)}.mrc.sp{min-width:30px;border-style:dashed}
@@ -974,7 +980,8 @@ const sg=()=>h32('KR'+UNITS.map(U=>S.st[U.id].join('')).join('|')+S.ls.join('')+
 const sign_=()=>{S.sig=sg()};
 try{const p=JSON.parse(localStorage.getItem(SAVE));if(p&&typeof p==='object'){const d=DEF();S={...d,...p,snd:{...SND,...p.snd,voices:{...SND.voices,...(p.snd&&p.snd.voices)}},acc:{...ACC,...p.acc,swap:{...(p.acc&&p.acc.swap)}},binds:p.binds||{},best:p.best||{},hist:Array.isArray(p.hist)?p.hist.slice(-60):[],profiles:Array.isArray(p.profiles)?p.profiles.slice(0,3):[null,null,null],paints:p.paints||{},orders:p.orders||{},sx:sxFix(p.sx)};
  const st=d.st;for(const U of UNITS){const a=p.st&&p.st[U.id];if(Array.isArray(a))a.slice(0,7).forEach((v,i)=>st[U.id][i]=clamp(v|0,0,3))}S.st=st;S.ls=Array.isArray(p.ls)?d.ls.map((_,i)=>clamp(p.ls[i]|0,0,3)):d.ls;
- if(!UNITS[S.unit])S.unit=1;if(p.sig!==sg()){TAMPER=1;const keep=S;S=DEF();for(const k of['snd','acc','binds','theme','big','tx','hc','letters','fcol','certName','an','profiles','hist','best'])S[k]=keep[k];sign_()}}}catch(e){}
+ if(!UNITS[S.unit])S.unit=1;if(p.sig!==sg()){TAMPER=1;const keep=S;S=DEF();for(const k of['snd','acc','binds','theme','big','tx','hc','letters','fcol','certName','an','profiles','hist','best','sx','xt'])if(keep[k]!=null)S[k]=keep[k];sign_()}}}catch(e){}
+if(!S.sig)sign_();// Dec 22: a new player's save is signed from the start, so Special Typing progress is never thrown out
 if(!S.sndV){const o=S.snd;if([o.m,o.mu,o.v,o.fx].join()==='80,25,75,80'||[o.m,o.mu,o.v,o.fx].join()==='75,15,55,60'){o.m=80;o.mu=25;o.v=75;o.fx=80}S.sndV=2}
 const store=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}};
 const total=()=>UNITS.slice(1).reduce((a,U)=>a+S.st[U.id].reduce((x,y)=>x+y,0),0)+S.ls.reduce((a,b)=>a+b,0);
@@ -1997,7 +2004,9 @@ function spDoorUI(){const G=$('#spGrid');G.innerHTML='';for(const[id,n,sub]of SP
 const SXMODES={};
 function sxOpen(id,tab){const M=SXMODES[id];if(!M)return;$('#toast').style.display='none';if(SXM&&SXM.stop)SXM.stop();SXM=M;M.id=id;$('#sxT').textContent=M.title;if(tab!=null)M.tab=tab;else if(M.tab==null)M.tab=M.tabs?M.tabs[0][0]:'';if(cur!=='sx')show('sx');else{hush();musicStop()}sxTabs();M.open&&M.open();sxDraw()}
 function sxTabs(){const T=$('#sxTabs');T.innerHTML='';if(!SXM||!SXM.tabs)return;for(const[k,n]of SXM.tabs){const b=document.createElement('button');b.className='btn'+(SXM.tab===k?' sel':'');b.textContent=n;b.onclick=()=>{FX.click();if(SXM.stop)SXM.stop();SXM.tab=k;sxTabs();SXM.open&&SXM.open();sxDraw()};T.append(b)}}
-function sxDraw(){if(SXM&&SXM.render){const B=$('#sxB');B.innerHTML='';SXM.render(B);labels()}}
+function sxDraw(){if(SXM&&SXM.render){const B=$('#sxB');B.innerHTML='';SXM.render(B);labels();sxFit()}}
+// nothing runs off the bottom: if a screen is taller than the card, shrink it to fit
+function sxFit(){const B=$('#sxB');B.style.zoom='';if(!SXM||SXM.id==='slate')return;let z=1;for(let i=0;i<10&&B.scrollHeight>B.clientHeight+1&&z>.52;i++){z-=.05;B.style.zoom=z.toFixed(2)}}
 function sxBack(){if(SXM&&SXM.back&&SXM.back())return;if(SXM&&SXM.stop)SXM.stop();SXM=null;show('spdoor')}
 $('#sxBack').onclick=()=>{FX.click();sxBack()};
 // leaving the sx screen any other way stops the mode
@@ -2093,7 +2102,7 @@ function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let 
 const keyCh=e=>{if(e.ctrlKey||e.metaKey||e.altKey||!e.key||e.key.length!==1)return'';return e.key.toUpperCase()};
 /* ---------- the mode ---------- */
 const ML={};// live state of the Morse screen
-SXMODES.morse={title:'MORSE CODE',tabs:[['learn','SCHOOL'],['chart','CHART'],['lights','LIGHTS OUT'],['ladder','LADDER'],['copy','COPY BEHIND'],['read','READ'],['send','SEND']],
+SXMODES.morse={title:'MORSE',tabs:[['learn','SCHOOL'],['chart','CHART'],['lights','LIGHTS OUT'],['ladder','LADDER'],['copy','COPY BEHIND'],['read','READ'],['send','SEND']],
  open(){Object.keys(ML).forEach(k=>delete ML[k]);ML.phase='idle';if(this.tab==='ladder'&&!S.sx.m.cbIntro){S.sx.m.cbIntro=1;store();sxSay('copybehind')}if(this.tab==='send'&&!S.sx.m.keyIntro){S.sx.m.keyIntro=1;store();sxSay('key')}if(this.tab==='lights')sxSay('lights')},
  stop(){mStop();clearTimeout(ML.tm);clearTimeout(ML.tm2);clearTimeout(ML.tm3);try{sidetoneOff()}catch(_){}ML.phase='idle'},
  render(B){const t=this.tab;if(t==='chart')mChartUI(B);else if(t==='learn'||t==='lights')mLearnUI(B);else if(t==='ladder')mLadderUI(B);else if(t==='copy')mCopyUI(B);else if(t==='read')mrUI(B);else mpUI(B)},
@@ -2115,7 +2124,7 @@ function mLearnUI(B){const x=S.sx.m,lo=SXM.tab==='lights',set=mSet(),acc=x.hist.
  else{const chips=el('div',{class:'chips'});MORSE_ORDER.forEach((c,i)=>chips.append(el('span',{class:'chip'+(i<x.n?' have':'')+(i===x.n-1?' new':'')},c)));right.append(chips)}
  right.append(el('div',{class:'mtitle'},`${x.n} of ${MORSE_ORDER.length} letters · last ${x.hist.length} answers: ${acc}% · 90% over 20 earns the next one`));
  const bar=el('div',{class:'bar'});bar.append(el('i',{style:`width:${acc}%`}));right.append(bar);
- const sp=el('div',{class:'row',style:'gap:5px'});sp.append(el('span',{class:'mtitle'},'Spacing'),bt('−',()=>{x.eff=Math.max(5,x.eff-1);store();sxDraw()}),el('b',{class:'mtitle'},x.eff+' WPM'),bt('+',()=>{x.eff=Math.min(20,x.eff+1);store();if(!x.sped){x.sped=1;sxSay('speedup')}sxDraw()}));right.append(sp);
+ const sp=el('div',{class:'row',style:'gap:5px'});sp.append(el('span',{class:'mtitle'},'Spacing'),bt('−',()=>{x.eff=Math.max(5,x.eff-1);store();sxDraw()}),el('b',{class:'mtitle'},x.eff+' WPM'),bt('+',()=>{x.eff=Math.min(20,x.eff+1);store();if(!x.sped){x.sped=1;sxSay('speedup')}sxDraw()}));if(ML.phase==='idle')sp.append(pkBtn());right.append(sp);
  const go=mSeeRow(lo);go.append(bt(ML.phase==='idle'?'START (ENTER)':'SAY AGAIN (SPACE)',()=>ML.phase==='idle'?mLearnStart():mLearnReplay(),'gold'));if(ML.phase!=='idle')go.append(bt('STOP',()=>{SXM.stop();sxDraw()}));right.append(go);
  if(x.plat===x.n&&x.at>=150)right.append(el('div',{class:'coach'},'Stuck on a speed? Every operator hits that wall. One to three weeks. Keep plugging.'));
  W.append(left,right);B.append(W)}
@@ -2127,7 +2136,7 @@ function mLearnReplay(){if(ML.phase==='idle'||!ML.ch)return;ML.rep=(ML.rep||0)+1
 function mRefresh(){const b=$('#mBig'),s=$('#mSub');if(b)b.textContent=ML.big;if(s)s.textContent=ML.sub}
 function mLearnKey(e){if(e.code==='Escape')return false;if(e.code==='Enter'&&ML.phase==='idle'){mLearnStart();return true}if(ML.phase==='idle'||ML.phase==='intro'||ML.phase==='fb')return false;
  if(e.code==='Space'){mLearnReplay();return true}const k=keyCh(e);if(!k||!MC[k])return false;
- const x=S.sx.m,ok=k===ML.ch,p=MC[ML.ch];ML.got=1;x.at++;sxLog(x.hist,ok,20);ML.miss=ML.miss||[];
+ const x=S.sx.m,ok=k===ML.ch,p=MC[ML.ch];ML.got=1;x.at++;trk('morse',ML.ch,ok);sxLog(x.hist,ok,20);ML.miss=ML.miss||[];
  if(ok){FX.ok();ML.big=ML.ch;ML.sub=mVoice(p);if(MK.live)MK.live.textContent=mDots(p);mRefresh();store();ML.phase='fb';ML.tm=setTimeout(()=>{if(!mUnlock())mNext()},520)}
  else{FX.bad();ML.miss.push(ML.ch);ML.big=ML.ch;ML.sub='Not '+k+'. '+mVoice(p);if(MK.live)MK.live.textContent=mDots(p);mRefresh();store();ML.phase='fb';mStop();
   const again=()=>{mPlay(ML.ch,{c:20,e:x.eff,lights:SXM.tab==='lights',done:()=>{ML.tm=setTimeout(()=>{if(!mUnlock())mNext()},700)}})};
@@ -2281,11 +2290,11 @@ function bReadUI(B){const q=BRX.q,t=SXM.tab;if(t==='read')B.append(brModeRow());
  if(BRX.phase==='fb')R.append(bt('NEXT ▶ (ENTER or SPACE)',()=>{clearTimeout(BRX.tm);bNext();sxDraw()},'gold'));
  R.append(el('div',{class:'mtitle'},bProg()));
  const ch=el('div',{class:'chips'});bPool().forEach(p=>ch.append(el('span',{class:'chip have',title:p.label},p.label.length>3?p.label.slice(0,4):p.label)));R.append(ch);
- const r=el('div',{class:'row'});r.append(bt('AUTO NEXT: '+(S.sx.b.rAuto?'ON':'OFF'),()=>{S.sx.b.rAuto^=1;store();sxDraw()},S.sx.b.rAuto?'sel':''),bt('DOT NUMBERS '+(S.sx.sl.nums?'ON':'OFF'),()=>{S.sx.sl.nums^=1;store();sxDraw()}),bt('SLATE CHECK',()=>sxOpen('slate'),'gold'));r.style.flexWrap='wrap';r.style.justifyContent='center';r.style.marginTop='10px';const LW=el('div',{style:'display:flex;flex-direction:column;align-items:center'});LW.append(L,r);W.append(LW,R);B.append(W)}
+ const r=el('div',{class:'row'});r.append(bt('AUTO NEXT: '+(S.sx.b.rAuto?'ON':'OFF'),()=>{S.sx.b.rAuto^=1;store();sxDraw()},S.sx.b.rAuto?'sel':''),bt('DOT NUMBERS '+(S.sx.sl.nums?'ON':'OFF'),()=>{S.sx.sl.nums^=1;store();sxDraw()}),bt('SLATE CHECK',()=>sxOpen('slate'),'gold'));if(t==='read')r.append(pkBtn());r.style.flexWrap='wrap';r.style.justifyContent='center';r.style.marginTop='10px';const LW=el('div',{style:'display:flex;flex-direction:column;align-items:center'});LW.append(L,r);W.append(LW,R);B.append(W)}
 function bReadKey(e){if(e.code==='Escape')return false;if(BRX.phase==='fb'){if(e.code==='Enter'||e.code==='Space'){clearTimeout(BRX.tm);bNext();sxDraw()}return true}if(BRX.phase!=='wait')return true;const g2=SXM.tab==='g2';
  if(g2){if(e.code==='Backspace'){BRX.typed=BRX.typed.slice(0,-1)}else if(e.code==='Enter'){bCheck(BRX.typed.trim().toLowerCase()===BRX.q.ans);return true}else{const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;BRX.typed+=k.toLowerCase();FX.key()}const T=$('#bTyped');if(T)T.textContent=BRX.typed||'?';return true}
  const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;BRX.typed=k.toLowerCase();bCheck(BRX.typed===BRX.q.ans);return true}
-function bCheck(ok){const x=S.sx.b,g2=SXM.tab==='g2'||(SXM.tab==='write'&&BRX.g2);x.hist=x.hist||[];const a=sxLog(x.hist,ok,15);BRX.phase='fb';
+function bCheck(ok){const x=S.sx.b,g2=SXM.tab==='g2'||(SXM.tab==='write'&&BRX.g2);x.hist=x.hist||[];const a=sxLog(x.hist,ok,15);BRX.phase='fb';if(SXM.tab==='read')trk('braille',BRX.q.ans,ok);
  BRX.ok=ok;if(ok){FX.ok();BRX.fb=BRX.q.label.toUpperCase()+' = dots '+BRX.q.dots.join('-')+'. Nice.'}else{FX.bad();BRX.fb='This cell is '+BRX.q.label.toUpperCase()+' = dots '+BRX.q.dots.join('-')+'.'}
  if(SXM.tab==='write'&&ok)x.six=(x.six||0)+1;
  if(x.hist.length>=15&&a>=.9){if(SXM.tab==='g2'){if(Math.max(4,x.g2)<G2W.length){x.g2=Math.max(4,x.g2)+1;x.hist=[];FX.ding();bigMsg('NEW SHORT FORM',G2W[x.g2-1][0].toUpperCase(),1.3)}}else if(x.g1<26){x.g1++;x.hist=[];FX.ding();bigMsg('NEW LETTER',String.fromCharCode(96+x.g1).toUpperCase(),1.3);if(x.g1===26)setTimeout(()=>sxSay('grade2'),1400)}}
@@ -2370,7 +2379,7 @@ function brLineLive(){const S2=$('#brStrip');if(!S2)return;S2.innerHTML='';[...B
   d.innerHTML=(c===' '?'<div class="brsp">space</div>':cellSVG(BRL[c],{size:40}))+`<b>${done?(c===' '?'␣':c.toUpperCase()):cur&&BRL2.wrong?'<span style="color:#e0281c">'+BRL2.wrong.toUpperCase()+'</span>':'&nbsp;'}</b>`;S2.append(d)});
  const m=$('#brMsg');if(m)m.innerHTML=BRL2.res||BRL2.msg||'';const N=$('#brNext');if(N){N.innerHTML='<span>NEXT LINE</span>'+[...(BRL2.next||'')].map(c=>c===' '?'<i class="gap"></i>':cellSVG(BRL[c],{size:26})).join('')}}
 function brLineKey(e){if(e.code==='Escape')return false;if(BRL2.res){if(e.code==='Enter'||e.code==='Space'){brNew();sxDraw()}return true}
- const c=BRL2.line[BRL2.i];let k=e.code==='Space'?' ':keyCh(e);if(!k)return false;k=k.toLowerCase();if(!/^[a-z ]$/.test(k))return false;if(!BRL2.t0)BRL2.t0=performance.now();
+ const c=BRL2.line[BRL2.i];let k=e.code==='Space'?' ':keyCh(e);if(!k)return false;k=k.toLowerCase();if(!/^[a-z ]$/.test(k))return false;if(!BRL2.t0)BRL2.t0=performance.now();if(!BRL2.bad[BRL2.i])trk('braille',c,k===c);
  if(k===c){FX.key();BRL2.i++;BRL2.wrong='';BRL2.msg=c===' '?'':'<span style="color:#2fb52f;font-weight:900">✓ '+c.toUpperCase()+'</span> = dots '+BRL[c].join('-');
   if(BRL2.i>=BRL2.line.length){const n=BRL2.line.length,acc=Math.max(0,Math.round(100*n/(n+BRL2.err))),cpm=Math.round(n/Math.max((performance.now()-BRL2.t0)/60000,.05));const x=S.sx.b;
    if(acc>=90){FX.ding();if(cpm>(x.rBest||0))x.rBest=cpm;store()}else FX.bad();
@@ -2443,7 +2452,7 @@ function bcDemo(){const c='abcdefghij'[BC.demo%10];BC.demo++;BC.show=c;FX.key();
 function bcSayFor(c){const d=bDotsOf(c);return `${c==='#'?'NUMBER SIGN (numbers next)':/[0-9]/.test(c)?c+' (same as '+'jabcdefghi'[+c].toUpperCase()+')':c.toUpperCase()} = dot${d.length>1?'s':''} ${d.join(' ')} = ${d.map(n=>`<b style="color:${BCOL[n]}">${BFIN[n]} (${BKEY[n]})</b>`).join(' + ')}`}
 function bcLive(){const t=SXM&&SXM.tab;if(t==='hands'){const live=[...BC.chord],c=BC.show,want=live.length?[]:(c?bDotsOf(c):[]);const kb=$('#bcKb');if(kb){kb.innerHTML=kbSVG({want,down:[...BC.keys,...live]});kbHook(kb)}
   const cell=$('#bcCell');if(cell)cell.innerHTML=cellC(live.length?live:want,{size:84});const made=live.length?bLetterOf(live):c;const b=$('#bcBig');if(b)b.textContent=made?made.toUpperCase():live.length?'?':'?';const sy=$('#bcSay');if(sy)sy.innerHTML=live.length?(made?bcSayFor(made):'That shape is not a letter yet. Dots '+live.sort().join(' ')):c?bcSayFor(c):'Press SHOW ME, or put your fingers on the keys and try.'}
- if(t==='class')bcClassLive()}
+ if(t==='class'||t==='type')bcClassLive()}
 /* ===== CLASS: a typing class line, each letter with its dots under it ===== */
 function bcLetters(lv){let s='';for(let i=0;i<=lv&&i<6;i++)s+=BCLS[i].L;return s||'abcdefghijklmnopqrstuvwxyz'}
 function bcNewLine(){const lv=BC.lv,C=BCLS[lv],all=bcLetters(lv),nw=C.L||'';const parts=[];
@@ -2452,8 +2461,8 @@ function bcNewLine(){const lv=BC.lv,C=BCLS[lv],all=bcLetters(lv),nw=C.L||'';cons
  let line=parts.join(' ');if(line.length>30)line=line.slice(0,30).replace(/\s+\S*$/,'');BC.line=line;BC.i=0;BC.err=0;BC.bad={};BC.t0=0;BC.res='';BC.chord=new Set();BC.keys=new Set()}
 function bcClassUI(B){const x=S.sx.b,lv=BC.lv;
  if(BC.tab==='type'){btTop(B)}else{
- const top=el('div',{class:'row',style:'gap:4px;flex-wrap:nowrap'});BCLS.forEach((c,i)=>top.append(bt(String(i+1),()=>{BC.lv=i;bcNewLine();sxDraw()},(i===lv?'sel ':'')+(i<x.cls?'gold':''))));
- top.append(el('span',{class:'mtitle',style:'margin-left:6px;white-space:nowrap'},`Lesson ${lv+1}: ${BCLS[lv].n} · ${BCLS[lv].sub}`));B.append(top)}
+ const top=el('div',{class:'row',style:'gap:4px;flex-wrap:nowrap'});const mv=d=>()=>{const n=lv+d;if(n<0||n>=BCLS.length){toast(n<0?'This is lesson 1, the first one.':'This is the last lesson.');return}BC.lv=n;bcNewLine();sxDraw()};top.append(bt('◀',mv(-1)));BCLS.forEach((c,i)=>top.append(bt((i+1)+' '+['A–E','F–J','K–O','P–T','U–Z','W','WORDS'][i],()=>{BC.lv=i;bcNewLine();sxDraw()},(i===lv?'sel ':'')+(i<x.cls?'gold':''))));
+ top.append(bt('▶',mv(1)));B.append(top,el('div',{class:'mtitle'},`Lesson ${lv+1}: ${BCLS[lv].n} · ${BCLS[lv].sub}`))}
  const strip=el('div',{class:'bcstrip',id:'bcStrip'});B.append(strip);
  const low=el('div',{class:'mwrap',style:'gap:10px;align-items:center'});const L=el('div',{style:'display:flex;flex-direction:column;align-items:center;gap:2px;min-width:150px'});L.append(el('div',{class:'mbig',id:'bcBig',style:'font-size:56px'}),el('div',{id:'bcCell'}));
  const M=el('div',{style:'display:flex;flex-direction:column;align-items:center;gap:4px;flex:1'});M.append(el('div',{id:'bcKb'}),el('div',{class:'mres',id:'bcSay',style:'min-height:22px'}));low.append(L,M);B.append(low);
@@ -2471,7 +2480,7 @@ function bcKey(e){if(e.code==='Escape')return false;const n=SIXK[e.code];if(n){i
 function bcUp(e){const n=SIXK[e.code];if(!n)return;BC.keys.delete(n);if(!BC.keys.size&&BC.chord.size){if(bTyping())bcSend();else{bcLive();const made=bLetterOf([...BC.chord]);if(made)FX.ok();BC.show=null;setTimeout(()=>{if(!BC.keys.size){BC.chord.clear();BC.show=made||null;bcLive()}},700)}}else bcLive()}
 function bcSend(){if(!bTyping()||BC.res)return;const d=[...BC.chord];if(!d.length)return;bcCommit(d,false)}
 function bcCommit(d,space){const c=BC.line[BC.i];if(c==null||BC.res)return;if(!BC.t0)BC.t0=performance.now();BC.chord.clear();BC.keys.clear();
- const ok=space?c===' ':(c!==' '&&[...d].sort().join()===bDotsOf(c).slice().sort().join());
+ const ok=space?c===' ':(c!==' '&&[...d].sort().join()===bDotsOf(c).slice().sort().join());if(!BC.bad[BC.i])trk('braille',c,ok);
  if(ok){FX.ok();BC.i++;if(BC.i>=BC.line.length)bcDone()}else{FX.bad();BC.err++;BC.bad[BC.i]=1;const got=space?'space':bLetterOf(d);const sy=$('#bcSay');bcClassLive();if(sy)sy.innerHTML=`That was ${got?(got==='space'?'a space':got.toUpperCase()+' (dots '+[...d].sort().join(' ')+')'):'dots '+[...d].sort().join(' ')}. `+(c===' '?'This one is SPACE.':bcSayFor(c));return}
  bcClassLive()}
 function bcDone(){const x=S.sx.b,cells=BC.line.length,acc=Math.max(0,Math.round(100*cells/(cells+BC.err))),min=(performance.now()-BC.t0)/60000,cpm=Math.round(cells/Math.max(min,.05));
@@ -2502,12 +2511,12 @@ function hUI(B){const t=SXM.tab,x=S.sx.h;if(t==='words')B.append(dPicker('hand',
  if(t==='learn'){R.append(el('div',{class:'mtitle'},'Watch the hand, then make the letter with yours.'),el('div',{class:'mbig'},HX.c),el('div',{class:'mvoice'},HX.c==='J'||HX.c==='Z'?'J and Z move. Draw them in the air.':'Make it, hold it, then press GOT IT (ENTER).'));const r=el('div',{class:'row'});r.append(bt('GOT IT (ENTER)',()=>hGot(1),'gold'),bt('TRY AGAIN',()=>hGot(0)));R.append(r)}
  else{R.append(el('div',{class:'mtitle'},t==='words'?(HX.line&&HX.line.includes(' ')&&dPrefs(x).src!=='words'&&dPrefs(x).src!=='letters'?`Word ${HX.wi} of ${HX.line.split(' ').length}: `:'')+'Read the fingerspelled word. Type it. SPACE shows it again.':'What letter is this hand making? Type it.'),el('div',{class:'mbig',id:'hTyped',style:'font-size:40px'},hesc(HX.typed)||'?'),el('div',{class:'mres',id:'hFb'},HX.fb||''))}
  R.append(el('div',{class:'mtitle'},`${Math.max(5,x.n)} of 26 letters · ${x.w} words read`));const ch=el('div',{class:'chips'});HORD.forEach((c,i)=>ch.append(el('span',{class:'chip'+(i<Math.max(5,x.n)?' have':'')},c)));R.append(ch);
- R.append(bt('LEFT HAND: '+(x.mir?'ON':'OFF'),()=>{x.mir^=1;store();if(x.mir)sxSay('yourway');sxDraw()}));W.append(L,R);B.append(W)}
+ R.append(bt('LEFT HAND: '+(x.mir?'ON':'OFF'),()=>{x.mir^=1;store();if(x.mir)sxSay('yourway');sxDraw()}));if(t!=='words')R.append(pkBtn());W.append(L,R);B.append(W)}
 function hGot(ok){const x=S.sx.h;if(ok){FX.ok();x.hist=x.hist||[];sxLog(x.hist,1,8);if(x.hist.length>=8&&Math.max(5,x.n)<26){x.n=Math.max(5,x.n)+1;x.hist=[];FX.ding();bigMsg('NEW LETTER',HORD[x.n-1],1.2)}if(Math.random()<.3)sxSay('gotit')}else{FX.click();sxSay('again2')}store();hNext();sxDraw()}
 function hKey(e){if(e.code==='Escape')return false;const t=SXM.tab;if(t==='learn'){if(e.code==='Enter'){hGot(1);return true}return false}if(HX.phase!=='wait')return true;
  if(t==='words'){if(e.code==='Space'){hwReplay();return true}if(e.code==='Backspace')HX.typed=HX.typed.slice(0,-1);else if(e.code==='Enter'){hCheck(HX.typed===HX.word,HX.word);return true}else{const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;HX.typed+=k;FX.key();if(HX.typed===HX.word){hCheck(true,HX.word);return true}}const T=$('#hTyped');if(T)T.textContent=HX.typed||'?';return true}
  const k=keyCh(e);if(!k||!/[A-Z]/.test(k))return false;HX.typed=k;hCheck(k===HX.c,HX.c);return true}
-function hCheck(ok,ans){const x=S.sx.h;HX.phase='fb';clearInterval(HX.iv);x.hist=x.hist||[];const a=sxLog(x.hist,ok,12);if(ok){FX.ok();HX.fb='Got it. '+ans;if(SXM.tab==='words'){x.w++;sxSay('gotit')}}else{FX.bad();HX.fb='That was '+ans+'.';sxSay('again2')}
+function hCheck(ok,ans){const x=S.sx.h;HX.phase='fb';clearInterval(HX.iv);x.hist=x.hist||[];const a=sxLog(x.hist,ok,12);if(SXM.tab==='read')trk('hand',HX.c,ok);if(ok){FX.ok();HX.fb='Got it. '+ans;if(SXM.tab==='words'){x.w++;sxSay('gotit')}}else{FX.bad();HX.fb='That was '+ans+'.';sxSay('again2')}
  if(SXM.tab!=='words'&&x.hist.length>=12&&a>=.9&&Math.max(5,x.n)<26){x.n=Math.max(5,x.n)+1;x.hist=[];FX.ding();bigMsg('NEW LETTER',HORD[x.n-1],1.2)}store();sxDraw();HX.tm=setTimeout(()=>{hNext();sxDraw()},ok?900:1800)}
 function hNameUI(B){const x=S.sx.h;B.append(el('p',{class:'sub',style:'margin:0'},'Type your name. Watch it spelled, then spell it with your hand.'));const r=el('div',{class:'row',style:'flex-wrap:nowrap'});const inp=el('input',{type:'text',id:'hName',maxlength:'20',autocomplete:'off','aria-label':'Your name'});inp.value=HX.name||S.certName||'';inp.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.code==='Enter')go();else if(ev.code==='Escape'){inp.blur();sxBack()}});r.append(inp);const go=()=>{HX.name=inp.value.toUpperCase().replace(/[^A-Z]/g,'');HX.ni=0;clearInterval(HX.iv);if(!HX.name)return;FX.ok();HX.iv=setInterval(()=>{HX.ni=(HX.ni+1)%(HX.name.length+2);hNameShow()},1000);hNameShow()};r.append(bt('SPELL IT',go,'gold'),bt('LEFT HAND: '+(x.mir?'ON':'OFF'),()=>{x.mir^=1;store();if(x.mir)sxSay('yourway');hNameShow();sxDraw()}));B.append(r);
  const strip=el('div',{class:'hstrip',id:'hStrip'});B.append(strip);if(HX.name)setTimeout(hNameShow,0)}
@@ -2623,8 +2632,8 @@ function mpUp(){if(!ML.down)return;const n=performance.now(),dur=(n-ML.down)/100
  if(!code.startsWith(ML.cur)){mpMiss(`You sent ${mDots(ML.cur)}${MREV[ML.cur]?' ('+MREV[ML.cur]+')':''}. ${C} is ${mVoice(code)}.`);return}
  if(ML.cur===code)ML.tm3=setTimeout(mpOk,gap*1000);else ML.tm3=setTimeout(()=>{if(ML.cur&&ML.cur!==code)mpMiss(`Not done yet. ${C} is ${mVoice(code)}.`)},Math.max(gap*1.8,1.2)*1000);
  mpLive()}
-function mpMiss(t){FX.bad();ML.err++;ML.bad[ML.i]=1;ML.cur='';ML.msg='<b style="color:#ff6a5a">'+t+'</b> Try that letter again.';mpLive()}
-function mpOk(){FX.key();ML.cur='';ML.msg='';ML.i++;mpSkip();if(ML.i>=ML.line.length)mpDone();else mpLive()}
+function mpMiss(t){FX.bad();ML.err++;if(!ML.bad[ML.i])trk('morse',ML.line[ML.i],0);ML.bad[ML.i]=1;ML.cur='';ML.msg='<b style="color:#ff6a5a">'+t+'</b> Try that letter again.';mpLive()}
+function mpOk(){FX.key();if(!ML.bad[ML.i])trk('morse',ML.line[ML.i],1);ML.cur='';ML.msg='';ML.i++;mpSkip();if(ML.i>=ML.line.length)mpDone();else mpLive()}
 function mpDone(){const x=S.sx.m,n=ML.line.replace(/ /g,'').length,acc=Math.max(0,Math.round(100*n/(n+ML.err))),min=Math.max((performance.now()-ML.t0)/60000,.05),wpm=Math.round(ML.line.length/5/min);
  const good=acc>=90;if(good){FX.ding();if(wpm>(x.mpBest||0)){x.mpBest=wpm;if(wpm>x.keyBest)x.keyBest=wpm}x.mpSent=(x.mpSent||0)+n;store();sxSay('goodcopy')}else{FX.bad();sxSay('sayagain')}
  ML.res=`${good?'GOOD COPY':'Keep at it'} · ${acc}% · about ${wpm} WPM · ENTER for the next line`;mpLive()}
@@ -2662,7 +2671,7 @@ function mrLive(){const S2=$('#mrStrip');if(!S2)return;S2.innerHTML='';[...MR.li
  const m=$('#mrMsg');if(m)m.innerHTML=MR.res||MR.msg||''}
 function mrBeep(force){const x=S.sx.m,d=dPrefs(x.rd||{});if(SXM!==SXMODES.morse||SXM.tab!=='read'||MR.res)return;const c=MR.line[MR.i];if(!c||c===' ')return;if(x.rSnd===0&&!force)return;const w=MPW[d.lv]||8;mPlay(c.toUpperCase(),{c:Math.max(w,12),e:w})}
 function mrKey(e){if(e.code==='Escape')return false;if(MR.res){if(e.code==='Enter'||e.code==='Space'){mrNew();sxDraw()}return true}
- const c=MR.line[MR.i];if(e.code==='Space'&&c!==' '){mrBeep(1);return true}let k=e.code==='Space'?' ':keyCh(e);if(!k)return false;k=k.toLowerCase();if(!/^[a-z0-9 ]$/.test(k))return false;if(!MR.t0)MR.t0=performance.now();
+ const c=MR.line[MR.i];if(e.code==='Space'&&c!==' '){mrBeep(1);return true}let k=e.code==='Space'?' ':keyCh(e);if(!k)return false;k=k.toLowerCase();if(!/^[a-z0-9 ]$/.test(k))return false;if(!MR.t0)MR.t0=performance.now();if(!MR.bad[MR.i])trk('morse',c,k===c);
  if(k===c){FX.key();MR.i++;MR.wrong='';MR.msg=c===' '?'':'<span style="color:#2fb52f;font-weight:900">✓ '+c.toUpperCase()+'</span> = '+mVoice(MC[c.toUpperCase()]);while(MR.line[MR.i]===' '&&false)MR.i++;
   if(MR.i>=MR.line.length){const n=MR.line.length,acc=Math.max(0,Math.round(100*n/(n+MR.err))),wpm=Math.round(n/5/Math.max((performance.now()-MR.t0)/60000,.05));const x=S.sx.m;
    if(acc>=90){FX.ding();if(wpm>(x.rBest||0))x.rBest=wpm;store()}else FX.bad();
@@ -2670,6 +2679,99 @@ function mrKey(e){if(e.code==='Escape')return false;if(MR.res){if(e.code==='Ente
   else setTimeout(mrBeep,150)}
  else{FX.bad();MR.err++;MR.bad[MR.i]=1;MR.wrong=k===' '?'␣':k.toUpperCase();MR.msg='<span style="color:#e0281c;font-weight:900">✗ NOT '+(k===' '?'SPACE':k.toUpperCase())+'.</span> '+(c===' '?'That box is a space: press SPACE.':mrCode(c)+' is '+mVoice(MC[c.toUpperCase()])+'. Try again.')}
  mrLive();return true}
+
+/* ---------- PICK (Dec 22, 2026): choose what to work on in Morse, Braille and Hand Letters.
+   Lessons with their letters + BACK/NEXT, tap any letters, one new letter, trouble letters.
+   Practice only: nothing in here ever changes the lesson progress (m.n, b.g1, b.cls, h.n). ---------- */
+const TINY='am an as at be by do go he hi if in is it me my no of on or ox so to up us we act add age aid air and ant any arm art ask ate axe bad bag bat bed bee beg big bit box boy bud bug bun bus but buy cab can cap car cat cop cow cry cub cup cut dad day den did dig dim dip dog dot dry dug ear eat egg end eye fan far fat fed fig fin fit fix fly fog for fox fun fur gap gas get got gum gym had ham hat hay hen her hid him hip his hit hog hop hot how hub hug hut ice ink jab jam jar jet job jog joy jug key kid kit lab lap law lay led leg let lid lie lip lit log lot low mad man map mat may men met mix mob mom mop mud mug nap net new nod not now nut oak off oil old one our out owl own pad pan pat paw pay pen pet pie pig pin pit pod pop pot put quiz rag ram ran rat raw red rib rid rig rim rip rob rod rot row rub rug run sad sap sat saw say sea see set sew she shy sip sir sit six sky sly sob son sun tab tag tan tap tar tea ten the tie tin tip toe ton too top toy try tub tug two use van vet vex vow wag war was wax way web wed wet who why wig win wit won yak yam yes yet you zap zip zoo'.split(' ').filter(w=>w.length<4);
+const ARMY45='fort ruck squad recon army drum tank boot boots camp tent unit rank post duty gear ammo radio medic scout chow hooah flag jeep truck range march guard drill river trail acorn grid relay guide point watch night alert field troop chief staff eagle socks cargo camo bunk mess taps bugle sarge leave block motor depot base gate north south east west hill maps team lead move halt cover climb glory snow ridge woods creek bridge dawn dusk sweep track pack load haul fuel wheel pilot major signal code flare light torch rope belt vest patch badge award crew vets proud honor'.split(' ').filter(w=>w.length>3&&w.length<6);
+const PKG={
+ morse:{x:()=>S.sx.m,all:()=>MORSE_ORDER,known:()=>MORSE_ORDER.slice(0,S.sx.m.n),les:['ETANI','MSORK','DUWGH','VFLPJ','BXCYZQ','12345','67890'],ways:[['in','HEAR IT'],['out','SEND IT']]},
+ braille:{x:()=>S.sx.b,all:()=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),known:()=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0,S.sx.b.g1).split(''),les:['ABCDE','FGHIJ','KLMNO','PQRST','UVXYZ','W'],ways:[['in','READ IT'],['out','TYPE IT']]},
+ hand:{x:()=>S.sx.h,all:()=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),known:()=>HORD.slice(0,Math.max(5,S.sx.h.n)),les:['ABCDE','FGHIK','LMNOP','QRSTU','VWXYJZ'],ways:[['in','READ IT']]}};
+const pkG=()=>PKG[SXM&&SXM.id];
+/* last 10 answers for each letter, from every mode: this is how it knows the trouble letters */
+function trk(id,c,ok){const C=String(c||'').toUpperCase();if(!/^[A-Z0-9]$/.test(C)||(id!=='morse'&&/\d/.test(C)))return;const x=PKG[id].x();if(!x.tr||typeof x.tr!=='object')x.tr={};x.tr[C]=((x.tr[C]||'')+(ok?'1':'0')).slice(-10)}
+function pkTrouble(){const t=pkG().x().tr||{};return Object.keys(t).map(c=>[c,(t[c].match(/0/g)||[]).length,t[c].length]).filter(a=>a[1]>0).sort((a,b)=>b[1]/b[2]-a[1]/a[2]||b[1]-a[1]).slice(0,6)}
+function pkP(){const x=pkG().x();if(!x.pk||typeof x.pk!=='object'){const k=pkG().known(),n=k[k.length-1];let i=pkG().les.findIndex(l=>l.includes(n));x.pk={how:'les',les:Math.max(0,i),tap:'',nw:n,what:'let',only:1,way:'in',min:0,tot:0}}return x.pk}
+function pkLetters(){const p=pkP(),g=pkG();if(p.how==='les')return g.les[p.les].split('');if(p.how==='tap')return p.tap.split('');if(p.how==='trb')return pkTrouble().map(a=>a[0]);
+ const o=g.known().filter(c=>c!==p.nw&&/\d/.test(c)===/\d/.test(p.nw));const mix=(o.length?o:g.all().filter(c=>c!==p.nw)).slice(-3);return[p.nw,...mix]}
+function pkStim(c,big){const id=SXM.id;if(id==='morse')return`<div class="pkcode">${mrCode(c)}</div>`;if(id==='braille')return cellSVG(BRL[c.toLowerCase()],{size:big?44:24});return`<div class="pkhand${big?' big':''}">${himg(c)}</div>`}
+const PK={run:0};
+/* ===== the picker screen ===== */
+function pkUI(B){if(PK.run)return pkRunUI(B);if(PK.done)return pkDoneUI(B);const g=pkG(),p=pkP(),L=pkLetters(),known=g.known();const box=el('div',{class:'pk dpick'});
+ const row=(lab,...b)=>{const r=el('div',{class:'row'});if(lab)r.append(el('span',{class:'dlab',style:'width:auto'},lab));r.append(...b);return r};const set=(k,v)=>()=>{p[k]=v;store();sxDraw()};
+ box.append(row('PICK BY:',...[['les','LESSONS'],['tap','TAP LETTERS'],['new','ONE NEW LETTER'],['trb','TROUBLE LETTERS']].map(([k,n])=>bt(n,set('how',k),p.how===k?'sel':''))));
+ const body=el('div',{class:'pkbody'});
+ if(p.how==='les'){const go=d=>()=>{const n=p.les+d;if(n<0||n>=g.les.length){toast(n<0?'This is lesson 1, the first one.':'This is the last lesson.');return}p.les=n;store();sxDraw()};
+  const gr=el('div',{class:'pkles'});g.les.forEach((s,i)=>{const got=[...s].filter(c=>known.includes(c)).length,st=got===s.length?'learned':got?'working on it':'new';gr.append(bt(`${s.split('').join(' ')}<small>Lesson ${i+1} · ${st}</small>`,set('les',i),p.les===i?'sel':''))});
+  const bk=bt('◀ BACK',go(-1),p.les?'':'dim'),nx=bt('NEXT ▶',go(1),p.les<g.les.length-1?'':'dim');bk.id='pkBack';nx.id='pkNext';body.append(bk,gr,nx)}
+ else if(p.how==='tap'||p.how==='new'){const gr=el('div',{class:'pkabc'});const A=g.all().slice().sort((a,b)=>/\d/.test(a)-/\d/.test(b)||(a==='0')-(b==='0')||(a<b?-1:1));A.forEach(c=>{const on=p.how==='tap'?p.tap.includes(c):p.nw===c;const b=bt(c,()=>{if(p.how==='new')p.nw=c;else p.tap=on?p.tap.replace(c,''):p.tap+c;store();sxDraw()},(on?'sel':'')+(known.includes(c)?' have':''));gr.append(b)});body.append(gr);
+  if(p.how==='tap')body.append(el('div',{class:'pkside'}));if(p.how==='tap')body.lastChild.append(bt('CLEAR',set('tap','')),bt('ALL I KNOW',set('tap',known.join(''))))}
+ else{const T=pkTrouble();body.append(el('div',{class:'pktrb'},T.length?T.map(([c,m,n])=>`<span><b>${c}</b>missed ${m} of last ${n}</span>`).join(''):'No trouble letters yet. Play any drill and the ones you miss show up here.'))}
+ box.append(body);
+ const pv=el('div',{class:'pkpv'});if(L.length)L.slice(0,10).forEach((c,i)=>{const b=el('button',{class:'pkc'+(p.how==='new'&&!i?' nw':''),title:c},`<b>${c}</b>${pkStim(c)}`);b.onclick=()=>{if(SXM.id==='morse'){audioInit();mPlay(c,{c:20,e:20})}else FX.click()};pv.append(b)});else pv.append(el('span',{class:'mtitle'},p.how==='tap'?'Tap the letters you want above.':''));if(L.length>10)pv.append(el('span',{class:'mtitle'},'+ '+(L.length-10)+' more'));box.append(pv);
+ box.append(row('TRAIN ON:',...[['let','LETTERS'],['tiny','TINY WORDS'],['army','ARMY WORDS']].map(([k,n])=>bt(n,set('what',k),p.what===k?'sel':'')),...(p.what==='let'?[]:[bt('ONLY MY LETTERS: '+(p.only?'ON':'OFF'),set('only',p.only?0:1),p.only?'sel':'')])));
+ box.append(row('TIME:',...[[0,'NO CLOCK'],[5,'5 MIN'],[10,'10 MIN'],[30,'30 MIN']].map(([k,n])=>bt(n,set('min',k),p.min===k?'sel':'')),...(g.ways.length>1?[el('span',{class:'dlab',style:'width:auto;margin-left:8px'},'HOW:'),...g.ways.map(([k,n])=>bt(n,set('way',k),p.way===k?'sel':''))]:[])));
+ B.append(box);const go=bt('START (ENTER)',pkStart,'gold'+(L.length?'':' dim'));go.id='pkGo';B.append(go);
+ B.append(el('div',{class:'mtitle',id:'pkNote'},(p.what!=='let'&&L.length?pkPool(p,L).note:'')||'Practice only: your lessons stay where they are.'+(p.tot>=60?' Trained here: '+Math.round(p.tot/60)+' min.':'')))}
+/* the words that fit. ONLY MY LETTERS: nothing outside the pick. OFF: every word has at least one picked letter. */
+function pkPool(p,L){if(p.what==='let')return{W:L,note:''};const src=(p.what==='tiny'?TINY:ARMY45).map(w=>w.toUpperCase());const W=src.filter(w=>p.only?[...w].every(c=>L.includes(c)):[...w].some(c=>L.includes(c)));
+ if(W.length>=6)return{W,note:''};return{W,mix:1,note:W.length?`Only ${W.length} word${W.length>1?'s':''} can be made from these letters, so letter groups are mixed in.`:'No words can be made from these letters, so it uses letter groups. Turn ONLY MY LETTERS off for real words.'}}
+function pkStart(){const L=pkLetters();if(!L.length){FX.bad();toast(pkP().how==='trb'?'No trouble letters yet':'Pick at least one letter first');return}audioInit();const p=pkP();clearTimeout(PK.tm);Object.assign(PK,{run:1,done:0,L,pool:pkPool(p,L),left:p.min*60,used:0,right:0,all:0,miss:{},started:0,item:'',n:0});pkNew();sxDraw();if(SXM.id==='morse'&&p.way==='in')PK.tm=setTimeout(()=>pkPlay(),300)}
+function pkNew(){const p=pkP(),L=PK.L,G=PK.pool;let w,k=0;do{if(p.what==='let')w=p.how==='new'&&Math.random()<.5?L[0]:pick(L);else if(G.W.length&&(!G.mix||Math.random()<.5))w=pick(G.W);else{w='';const n=p.what==='tiny'?2+(Math.random()*2|0):4;for(let i=0;i<n;i++)w+=pick(L)}}while(w===PK.item&&k++<8);
+ Object.assign(PK,{item:w,i:0,bad:{},phase:'wait',rep:0,show:0,msg:'',cur:'',u:PK.u||.15,down:0,chord:new Set(),keys:new Set(),n:PK.n+1})}
+function pkClock(){clearInterval(PK.iv);let t=performance.now();PK.iv=setInterval(()=>{const n=performance.now(),d=(n-t)/1000;t=n;if(!PK.run||cur!=='sx'||!PK.started)return;PK.used+=Math.min(d,2);if(pkP().min){PK.left-=Math.min(d,2);if(PK.left<=0){pkEnd();return}}const c=$('#pkClk');if(c)c.textContent=pkTime()},500)}
+const pkTime=()=>{const s=Math.max(0,Math.round(pkP().min?PK.left:PK.used));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function pkRunUI(B){const p=pkP(),id=SXM.id,out=p.way==='out'&&pkG().ways.length>1;pkClock();
+ const top=el('div',{class:'row dpick',style:'flex-direction:row;gap:8px'});top.append(bt('◀ PICK AGAIN',()=>{pkHalt();sxDraw()}),el('span',{class:'mtitle'},(p.min?'TIME LEFT ':'TIME ')+`<b id="pkClk">${pkTime()}</b>`),el('span',{class:'mtitle',id:'pkSc'}),bt('FINISH',pkEnd));B.append(top);
+ if(id==='morse'&&!out){const l=mLampEl();l.style.cssText='width:34px;height:34px;min-height:34px;flex:none;border-radius:50%;margin:2px auto';B.append(l)}
+ B.append(el('div',{class:'brline',id:'pkStrip'}),el('div',{class:'mres',id:'pkMsg',style:'min-height:26px;text-align:center'}));
+ if(!out){const A=el('div',{class:'pkans',id:'pkAns'});B.append(A)}
+ if(id==='morse'&&out){const key=el('button',{class:'mkey',id:'mKey',style:'height:64px'},'KEY');const up=e=>{e.preventDefault();pkUp()};key.addEventListener('pointerdown',e=>{e.preventDefault();pkDown()});['pointerup','pointerleave','pointercancel'].forEach(n=>key.addEventListener(n,up));B.append(el('div',{class:'mlive',id:'pkEls',style:'min-height:26px;font-size:24px'}),key)}
+ if(id==='braille'&&out)B.append(el('div',{id:'pkKb'}));
+ if(id==='morse'&&!out)B.append(bt('PLAY AGAIN (SPACE)',pkAgain));
+ B.append(el('div',{class:'mtitle'},id==='morse'?(out?'Hold SPACE: short for dit, long for dah. Pause after each letter.':'Type what you hear. SPACE plays it again. Twice shows you the code.'):id==='braille'&&out?'Press the dots together on F D S and J K L, then lift.':'Look, then type it or tap it. It waits for you.'));pkLive()}
+function pkLive(){const S2=$('#pkStrip');if(!S2)return;const p=pkP(),id=SXM.id,out=p.way==='out'&&pkG().ways.length>1;S2.innerHTML='';
+ [...PK.item].forEach((c,i)=>{const dn=i<PK.i,cu=i===PK.i,hide=(out||id==='morse')&&!dn&&!(cu&&(PK.show||PK.bad[i]));const d=el('div',{class:'brc pkb'+(cu?' cur':'')+(dn?(PK.bad[i]?' bad':' ok'):cu&&PK.bad[i]?' bad cur':'')});
+  d.innerHTML=`<div class="pks">${hide?(out?'':'<span class="pkq">?</span>'):pkStim(c,1)}</div><b>${out||dn||(cu&&PK.bad[i])?c:'&nbsp;'}</b>`;S2.append(d)});
+ const m=$('#pkMsg');if(m)m.innerHTML=PK.msg;const s=$('#pkSc');if(s)s.innerHTML=PK.all?`${PK.right} right of ${PK.all} · ${Math.round(100*PK.right/PK.all)}%`:'The clock starts on your first answer';
+ const A=$('#pkAns');if(A){const set=[...new Set([...PK.L,...PK.item])].sort();A.innerHTML='';set.forEach(c=>A.append(bt(c,()=>pkChar(c))))}
+ const E=$('#pkEls');if(E)E.textContent=PK.cur.replace(/\./g,'·').replace(/-/g,'−');
+ const K=$('#pkKb');if(K){const c=PK.item[PK.i],w=c&&(PK.show||PK.bad[PK.i])?BRL[c.toLowerCase()]:[];K.innerHTML=kbSVG({want:w,down:[...PK.chord],w:330});K.querySelectorAll('g[data-dot]').forEach(q=>{const n=+q.dataset.dot;if(n)q.addEventListener('pointerdown',ev=>{ev.preventDefault();PK.chord.has(n)?PK.chord.delete(n):PK.chord.add(n);pkLive()})})}}
+/* one answer: right moves on, wrong turns red, shows it, and waits for the right one */
+function pkChar(k){if(!PK.run||PK.phase!=='wait')return;const c=PK.item[PK.i],id=SXM.id,ok=k===c;PK.started=1;
+ if(!PK.bad[PK.i]){PK.all++;if(ok)PK.right++;else PK.miss[c]=(PK.miss[c]||0)+1;trk(id,c,ok);store()}
+ const say=id==='morse'?mrCode(c)+' '+mVoice(MC[c]):id==='braille'?'dots '+BRL[c.toLowerCase()].join('-'):'';
+ if(ok){PK.i++;PK.show=0;PK.rep=0;PK.cur='';PK.msg=`<span class="pkok">✓ ${c}</span> ${say}`;if(PK.i>=PK.item.length){FX.ok();PK.phase='fb';pkLive();PK.tm=setTimeout(()=>{if(!PK.run)return;pkNew();pkLive();if(id==='morse'&&pkP().way==='in')pkPlay()},id==='morse'?900:750);return}FX.key()}
+ else{FX.bad();PK.bad[PK.i]=1;PK.cur='';PK.msg=`<span class="pkno">✗ Not ${k||'that'}.</span> This one is ${c}${say?': '+say:''}. ${pkP().way==='out'&&pkG().ways.length>1?(id==='morse'?'Send':'Press'):'Type'} ${c}.`;if(id==='morse'&&pkP().way==='in')setTimeout(()=>pkPlay(1),250)}
+ pkLive()}
+function pkPlay(one){if(!PK.run||SXM!==SXMODES.morse||SXM.tab!=='pick')return;const w=one?PK.item[PK.i]:PK.item;if(w)mPlay(w,{c:20,e:S.sx.m.eff||10})}
+function pkAgain(){if(!PK.run||PK.phase!=='wait')return;PK.rep++;if(PK.rep>=2){PK.show=1;PK.msg=`${mrCode(PK.item[PK.i])} is ${mVoice(MC[PK.item[PK.i]])}. That is ${PK.item[PK.i]}.`;pkLive()}pkPlay(PK.i>0||PK.rep>=2)}
+/* Morse key */
+function pkDown(){if(PK.down||!PK.run||PK.phase!=='wait')return;audioInit();clearTimeout(PK.kt);PK.down=performance.now();sidetoneOn();const k=$('#mKey');k&&k.classList.add('dn')}
+function pkUp(){if(!PK.down)return;const d=(performance.now()-PK.down)/1000;PK.down=0;sidetoneOff();const k=$('#mKey');k&&k.classList.remove('dn');const dah=d>2*PK.u;PK.u=clamp(PK.u*.75+(dah?d/3:d)*.25,.05,.35);PK.cur+=dah?'-':'.';pkLive();
+ PK.kt=setTimeout(()=>{if(PK.run&&PK.cur){const s=PK.cur;PK.cur='';pkChar(MREV[s]||mrDots(s))}},Math.max(PK.u*3.5,.55)*1000)}
+const mrDots=s=>s.replace(/\./g,'·').replace(/-/g,'−');
+function pkHalt(){clearInterval(PK.iv);clearTimeout(PK.tm);clearTimeout(PK.kt);if(PK.run){pkP().tot+=PK.used;store()}PK.run=0;PK.done=0;PK.down=0;mStop()}
+function pkEnd(){if(!PK.run)return;const had=PK.all;pkHalt();if(had){PK.done=1;FX.ding()}sxDraw()}
+function pkDoneUI(B){const pc=Math.round(100*PK.right/PK.all),M=Object.keys(PK.miss).sort((a,b)=>PK.miss[b]-PK.miss[a]);B.append(el('div',{class:'mbig',style:'font-size:34px'},'TRAINING COMPLETE'),el('div',{class:'mres',style:'font-size:22px'},`${PK.right} right of ${PK.all} · ${pc}% · ${Math.floor(PK.used/60)} min ${Math.round(PK.used%60)} sec`),el('div',{class:'mtitle'},M.length?'Letters you missed: '+M.map(c=>`<b>${c}</b> ×${PK.miss[c]}`).join('  '):'Not one miss. Hooah!'));
+ const r=el('div',{class:'row'});r.append(bt('GO AGAIN (ENTER)',pkStart,'gold'));if(M.length)r.append(bt('DRILL THE ONES I MISSED',()=>{const p=pkP();p.how='tap';p.tap=M.join('');p.what='let';store();pkStart()}));r.append(bt('◀ PICK AGAIN',()=>{PK.done=0;sxDraw()}));B.append(r)}
+function pkKey(e){if(e.code==='Escape'){if(PK.run||PK.done){pkHalt();sxDraw();return true}return false}if(!PK.run){if(e.code==='Enter'){pkStart();return true}return false}
+ const p=pkP(),id=SXM.id,out=p.way==='out'&&pkG().ways.length>1;
+ if(id==='morse'&&out){if(e.code==='Space'){if(!e.repeat)pkDown();return true}return false}
+ if(id==='braille'&&out){const n=SIXK[e.code];if(n){if(!e.repeat&&PK.phase==='wait'){PK.keys.add(n);PK.chord.add(n);FX.key();pkLive()}return true}if(e.code==='Enter'){pkChord();return true}return false}
+ if(e.code==='Space'){if(id==='morse')pkAgain();return true}const k=keyCh(e);if(!/^[A-Z0-9]$/.test(k))return false;if(!e.repeat)pkChar(k);return true}
+function pkKeyUp(e){if(!PK.run)return;if(SXM.id==='morse'&&e.code==='Space'){pkUp();return}const n=SIXK[e.code];if(SXM.id==='braille'&&n){PK.keys.delete(n);if(!PK.keys.size)pkChord()}}
+function pkChord(){if(!PK.chord.size||PK.phase!=='wait')return;const d=[...PK.chord],l=bLetterOf(d);PK.chord.clear();pkChar(l?l.toUpperCase():'dots '+d.sort().join('-'))}
+/* add the PICK tab to the three games */
+for(const id of['morse','braille','hand']){const M=SXMODES[id],o={open:M.open,stop:M.stop,render:M.render,key:M.key,up:M.up};M.tabs.splice(1,0,['pick','PICK']);
+ M.open=function(){if(this.tab==='pick'){PK.run=PK.done=0;return}return o.open.call(this)};
+ M.stop=function(){if(this.tab==='pick'){clearInterval(PK.iv);clearTimeout(PK.tm);clearTimeout(PK.kt);if(PK.down){PK.down=0;sidetoneOff()}mStop();return}return o.stop.call(this)};
+ M.render=function(B){return this.tab==='pick'?pkUI(B):o.render.call(this,B)};
+ M.key=function(e){return this.tab==='pick'?pkKey(e):o.key.call(this,e)};
+ M.up=function(e){return this.tab==='pick'?pkKeyUp(e):o.up&&o.up.call(this,e)}}
+const pkBtn=()=>bt('PICK LETTERS',()=>sxOpen(SXM.id,'pick'));
 
 
 /* ---------- keyboard routing ---------- */

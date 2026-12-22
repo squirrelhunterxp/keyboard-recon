@@ -1,4 +1,4 @@
-# Keyboard Recon · v1.4
+# Keyboard Recon · v1.5
 
 **Learn to type with Drill Sergeant Chestnut, then hold the line against the Typos.**
 Keyboard Recon is a free typing school and a Last Stand typing game that runs in your browser. It goes from home row to numbers and symbols, then into a story campaign from Fort Drum to the Thompson Park Vortex, dusk to dawn.
