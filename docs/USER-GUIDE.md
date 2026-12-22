@@ -298,3 +298,9 @@ Also in v1.5:
 - **BACK A LESSON**, a lesson list, and **NEXT LESSON** are now right on the lesson screens: Morse SCHOOL and LIGHTS OUT, Braille READ (ONE CELL) and GRADE 2, Hand Letters LEARN and READ IT, Tap Code LISTEN and KNOCK. Going back never lowers what you have earned, and answers in an old lesson don't count against you.
 - **EXPLAIN IT** plays the spoken explanation any time. It also plays the first time you open a lesson screen each visit.
 - Fixed: no voice and no music when the game was opened from a folder on the computer instead of the website.
+
+## New in v1.5.2 (Dec 22, 2026): Morse SCHOOL teaches first
+
+- **START shows you first**: each letter, its mark and its sound, twice. Then the quiz. ENTER or SPACE skips to the quiz.
+- **Miss one** and it shows you what it was and what you typed, plays it again, then asks the **same letter** until you get it. Retries, and letters it showed you, don't count for or against you.
+- Fixed: the last letter's dot or dash, and its green highlight, stayed on screen while the next letter played. Nothing is lit while it's asking you now.

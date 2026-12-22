@@ -200,6 +200,7 @@ input[type=text],textarea{font-family:var(--mono);font-weight:700;font-size:16px
 .brtyped{display:flex;flex-direction:column;align-items:center;min-width:150px;border-color:#9a9078;border-style:dashed}.brtyped.ok,.brtyped.bad{border-style:solid}
 .brverdict{font-family:var(--st);font-size:30px;padding:2px 14px;border-radius:10px;color:#fff}.brverdict.ok{background:#2fb52f}.brverdict.bad{background:#e0281c}
 #sx .vbtn{flex:none;min-width:42px;padding-left:4px;padding-right:4px}
+.mlearn .mleft2{flex:0 0 400px;width:400px;min-width:0}.mlearn .mvoice{min-height:50px;text-align:center;font-family:inherit;font-size:19px;color:var(--cardInk)}.mlearn .mlive{font-size:44px;min-height:52px;line-height:1.1}
 .lsbar{display:flex;gap:8px;align-items:center;justify-content:center;width:100%}.lsbar .btn{min-height:34px;font-size:13px;padding:2px 12px;white-space:nowrap}#lsSel{font-family:var(--st);font-size:13px;min-height:34px;padding:2px 8px;border:3px solid var(--ink);border-radius:10px;background:#fbf6e6;color:#23291c;max-width:275px}
 #sxTabs .btn{padding-left:4px!important;padding-right:4px!important}#sx .top{gap:5px}#sxTabs{gap:3px}
 .mchart:not(.big){grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}.mchart .mcc{height:auto;overflow:visible}.mchart .mcc small{white-space:normal!important;overflow-wrap:anywhere;line-height:1.1;font-size:7.4px}
@@ -2123,32 +2124,39 @@ function mLampEl(){const L=el('div',{class:'mlamp'});MK.lamp=L;return L}
 /* ===== CODE SCHOOL (and LIGHTS OUT): hear it, type it ===== */
 function mSet(){return MORSE_ORDER.slice(0,lsKey()==='m'?lsN('m'):S.sx.m.n)}
 function mLearnUI(B){const x=S.sx.m,lo=SXM.tab==='lights',set=mSet(),acc=x.hist.length?Math.round(x.hist.reduce((a,b)=>a+b,0)/x.hist.length*100):0;
- const W=el('div',{class:'mwrap'});
+ const W=el('div',{class:'mwrap mlearn'});
  const left=el('div',{class:'mleft2'});left.append(mLampEl());const live=el('div',{class:'mlive'},'');MK.live=live;left.append(live);
  const big=el('div',{class:'mbig',id:'mBig'},ML.big||'?');const sub=el('div',{class:'mvoice',id:'mSub'},ML.sub||(lo?'Read the flashes. Type the letter.':'Listen. Type the letter you heard.'));left.append(big,sub);
  const right=el('div',{class:'mright'});
  right.append(el('div',{class:'mtitle'},lo?'LIGHTS OUT: no sound, read the light':'Characters at 20 WPM · spacing at '+x.eff+' WPM'));
- if(ML.phase==='idle')right.append(el('div',{class:'coach',style:'font-size:12.5px'},'<b>How it works:</b> 1. Press START and listen to the beep. 2. Type the letter it was. 3. Not sure? <b>SPACE</b> plays it again. Press SPACE twice and it <b>shows you</b>. Your letters are in the chart: click one to hear it.'));
- if(S.sx.see.chart!==0){const G=el('div',{class:'mchart'});mSet().forEach((c,i)=>{const b=el('button',{class:'mcc'+(i===lsN('m')-1?' new':''),title:'Hear '+c},`<b>${c}</b><span>${mDots(MC[c])}</span><small>${mVoice(MC[c])}</small>`);b.onclick=()=>{if(ML.phase==='play')return;FX.click();mPlay(c,{c:20,e:x.eff,lights:lo})};G.append(b)});right.append(G)}
+ if(ML.phase==='idle')right.append(el('div',{class:'coach',style:'font-size:12.5px'},'<b>How it works:</b> 1. Press START. It <b>shows you</b> each letter and plays it. 2. Then it plays one and you type it. 3. Not sure? <b>SPACE</b> plays it again. Press SPACE twice and it <b>shows you</b>. Your letters are in the chart: click one to hear it.'));
+ if(S.sx.see.chart!==0){const G=el('div',{class:'mchart'});mSet().forEach((c,i)=>{const b=el('button',{class:'mcc'+(ML.phase==='idle'&&i===lsN('m')-1?' new':''),title:'Hear '+c},`<b>${c}</b><span>${mDots(MC[c])}</span><small>${mVoice(MC[c])}</small>`);b.onclick=()=>{if(ML.phase==='play')return;FX.click();mPlay(c,{c:20,e:x.eff,lights:lo})};G.append(b)});right.append(G)}
  else{const chips=el('div',{class:'chips'});MORSE_ORDER.forEach((c,i)=>chips.append(el('span',{class:'chip'+(i<x.n?' have':'')+(i===x.n-1?' new':'')},c)));right.append(chips)}
  right.append(el('div',{class:'mtitle'},lsRev('m')?`Going back over ${lsN('m')} letters. You have earned ${x.n}, and that stays.`:`${x.n} of ${MORSE_ORDER.length} letters · last ${x.hist.length} answers: ${acc}% · 90% over 20 earns the next one`));
- const bar=el('div',{class:'bar'});bar.append(el('i',{style:`width:${acc}%`}));right.append(bar);
+ const bar=el('div',{class:'bar'});bar.append(el('i',{style:`width:${acc}%`}));if(!lsRev('m'))right.append(bar);
  const sp=el('div',{class:'row',style:'gap:5px'});sp.append(el('span',{class:'mtitle'},'Spacing'),bt('−',()=>{x.eff=Math.max(5,x.eff-1);store();sxDraw()}),el('b',{class:'mtitle'},x.eff+' WPM'),bt('+',()=>{x.eff=Math.min(20,x.eff+1);store();if(!x.sped){x.sped=1;sxSay('speedup')}sxDraw()}));if(ML.phase==='idle')sp.append(pkBtn());right.append(sp);
- const go=mSeeRow(lo);go.append(bt(ML.phase==='idle'?'START (ENTER)':'SAY AGAIN (SPACE)',()=>ML.phase==='idle'?mLearnStart():mLearnReplay(),'gold'));if(ML.phase!=='idle')go.append(bt('STOP',()=>{SXM.stop();sxDraw()}));right.append(go);
+ const go=mSeeRow(lo);go.append(bt(ML.phase==='idle'?'START (ENTER)':ML.phase==='teach'?'SKIP TO THE QUIZ':'SAY AGAIN (SPACE)',()=>ML.phase==='idle'?mLearnStart():mLearnReplay(),'gold'));if(ML.phase!=='idle')go.append(bt('STOP',()=>{SXM.stop();sxDraw()}));right.append(go);
  if(x.plat===x.n&&x.at>=150&&!lsRev('m'))right.append(el('div',{class:'coach'},'Stuck on a speed? Every operator hits that wall. One to three weeks. Keep plugging.'));
  W.append(left,right);B.append(W)}
-function mLearnStart(){const x=S.sx.m;ML.phase='intro';sxDraw();const go=()=>{ML.phase='wait';mNext()};hush();if(!x.intro&&!LSAID.m){x.intro=1;store();sxSay('morse',{late:1,end:()=>sxSay('hear',{late:1,end:()=>sxSay('twenty',{late:1,end:()=>sxSay('sayit',{late:1,end:go})})})})}else sxSay('listen',{late:1,end:go})}
+function mLearnStart(){const x=S.sx.m;ML.phase='intro';sxDraw();const go=()=>{if(ML.phase==='intro')mTeach()};hush();if(!x.intro&&!LSAID.m){x.intro=1;store();sxSay('morse',{late:1,end:()=>sxSay('hear',{late:1,end:()=>sxSay('twenty',{late:1,end:()=>sxSay('sayit',{late:1,end:go})})})})}else go()}
+/* TEACH FIRST (Dec 22, his call): show the letter, its mark and its sound, twice each. Then the quiz. */
+function mHi(c){$$('.mcc').forEach(b=>b.classList.toggle('hint',!!c&&b.querySelector('b').textContent===c))}
+function mMark(c){if(MK.live)MK.live.textContent=c?mDots(MC[c]):''}
+function mTeach(){const set=mSet(),L=set.length<=5?set.slice():set.slice(-3);ML.phase='teach';ML.big='';ML.sub='';ML.ch=null;sxDraw();let i=0,k=0;
+ const step=()=>{if(ML.phase!=='teach'||SXM!==SXMODES.morse)return;if(i>=L.length){mQuiz();return}const c=L[i];ML.big=c;ML.sub='WATCH AND LISTEN: '+c+' = '+mVoice(MC[c]);mRefresh();mMark(c);mHi(c);mPlay(c,{c:20,e:20,lights:SXM.tab==='lights',done:()=>{k++;const nl=k>=2;if(nl){k=0;i++}ML.tm=setTimeout(step,nl?1100:750)}})};ML.tm=setTimeout(step,350)}
+function mQuiz(){clearTimeout(ML.tm);mStop();ML.phase='ready';ML.ch=null;ML.redo=0;ML.big='?';ML.sub='YOUR TURN. Listen, then type it.';sxDraw();mHi('');ML.tm=setTimeout(()=>{if(ML.phase==='ready'){ML.phase='wait';mNext()}},1200)}
 function mPickCh(){const s=mSet(),x=S.sx.m;let c;do{c=Math.random()<.35?s[s.length-1]:(ML.miss&&ML.miss.length&&Math.random()<.3?pick(ML.miss):pick(s))}while(s.length>2&&c===ML.ch&&c===ML.prev);ML.prev=ML.ch;return c}
-function mNext(){if(SXM!==SXMODES.morse)return;ML.ch=mPickCh();ML.got=0;ML.rep=0;ML.big='?';ML.sub='What letter was that? Type it. SPACE = again.';mRefresh();mPlayCh()}
-function mPlayCh(){const x=S.sx.m,lo=SXM.tab==='lights';ML.phase='play';mPlay(ML.ch,{c:20,e:x.eff,lights:lo,onChar:()=>{if(S.sx.see.dots&&MK.live)MK.live.textContent=mDots(MC[ML.ch])},done:()=>{if(ML.phase==='play')ML.phase='wait';if(MK.live&&!ML.got)setTimeout(()=>{if(MK.live&&!ML.got)MK.live.textContent=''},400)}})}
-function mLearnReplay(){if(ML.phase==='idle'||!ML.ch)return;ML.rep=(ML.rep||0)+1;if(ML.rep>=2){ML.big=ML.ch;ML.sub='It was '+ML.ch+': '+mVoice(MC[ML.ch])+'. Type '+ML.ch+'.';mRefresh();const L=MK.live;if(L)L.textContent=mDots(MC[ML.ch]);$$('.mcc').forEach(b=>b.classList.toggle('hint',b.querySelector('b').textContent===ML.ch))}else{ML.sub='Listen again… ('+(2-ML.rep)+' more and it shows you)';mRefresh()}if(!ML.saidAgain){ML.saidAgain=1;sxSay('sayagain',{end:()=>mPlayCh()})}else mPlayCh()}
+function mNext(){if(SXM!==SXMODES.morse)return;if(!ML.redo||!ML.ch)ML.ch=mPickCh();ML.got=0;ML.rep=0;mMark('');mHi('');ML.big='?';ML.sub=ML.redo?'Same letter again. Now you type it.':'What letter is this? SPACE = again.';mRefresh();mPlayCh()}
+function mPlayCh(){const x=S.sx.m,lo=SXM.tab==='lights';ML.phase='play';mPlay(ML.ch,{c:20,e:x.eff,lights:lo,onChar:()=>{if(S.sx.see.dots&&MK.live)MK.live.textContent=mDots(MC[ML.ch])},done:()=>{if(ML.phase==='play')ML.phase='wait'}})}
+function mLearnReplay(){if(ML.phase==='teach'){mQuiz();return}if(ML.phase==='ready'||ML.phase==='fb')return;if(ML.phase==='idle'||!ML.ch)return;ML.rep=(ML.rep||0)+1;if(ML.rep>=2){ML.big=ML.ch;ML.sub='It was '+ML.ch+': '+mVoice(MC[ML.ch])+'. Type '+ML.ch+'.';mRefresh();const L=MK.live;if(L)L.textContent=mDots(MC[ML.ch]);$$('.mcc').forEach(b=>b.classList.toggle('hint',b.querySelector('b').textContent===ML.ch))}else{ML.sub='Listen again… ('+(2-ML.rep)+' more and it shows you)';mRefresh()}if(!ML.saidAgain){ML.saidAgain=1;sxSay('sayagain',{end:()=>mPlayCh()})}else mPlayCh()}
 function mRefresh(){const b=$('#mBig'),s=$('#mSub');if(b)b.textContent=ML.big;if(s)s.textContent=ML.sub}
-function mLearnKey(e){if(e.code==='Escape')return false;if(e.code==='Enter'&&ML.phase==='idle'){mLearnStart();return true}if(ML.phase==='idle'||ML.phase==='intro'||ML.phase==='fb')return false;
+function mLearnKey(e){if(e.code==='Escape')return false;if(e.code==='Enter'&&ML.phase==='idle'){mLearnStart();return true}if(ML.phase==='teach'){if(e.code==='Enter'||e.code==='Space'){mQuiz();return true}return false}if(['idle','intro','fb','ready'].includes(ML.phase)||!ML.ch)return false;
  if(e.code==='Space'){mLearnReplay();return true}const k=keyCh(e);if(!k||!MC[k])return false;
- const x=S.sx.m,ok=k===ML.ch,p=MC[ML.ch];ML.got=1;trk('morse',ML.ch,ok);if(!lsReview('m',ok)){x.at++;sxLog(x.hist,ok,20)}ML.miss=ML.miss||[];
- if(ok){FX.ok();ML.big=ML.ch;ML.sub=mVoice(p);if(MK.live)MK.live.textContent=mDots(p);mRefresh();store();ML.phase='fb';ML.tm=setTimeout(()=>{if(!mUnlock())mNext()},520)}
- else{FX.bad();ML.miss.push(ML.ch);ML.big=ML.ch;ML.sub='Not '+k+'. '+mVoice(p);if(MK.live)MK.live.textContent=mDots(p);mRefresh();store();ML.phase='fb';mStop();
-  const again=()=>{mPlay(ML.ch,{c:20,e:x.eff,lights:SXM.tab==='lights',done:()=>{ML.tm=setTimeout(()=>{if(!mUnlock())mNext()},700)}})};
+ const x=S.sx.m,ok=k===ML.ch,p=MC[ML.ch];ML.got=1;const free=ML.redo||ML.rep>=2;// a retry, or one it showed you, is practice: it doesn't count either way
+ if(!free)trk('morse',ML.ch,ok);if(!free&&!lsReview('m',ok)){x.at++;sxLog(x.hist,ok,20)}ML.miss=ML.miss||[];
+ mHi(ML.ch);if(ok){FX.ok();ML.redo=0;ML.big=ML.ch;ML.sub='YES. '+ML.ch+' = '+mVoice(p);if(MK.live)MK.live.textContent=mDots(p);mRefresh();store();ML.phase='fb';ML.tm=setTimeout(()=>{if(!mUnlock())mNext()},1100)}
+ else{FX.bad();ML.miss.push(ML.ch);ML.redo=1;ML.big=ML.ch;ML.sub='That was '+ML.ch+' = '+mVoice(p)+'. You typed '+k+' = '+mVoice(MC[k])+'.';if(MK.live)MK.live.textContent=mDots(p);mRefresh();store();ML.phase='fb';mStop();
+  const again=()=>{mPlay(ML.ch,{c:20,e:x.eff,lights:SXM.tab==='lights',done:()=>{ML.tm=setTimeout(mNext,1200)}})};
   const say=()=>{if(S.sx.see.voice&&S.snd.read&&!S.snd.mute){try{speechSynthesis.cancel()}catch(_){}speak(mVoice(p).replace(/-/g,' '),1,1)}};
   sxSay('l-'+ML.ch.toLowerCase(),{late:1,end:()=>{say();again()}})}
  const bar=$('#sxB .bar i');if(bar){const a=x.hist.length?Math.round(x.hist.reduce((q,w)=>q+w,0)/x.hist.length*100):0;bar.style.width=a+'%'}
@@ -2796,12 +2804,12 @@ const lsRev=k=>lsN(k)<lsMax(k);
 const lsKey=()=>{if(!SXM)return'';const t=SXM.tab;return SXM.id==='morse'&&(t==='learn'||t==='lights')?'m':SXM.id==='braille'&&t==='read'&&S.sx.b.rMode!=='line'?'b':SXM.id==='braille'&&t==='g2'?'g':SXM.id==='hand'&&(t==='learn'||t==='read')?'h':SXM.id==='tap'&&(t==='learn'||t==='send')?'t':''};
 const LSR={k:'',h:[]};
 /* review answers: kept apart from the real score. 90% of 10 tells you you're ready to move up again */
-function lsReview(k,ok){if(!lsRev(k))return false;if(LSR.k!==k){LSR.k=k;LSR.h=[]}const a=sxLog(LSR.h,ok,10);if(LSR.h.length>=10&&a>=.9){LSR.h=[];FX.ding();bigMsg('YOU HAVE IT','NEXT LESSON when you are ready',1.5)}return true}
-function lsGo(k,n){const x=LSN[k].x();x.vw=x.vw&&typeof x.vw==='object'?x.vw:{};x.vw[k]=n;LSR.h=[];store();const was=SXM.tab;hush();if(SXM.stop)SXM.stop();if(k==='m'){ML.ch=ML.prev=null;ML.miss=[];ML.big='';ML.sub='';ML.phase='idle'}else if(k==='t'){TL.phase='idle';TL.big='';TL.sub='';TL.typed='';TL.target=null}else if(k==='h'){HX.c=null;hNext()}else{BRX.q=null;bNext()}SXM.tab=was;sxDraw()}
+function lsReview(k,ok){if(!lsRev(k))return false;if(LSR.k!==k){LSR.k=k;LSR.h=[]}const a=sxLog(LSR.h,ok,10);if(LSR.h.length>=10&&a>=.9){LSR.h=[];LSR.rdy=1;FX.ding();const b=$('#lsNext');if(b){b.classList.add('gold');b.textContent='YOU HAVE IT: NEXT ▶'}}return true}
+function lsGo(k,n){const x=LSN[k].x();x.vw=x.vw&&typeof x.vw==='object'?x.vw:{};x.vw[k]=n;LSR.h=[];LSR.rdy=0;store();const was=SXM.tab;hush();if(SXM.stop)SXM.stop();if(k==='m'){ML.ch=ML.prev=null;ML.miss=[];ML.big='';ML.sub='';ML.phase='idle'}else if(k==='t'){TL.phase='idle';TL.big='';TL.sub='';TL.typed='';TL.target=null}else if(k==='h'){HX.c=null;hNext()}else{BRX.q=null;bNext()}SXM.tab=was;sxDraw()}
 function lsMove(k,d){const n=lsN(k)+d,m=lsMax(k),C=LSN[k];if(n<C.min){toast('This is lesson 1, the first one.');return}if(n>m){toast(m>=C.L().length?'This is the last lesson.':'Earn the next one here, or use PICK for any letter.',2.6);return}lsGo(k,n)}
 function lsExplain(k){hush();audioInit();const L=LSN[k].say.slice(),id=SXM.id,t=SXM.tab;const nx=()=>{const s=L.shift();if(!s||!SXM||SXM.id!==id||SXM.tab!==t)return;sxSay(s,{late:1,end:ok=>{if(ok)nx()}})};if(S.snd.mute||S.snd.chat===3||!S.snd.voices.calm){toast('The voice is off. Tap the speaker button up top to turn it on.',3);return}nx()}
 function lsBar(B){const k=lsKey();if(!k)return;const C=LSN[k],n=lsN(k),m=lsMax(k),R=el('div',{class:'lsbar'});
- const b=bt('◀ BACK A LESSON',()=>lsMove(k,-1),n>C.min?'':'dim'),f=bt('NEXT LESSON ▶',()=>lsMove(k,1),n<m?'':'dim');b.id='lsBack';f.id='lsNext';
+ const b=bt('◀ BACK A LESSON',()=>lsMove(k,-1),n>C.min?'':'dim'),f=bt(LSR.rdy&&n<m?'YOU HAVE IT: NEXT ▶':'NEXT LESSON ▶',()=>lsMove(k,1),n<m?(LSR.rdy?'gold':''):'dim');b.id='lsBack';f.id='lsNext';
  const s=el('select',{id:'lsSel','aria-label':'Pick a lesson'});for(let i=C.min;i<=m;i++){const o=el('option',{value:i},`Lesson ${i-C.min+1}: `+(i===C.min?C.first:'adds '+hesc(C.L()[i-1]))+(i===m?' (newest)':''));if(i===n)o.setAttribute('selected','');s.append(o)}
  s.addEventListener('change',()=>{FX.click();const v=+s.value;s.blur();lsGo(k,v)});s.addEventListener('keydown',e=>e.stopPropagation());const e=bt('EXPLAIN IT',()=>lsExplain(k));e.id='lsTell';R.append(b,s,f,e);B.append(R)}
 /* the sergeant explains the screen the first time you open it each visit */
